@@ -322,6 +322,25 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
   </div>
 </section>
 
+<!-- ======================= BUILDS ======================= -->
+<section class="view" data-v="builds">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb4.jpg)"></div><div class="in"><div class="crumb">Builds</div><h1>Build para cada fruta</h1><p>Elige tu fruta y mira qué estadísticas subir y qué equipo usar en early, mid y end game.</p></div></div>
+  <div class="wrap">
+    <div class="note" style="margin-top:0"><img src="img/g/icon.jpg" alt=""><span><b>Cómo están hechos:</b> los efectos de cada objeto, dónde sale y su nivel son datos confirmados de las fuentes. La prioridad de estadísticas viene de la guía de bioblox.fun (abr-2026). La <b>combinación por fruta la armé a partir de esos datos</b>: ninguna fuente publica un build oficial por fruta.</span></div>
+    <h3 class="sub">Estadísticas para un build de fruta</h3>
+    <div class="grid g3">
+      <div class="card mat"><img src="img/f/magma.webp" alt=""><div><h4>1.º Fruit <span class="tag t-new">Principal</span></h4><p>Sube el daño de las habilidades de la fruta. Llévala al máximo primero.</p></div></div>
+      <div class="card mat"><img src="img/a/crustacean-armor.webp" alt=""><div><h4>2.º Defense</h4><p>Más vida. Te mantiene vivo mientras farmeas y contra jefes.</p></div></div>
+      <div class="card mat"><img src="img/fs/electro.webp" alt=""><div><h4>3.º Melee</h4><p>Para tu estilo de pelea, que usas como apoyo entre habilidades de la fruta.</p></div></div>
+    </div>
+    <p class="muted" style="margin-top:10px">Según la misma guía, no puedes llevar al máximo más de 3 estadísticas, así que no pongas puntos en Sword si vas de fruta. Reiniciar estadísticas: códigos <code>UPDATE11PART1</code> y <code>HALLOWEENRESET</code> (activos el 1-dic-2026) o con gemas.</p>
+    <h3 class="sub">Elige tu fruta</h3>
+    <div class="chipbar" id="bfilter"></div>
+    <div id="bpick" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px"></div>
+    <div id="bout"></div>
+  </div>
+</section>
+
 <!-- ======================= CONSEGUIR ======================= -->
 <section class="view" data-v="conseguir">
   <div class="banner"><div class="bg" style="background-image:url(img/g/thumb2.jpg)"></div><div class="in"><div class="crumb">Frutas</div><h1>Cómo conseguir frutas</h1><p>Todas las formas de sacar frutas y cómo despertarlas.</p></div></div>
@@ -585,6 +604,7 @@ var VIEWS=[
  ['inicio','Inicio','g/icon.jpg','Portada de la guía'],
  ['novedades','Novedades','g/thumb1.jpg','Erebus, Dragon, Depth King y cambios'],
  ['frutas','Tier list de frutas','f/tree.webp','Ranking S a D y la mejor para cada uso'],
+ ['builds','Builds por fruta','f/magma.webp','Early, mid y end game para cada fruta'],
  ['conseguir','Conseguir frutas','f/dragon.webp','Mercado Negro, Gacha y despertar'],
  ['mapas','Mapas y misiones','i/starter-island.webp','Islas, niveles y enemigos de los 3 mares'],
  ['mares','Cambiar de mar','b/kraken.webp','Pasos al Segundo y Tercer Mar'],
@@ -1234,6 +1254,60 @@ var AWK=[
  ['rumble','Rumble','9 mazmorras','Completa 9 veces Land of Detention en modo Normal.']
 ];
 $('awk').innerHTML=AWK.map(function(a){return '<div class="card item"><img src="img/f/'+a[0]+'.webp" alt="" loading="lazy"><div><h4>'+a[1]+' <span class="tag t-new">'+a[2]+'</span></h4><p>'+a[3]+'</p></div></div>'}).join('');
+
+/* ======================= BUILDS ======================= */
+(function(){
+  var TIER={};TIERS.forEach(function(t){t[2].forEach(function(f){TIER[f[0]]=t[0]})});
+  var AWX={};AWK.forEach(function(a){AWX[a[0]]=a});
+  var ROLE={tree:'Farm y jefes',magma:'Farm y jefes (despertada)',demon:'Farm y PvP',dough:'PvP (despertada)',phoenix:'Jefes y PvP (aguante)',light:'Viajar y farm',gravity:'Farm y jefes (despertada)',quake:'Farm y jefes (despertada)',rumble:'PvP (despertada)',gate:'PvP',toy:'PvP',ice:'PvP (despertada)',dragon:'PvP y jefes',pteranodon:'Volar y PvP',gas:'Farm',flame:'Fruta barata para empezar',sand:'Fruta barata para empezar',string:'Fruta barata para empezar',control:'Despertada con Dominion Cloak',dark:'Despertada con Dark Beard Hat',buddha:'Despertada con Hefty Coat y Glasses'};
+  function it(img,name,txt){return '<span><img src="img/'+img+'" alt="" loading="lazy"><span><b>'+name+'</b><br>'+txt+'</span></span>'}
+  function stage(title,lv,img,rows){return '<div class="card rc"><div class="hd"><img src="img/'+img+'" alt=""><div><h4>'+title+'</h4><small>'+lv+'</small></div></div><div class="ing" style="grid-template-columns:1fr">'+rows.join('')+'</div></div>'}
+  function build(k){
+    var f=null;FP.forEach(function(x){if(x[0]===k)f=x});
+    var t=TIER[k]||'?', aw=AWX[k], canAw=f&&f[6]!=='No', low=(t==='C'||t==='D');
+    var early=[
+      it('f/'+k+'.webp','Estadísticas','Todo a Fruit; algo de Defense para aguantar las misiones'),
+      it('fs/dark-leg.webp','Estilo de apoyo','Dark Leg · 150.000 Beli (Chef Ship) o Cyborg · 1.000.000 (Shark Island)'),
+      it('ab/armament.webp','Haki','Armament · 500.000 (Bubble Island) y Observation · 1.500.000 (Sky Island)'),
+      it('a/blue-straw-hat.webp','Accesorio','Blue Straw Hat (+7 % fruta). Con pase de batalla: Straw Helmet (+22 % fruta)')
+    ];
+    var midAcc=k==='magma'?it('a/oni-mask.webp','Accesorio','Oni Mask (+22 % fruta) · The Crimson Demon. También la necesitas para despertar Magma')
+      :k==='ice'?it('a/tengu-mask.webp','Accesorio','Tengu Mask (+17 % fruta) · The Ice King. La necesitas para despertar Ice')
+      :k==='light'?it('a/lucidus-coat.webp','Accesorio','Lucidus Coat (+12 % fruta) · Lucidus. La necesitas para despertar Light')
+      :k==='buddha'?it('a/hefty-coat.webp','Accesorio','Hefty Coat (+12 % fruta) · Hefty. Con Hefty Glasses despiertas Buddha')
+      :k==='dark'?it('a/dark-beard-cloak.webp','Accesorio','Dark Beard Cloak (+12 % fruta) · Dark Beard. Busca también el Dark Beard Hat para despertar')
+      :it('a/oni-mask.webp','Accesorio','Oni Mask o Pondere Coat (+22 % fruta). Si tienes suerte: Floffy Glasses (+36 %) o Tomoe Taiko (+32 %)');
+    var mid=[
+      it('f/'+k+'.webp','Estadísticas','Fruit al máximo; luego Defense; lo que sobre a Melee'),
+      it('fs/electro.webp','Estilo de apoyo','Electro · 3.500.000 (Hibernus Land) o Dragon Claw · 1.250.000; V2 desde nivel 3000'),
+      it('ab/observation.webp','Haki','Armament V2 y Observation V2 desde nivel 3600 (Soldier Headquarters)'),
+      midAcc
+    ];
+    if(canAw) mid.push(it('g/awake-master.webp','Despertar',(aw?aw[2]+': '+aw[3]+' ':'')+'Costo: '+f[6]));
+    var endAcc=k==='dark'?it('a/abyss-sentinel-armor.webp','Accesorio','Abyss Sentinel Armor (+27 % daño de Dark) · drop 2 % en el 3.er mar')
+      :k==='control'?it('a/dominion-cloak.webp','Accesorio','Dominion Cloak (+35 % daño de Control) · Abyssal Swordsman. También despierta Control')
+      :it('a/floffy-glasses.webp','Accesorio','Floffy Glasses (+36 % fruta, +40 velocidad) o Tomoe Taiko (+32 % fruta, +17 % vida). Más aguante: Drakenfyr Cape (+20 % todo, +20.000 vida)');
+    var end=[
+      it('f/'+k+'.webp','Estadísticas','Fruit y Defense al máximo; el tercer máximo a Melee'),
+      it('fs/dragon-claw.webp','Estilo de apoyo','V3 de tu estilo (Cyborg, Dark Leg, Electro o Dragon Claw) o Justice Fist / Gale Fist'),
+      endAcc,
+      it('m/chronicles-lore.webp','Pasivas','Chronicles Lore (nivel 4000) con el Mystic Bookkeeper · The Shallow')
+    ];
+    var head='<div class="card mat" style="margin-bottom:14px"><img src="'+fimg(k)+'" alt=""><div><h4>'+(f?f[1]:k)+' '+(f?rtag(f[2]):'')+' <span class="tag t-gray">Tier '+t+'</span></h4><p>'+(ROLE[k]||'Uso general')+(f?' · Tipo: '+f[3]+' · Mercado Negro: '+fmt(f[4])+' Beli · '+fmt(f[5])+' Robux':'')+'</p>'+
+      (low?'<p class="use2">Está en tier '+t+': sirve para empezar, pero para end game conviene cambiar a una fruta de tier A o S.</p>':'')+(canAw?'':'<p class="use2">Esta fruta no se puede despertar.</p>')+'</div></div>';
+    $('bout').innerHTML=head+'<div class="grid g3">'+
+      stage('Early game','Nivel 1–2250 · Primer Mar','i/starter-island.webp',early)+
+      stage('Mid game','Nivel 2250–4000 · Segundo Mar','i/loaf-island.webp',mid)+
+      stage('End game','Nivel 4000–5450 · Tercer Mar','i/primeval-isle.webp',end)+'</div>';
+  }
+  var bsel='Todas', cur='magma';
+  function pick(){
+    $('bpick').innerHTML=FP.filter(function(f){return bsel==='Todas'||f[2]===bsel}).map(function(f){return '<button class="bp" data-k="'+f[0]+'" title="'+f[1]+'" style="border:2px solid '+(f[0]===cur?'var(--gold)':'var(--line)')+';background:var(--card);border-radius:12px;padding:3px;cursor:pointer"><img src="img/f/'+f[0]+'.webp" alt="'+f[1]+'" style="width:58px;height:58px;border-radius:9px"></button>'}).join('');
+    document.querySelectorAll('#bpick .bp').forEach(function(b){b.onclick=function(){cur=b.dataset.k;pick();build(cur);$('bout').scrollIntoView({behavior:'smooth',block:'start'})}});
+  }
+  catTabs('bfilter',['Todas','Común','Poco común','Rara','Épica','Legendaria','Mítica'],bsel,function(r){bsel=r;pick()});
+  pick(); build(cur);
+})();
 
 /* ======================= MATERIALES ======================= */
 /* [slug, nombre, rareza, dónde sale, para qué] */
