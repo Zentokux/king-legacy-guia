@@ -157,6 +157,24 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .q li .n{flex:1}
 .q li .lv{color:var(--gold2);font-weight:700;white-space:nowrap;font-size:.78rem}
 .loot{margin-top:10px;font-size:.83rem;color:var(--soft);padding:8px 10px;border-left:3px solid var(--gold);background:rgba(245,185,66,.06);border-radius:0 8px 8px 0}
+.bpanel{display:none}.bpanel.on{display:block}
+.btabs{width:100%}
+.btabs button{flex:1;justify-content:center;padding:10px 14px 10px 8px;font-size:.92rem}
+.sumtbl td{vertical-align:middle}
+.sumtbl td b{display:block;font-size:.88rem}
+.sumtbl td small{color:var(--muted);font-size:.76rem}
+.sumtbl .st{font-weight:800;color:var(--gold2);white-space:nowrap}
+@media (max-width:640px){
+  .sumtbl{min-width:0}
+  .sumtbl thead{display:none}
+  .sumtbl tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}
+  .sumtbl tr:last-child{border-bottom:0}
+  .sumtbl td{display:flex;align-items:center;border:0;padding:5px 12px}
+  .sumtbl td.st br{display:none}
+  .sumtbl td.st small{margin-left:8px}
+  .sumtbl td[data-l]::before{content:attr(data-l);width:82px;flex:none;color:var(--muted);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .btabs button{font-size:.8rem;padding:8px 6px}
+}
 .mapwrap{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:18px;margin-bottom:22px;align-items:start}
 .mapbox{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2)}
 .mapbox img{width:100%;display:block}
@@ -339,23 +357,18 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 <section class="view" data-v="builds">
   <div class="banner"><div class="bg" style="background-image:url(img/g/thumb4.jpg)"></div><div class="in"><div class="crumb">Builds</div><h1>Build para cada fruta</h1><p>Builds solo para PvE: qué estadísticas subir y qué equipo usar en early, mid y end game con cada fruta.</p></div></div>
   <div class="wrap">
-    <div class="note" style="margin-top:0"><img src="img/g/icon.jpg" alt=""><span><b>Cómo están hechos:</b> los efectos de cada objeto, dónde sale y su nivel son datos confirmados de las fuentes. El <b>rol y la nota de cada fruta</b> salen de las tier lists de stanshop.co (9-oct), claude-gaming.com (nov) y trtc.io (13-nov); las espadas tier S de kinglegacy.app; la prioridad de estadísticas de bioblox.fun. Ninguna fuente publica un build oficial por fruta: <b>el equipo de cada rol lo armé con esos datos</b>.</span></div>
-    <h3 class="sub">Estadísticas para un build de fruta</h3>
-    <div class="grid g3">
-      <div class="card mat"><img src="img/f/magma.webp" alt=""><div><h4>1.º Fruit <span class="tag t-new">Principal</span></h4><p>Sube el daño de las habilidades de la fruta. Llévala al máximo primero.</p></div></div>
-      <div class="card mat"><img src="img/a/crustacean-armor.webp" alt=""><div><h4>2.º Defense</h4><p>Más vida. Te mantiene vivo mientras farmeas y contra jefes.</p></div></div>
-      <div class="card mat"><img src="img/fs/electro.webp" alt=""><div><h4>3.º Melee</h4><p>Para tu estilo de pelea, que usas como apoyo entre habilidades de la fruta.</p></div></div>
+    <div class="seg btabs" id="btabs" role="tablist" style="margin-bottom:20px">
+      <button data-p="fruta" class="on"><img src="img/f/magma.webp" alt="">Build por fruta</button>
+      <button data-p="soporte"><img src="img/f/phoenix.webp" alt="">Build de soporte</button>
+      <button data-p="general"><img src="img/a/crustacean-armor.webp" alt="">Estadísticas y equipo general</button>
     </div>
-    <p class="muted" style="margin-top:10px">Según la misma guía, no puedes llevar al máximo más de 3 estadísticas, así que elige solo 3. Reiniciar estadísticas: códigos <code>UPDATE11PART1</code> y <code>HALLOWEENRESET</code> (activos el 1-dic-2026) o con gemas.</p>
-    <h3 class="sub">Accesorios contra un jefe concreto</h3>
-    <p class="muted" style="margin-top:-6px">Si vas a farmear un mismo jefe muchas veces, estos reducen solo el daño de ese jefe:</p>
-    <div class="grid g3">
-      <div class="card mat"><img src="img/a/sea-king-jaw.webp" alt=""><div><h4>Sea King Jaw</h4><p>-32 % daño del Sea King, +7 % todo el daño</p><p class="use2">Sale del Sea King o del Skull King (5 %)</p></div></div>
-      <div class="card mat"><img src="img/a/water-hydra-mask.webp" alt=""><div><h4>Water Hydra Mask</h4><p>-47 % daño de la Hydra, +1,5 % vida por segundo</p><p class="use2">Cofres de la Hydra (1,5-15 %)</p></div></div>
-      <div class="card mat"><img src="img/a/pirate-necklace.webp" alt=""><div><h4>Pirate Necklace</h4><p>-34 % daño del Ghost Ship</p><p class="use2">Ghost Ship (70 %)</p></div></div>
-      <div class="card mat"><img src="img/a/gold-serpent.webp" alt=""><div><h4>Gold Serpent</h4><p>-40 % daño del Serpent, +25 % vida, +25 velocidad</p><p class="use2">Crafteo con el Whirlseer, Primeval Isle</p></div></div>
-      <div class="card mat"><img src="img/a/sea-king-skull.webp" alt=""><div><h4>Sea King Skull</h4><p>-55 % daño del Sea King, +8 % todo el daño</p><p class="use2">Halloween: Skull King (2 %) o crafteo en Hexley Hallow</p></div></div>
-    </div>
+    <div class="bpanel on" data-p="fruta">    <h3 class="sub" style="margin-top:0">1. Elige tu fruta</h3>
+    <div class="chipbar" id="bfilter"></div>
+    <div id="bpick" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px"></div>
+    <h3 class="sub">2. Tu build</h3>
+    <div id="bout"></div>
+      </div>
+    <div class="bpanel" data-p="soporte">
     <h3 class="sub">Build de soporte total: curar y apoyar al grupo</h3>
     <div class="note" style="margin-top:0;margin-bottom:14px"><img src="img/s/scepters-of-flame.webp" alt=""><span><b>Idea del build:</b> llevar las dos cosas confirmadas que curan a los aliados en área, la fruta <b>Phoenix</b> y la espada <b>Scepters of Flame</b>, y alternarlas para que el grupo reciba curación casi sin pausa.</span></div>
     <h3 class="sub" style="margin-top:6px">Lo que cura o apoya a los aliados</h3>
@@ -393,10 +406,26 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
     <div class="chipbar" id="suptabs"></div>
     <div class="grid g3" id="supgear"></div>
 
-    <h3 class="sub">Elige tu fruta</h3>
-    <div class="chipbar" id="bfilter"></div>
-    <div id="bpick" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px"></div>
-    <div id="bout"></div>
+    </div>
+    <div class="bpanel" data-p="general">
+    <div class="note" style="margin-top:0"><img src="img/g/icon.jpg" alt=""><span><b>Cómo están hechos:</b> los efectos de cada objeto, dónde sale y su nivel son datos confirmados de las fuentes. El <b>rol y la nota de cada fruta</b> salen de las tier lists de stanshop.co (9-oct), claude-gaming.com (nov) y trtc.io (13-nov); las espadas tier S de kinglegacy.app; la prioridad de estadísticas de bioblox.fun. Ninguna fuente publica un build oficial por fruta: <b>el equipo de cada rol lo armé con esos datos</b>.</span></div>
+    <h3 class="sub">Estadísticas para un build de fruta</h3>
+    <div class="grid g3">
+      <div class="card mat"><img src="img/f/magma.webp" alt=""><div><h4>1.º Fruit <span class="tag t-new">Principal</span></h4><p>Sube el daño de las habilidades de la fruta. Llévala al máximo primero.</p></div></div>
+      <div class="card mat"><img src="img/a/crustacean-armor.webp" alt=""><div><h4>2.º Defense</h4><p>Más vida. Te mantiene vivo mientras farmeas y contra jefes.</p></div></div>
+      <div class="card mat"><img src="img/fs/electro.webp" alt=""><div><h4>3.º Melee</h4><p>Para tu estilo de pelea, que usas como apoyo entre habilidades de la fruta.</p></div></div>
+    </div>
+    <p class="muted" style="margin-top:10px">Según la misma guía, no puedes llevar al máximo más de 3 estadísticas, así que elige solo 3. Reiniciar estadísticas: códigos <code>UPDATE11PART1</code> y <code>HALLOWEENRESET</code> (activos el 1-dic-2026) o con gemas.</p>
+    <h3 class="sub">Accesorios contra un jefe concreto</h3>
+    <p class="muted" style="margin-top:-6px">Si vas a farmear un mismo jefe muchas veces, estos reducen solo el daño de ese jefe:</p>
+    <div class="grid g3">
+      <div class="card mat"><img src="img/a/sea-king-jaw.webp" alt=""><div><h4>Sea King Jaw</h4><p>-32 % daño del Sea King, +7 % todo el daño</p><p class="use2">Sale del Sea King o del Skull King (5 %)</p></div></div>
+      <div class="card mat"><img src="img/a/water-hydra-mask.webp" alt=""><div><h4>Water Hydra Mask</h4><p>-47 % daño de la Hydra, +1,5 % vida por segundo</p><p class="use2">Cofres de la Hydra (1,5-15 %)</p></div></div>
+      <div class="card mat"><img src="img/a/pirate-necklace.webp" alt=""><div><h4>Pirate Necklace</h4><p>-34 % daño del Ghost Ship</p><p class="use2">Ghost Ship (70 %)</p></div></div>
+      <div class="card mat"><img src="img/a/gold-serpent.webp" alt=""><div><h4>Gold Serpent</h4><p>-40 % daño del Serpent, +25 % vida, +25 velocidad</p><p class="use2">Crafteo con el Whirlseer, Primeval Isle</p></div></div>
+      <div class="card mat"><img src="img/a/sea-king-skull.webp" alt=""><div><h4>Sea King Skull</h4><p>-55 % daño del Sea King, +8 % todo el daño</p><p class="use2">Halloween: Skull King (2 %) o crafteo en Hexley Hallow</p></div></div>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -1451,7 +1480,17 @@ $('awk').innerHTML=AWK.map(function(a){return '<div class="card item"><img src="
     var e=SPECEND[k]||ro.end;
     var en=[it(e[0],'Accesorio: '+e[1],e[2]),it(sw.end[0],sw.end[1],sw.end[2]),it('m/chronicles-lore.webp','Pasivas','Chronicles Lore (nivel 4000), Mystic Bookkeeper, The Shallow')];
     if(r[0]!=='start') en.push(it('fs/dragon-claw.webp','Estilo V3','V3 de tu estilo (Cyborg, Dark Leg, Electro o Dragon Claw) o Justice Fist / Gale Fist'));
+    function cell(img,txt,sub){return '<td><span class="mini"><img src="img/'+img+'" alt="" loading="lazy"><span><b>'+txt+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></span></td>'}
+    function clean(t){return t.replace(/^Arma: /,'').replace(/ \(tier S\)/,'')}
+    var summary='<div class="tbl" style="margin-bottom:16px"><table class="sumtbl"><thead><tr><th>Etapa</th><th>Arma</th><th>Accesorio</th><th>Estilo de pelea</th></tr></thead><tbody>'+
+      '<tr><td class="st">Early<br><small>Nv. 1-2250</small></td>'+cell(EARLYSW[0],clean(EARLYSW[1]),'Tienda, 2.500.000 Beli')+cell(ro.early[0],ro.early[1])+cell('fs/dark-leg.webp','Dark Leg o Cyborg','150.000 o 1.000.000 Beli')+'</tr>'+
+      '<tr><td class="st">Mid<br><small>Nv. 2250-4000</small></td>'+cell(sw.mid[0],clean(sw.mid[1]),(r[0]==='boss'||r[0]==='tank')?'Contra jefes':'Contra grupos')+cell(m[0],m[1])+cell('fs/electro.webp','Electro o Dragon Claw','y su V2 desde nivel 3000')+'</tr>'+
+      '<tr><td class="st">End<br><small>Nv. 4000-5450</small></td>'+cell(sw.end[0],clean(sw.end[1]),'')+cell(e[0],e[1])+cell('fs/dragon-claw.webp','V3 de tu estilo','o Justice Fist / Gale Fist')+'</tr>'+
+      '</tbody></table></div>';
+    var labs=['Arma','Accesorio','Estilo'],nl=0;
+    summary=summary.replace(/<td><span class="mini">/g,function(){return '<td data-l="'+labs[(nl++)%3]+'"><span class="mini">'});
     $('bout').innerHTML='<div class="card mat" style="margin-bottom:14px"><img src="img/f/'+k+'.webp" alt=""><div><h4>'+f[1]+' '+rtag(f[2])+' <span class="tag t-gray">Tier '+t+'</span> <span class="tag '+ro.tag+'">'+ro.name+'</span></h4><p>'+r[1]+'</p><p class="use2">'+ro.tip+'</p><p class="muted" style="font-size:.76rem">Notas de la fruta: '+r[2]+', Tipo: '+f[3]+', Mercado Negro: '+fmt(f[4])+' Beli, '+fmt(f[5])+' Robux'+(canAw?'':', No se puede despertar')+'</p></div></div>'+
+      '<h3 class="sub" style="margin-top:4px">Resumen por etapa</h3>'+summary+'<h3 class="sub">Detalle por etapa</h3>'+
       '<div class="grid g3">'+stage('Early game','Nivel 1-2250, Primer Mar','i/starter-island.webp',ea)+stage('Mid game','Nivel 2250-4000, Segundo Mar','i/loaf-island.webp',mi)+stage('End game','Nivel 4000-5450, Tercer Mar','i/primeval-isle.webp',en)+'</div>';
   }
   var bsel='Todas', cur='magma';
@@ -1463,6 +1502,12 @@ $('awk').innerHTML=AWK.map(function(a){return '<div class="card item"><img src="
   catTabs('bfilter',['Todas','Farm','Jefes y raids','Uso medio','Tanque','Movilidad','Fruta de inicio'],bsel,function(x){bsel=x;pick()});
   pick(); build(cur);
 })();
+
+/* pestañas de la sección de builds */
+document.querySelectorAll('#btabs button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#btabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('.bpanel').forEach(function(p){p.classList.toggle('on',p.dataset.p===b.dataset.p)});
+}});
 
 /* ======================= EQUIPO DE SOPORTE ======================= */
 (function(){
