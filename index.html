@@ -5,534 +5,697 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>King Legacy Guía</title>
 <meta name="description" content="Guía en español de King Legacy (Legado del Rey) — Actualización 11 Parte 1: frutas, mapas, misiones, jefes, eventos y farm.">
+<link rel="icon" href="img/g/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a0e17; --bg2:#0f1522; --card:#141b2b; --card2:#1a2337; --line:#243049; --line2:#2f3d5c;
-  --text:#e9edf5; --muted:#8e9ab3; --gold:#f5b942; --gold2:#ffd77a; --blue:#4aa8ff; --red:#ff5468;
-  --s:#ff4f64; --a:#ff9a3d; --b:#f4cf45; --c:#4fd18b; --d:#7d8aa6;
-  --r:14px; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --bg:#080c14; --bg2:#0d1320; --card:#121a2a; --card2:#192236; --line:#222d45; --line2:#2e3b5a;
+  --text:#e9edf5; --muted:#8e9ab3; --soft:#c3cbdb; --gold:#f5b942; --gold2:#ffd77a; --blue:#4aa8ff;
+  --s:#ff4f64; --a:#ff9a3d; --b:#f4cf45; --c:#4fd18b; --d:#7d8aa6; --myth:#b44dff;
+  --r:14px; --side:250px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:var(--blue);text-decoration:none}
-a:hover{text-decoration:underline}
+button{font-family:inherit}
 
-/* ---------- barra superior ---------- */
-.top{position:sticky;top:0;z-index:20;background:rgba(10,14,23,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:0 16px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-weight:800;font-size:1.1rem;color:var(--gold);white-space:nowrap}
-.brand i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#c97b16);display:grid;place-items:center;color:#1a1205;font-style:normal;font-size:.95rem}
-.menu{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
-.menu::-webkit-scrollbar{display:none}
-.menu a{color:var(--muted);padding:8px 11px;border-radius:8px;font-size:.88rem;font-weight:500;white-space:nowrap}
-.menu a:hover{color:var(--text);background:var(--card);text-decoration:none}
-.menu a.on{color:var(--gold);background:rgba(245,185,66,.1)}
+/* ============ menú lateral ============ */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30}
+.logo{display:flex;align-items:center;gap:12px;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
+.logo img{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2)}
+.logo b{display:block;font-family:Cinzel,serif;font-size:1.05rem;color:var(--gold);line-height:1.1}
+.logo span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.nav{flex:1;overflow-y:auto;padding:10px 10px 20px}
+.nav a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:10px;color:var(--soft);font-weight:500;font-size:.9rem;margin-bottom:2px;transition:background .15s}
+.nav a img{width:30px;height:30px;border-radius:8px;object-fit:cover;border:1px solid var(--line2);flex:none}
+.nav a:hover{background:var(--card)}
+.nav a.on{background:linear-gradient(90deg,rgba(245,185,66,.18),rgba(245,185,66,.04));color:var(--gold2);box-shadow:inset 3px 0 0 var(--gold)}
+.side .ver{padding:14px 18px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
 
-/* ---------- portada ---------- */
-.hero{position:relative;min-height:440px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .bg{position:absolute;inset:0;background:url(img/i/the-unearthly.webp) center/cover}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,23,.35) 0%,rgba(10,14,23,.75) 55%,var(--bg) 100%),linear-gradient(90deg,rgba(10,14,23,.85),transparent 70%)}
-.hero .in{position:relative;max-width:1240px;margin:0 auto;padding:60px 16px 44px;width:100%}
-.kicker{display:inline-flex;gap:8px;align-items:center;background:rgba(245,185,66,.14);border:1px solid rgba(245,185,66,.4);color:var(--gold2);padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.hero h1{font-family:Cinzel,serif;font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:14px 0 8px;letter-spacing:.01em}
+/* barra móvil */
+.mbar{display:none;position:sticky;top:0;z-index:30;background:rgba(8,12,20,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mbar .row{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.mbar .row img{width:34px;height:34px;border-radius:9px}
+.mbar .row b{font-family:Cinzel,serif;color:var(--gold)}
+.mtabs{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs a{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--soft);font-size:.82rem;white-space:nowrap}
+.mtabs a img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.mtabs a.on{background:var(--gold);color:#1a1205;border-color:var(--gold);font-weight:700}
+
+/* ============ contenido ============ */
+.main{margin-left:var(--side);min-height:100vh}
+.view{display:none;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 50px}
+
+/* banner de sección */
+.banner{position:relative;height:250px;overflow:hidden;display:flex;align-items:flex-end;margin-bottom:26px}
+.banner .bg{position:absolute;inset:0;background:center/cover no-repeat}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.1) 0%,rgba(8,12,20,.65) 60%,var(--bg) 100%),linear-gradient(90deg,rgba(8,12,20,.85),transparent 75%)}
+.banner .in{position:relative;z-index:1;max-width:1180px;margin:0 auto;width:100%;padding:0 28px 22px}
+.crumb{font-size:.75rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.banner h1{margin:4px 0 4px;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.banner p{margin:0;color:var(--soft);max-width:620px}
+
+/* portada */
+.hero{height:470px}
+.hero h1{font-family:Cinzel,serif;font-size:clamp(2.2rem,5.5vw,3.8rem)}
 .hero h1 span{background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#c3cbdb;max-width:620px;font-size:1.05rem;margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px;max-width:760px}
-.stat{background:rgba(20,27,43,.75);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;backdrop-filter:blur(6px)}
-.stat b{display:block;font-size:1.35rem;color:var(--gold2)}
-.stat span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kicker{display:inline-block;background:rgba(245,185,66,.16);border:1px solid rgba(245,185,66,.45);color:var(--gold2);padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;max-width:720px}
+.stat{background:rgba(18,26,42,.8);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:1.3rem;color:var(--gold2)}
+.stat span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 
-/* ---------- secciones ---------- */
-main{max-width:1240px;margin:0 auto;padding:0 16px}
-section{padding:56px 0 10px}
-.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
-.sh small{display:block;color:var(--gold);font-weight:700;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
-.sh h2{margin:0;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.01em}
-.sh p{margin:6px 0 0;color:var(--muted);max-width:640px}
-h3.sub{font-size:1.05rem;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
-h3.sub::before{content:"";width:4px;height:18px;border-radius:4px;background:var(--gold)}
-.muted{color:var(--muted);font-size:.88rem}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
-.g3{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
-.g4{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
-.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .18s,border-color .18s}
-.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+/* tarjetas */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
 .pad{padding:16px 18px}
-.card h4{margin:0 0 4px;font-size:1.02rem}
-.card p{margin:4px 0;color:#c3cbdb;font-size:.92rem}
-.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.04em}
+.card h4{margin:0 0 5px;font-size:1.02rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.card p{margin:4px 0;color:var(--soft);font-size:.9rem}
+.cover{aspect-ratio:16/9;background:var(--card2) center/cover no-repeat;position:relative}
+.cover.contain{background-size:contain;background-color:#1b1410}
+.cover .lvl{position:absolute;left:10px;bottom:10px;background:rgba(8,12,20,.88);border:1px solid var(--line2);padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;color:var(--gold2)}
+.cover .cap{position:absolute;right:10px;top:10px;background:rgba(8,12,20,.8);padding:2px 8px;border-radius:6px;font-size:.68rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em}
 .t-new{background:var(--gold);color:#1a1205}
-.t-myth{background:#b44dff;color:#fff}
+.t-myth{background:var(--myth);color:#fff}
 .t-blue{background:rgba(74,168,255,.15);color:var(--blue);border:1px solid rgba(74,168,255,.35)}
 .t-gray{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+h3.sub{font-size:1.1rem;margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+h3.sub::before{content:"";width:4px;height:18px;border-radius:4px;background:var(--gold)}
+.muted{color:var(--muted);font-size:.86rem}
+.note{display:flex;gap:12px;align-items:center;background:rgba(74,168,255,.07);border:1px solid rgba(74,168,255,.25);border-radius:12px;padding:12px 16px;font-size:.88rem;color:#c3d6ee;margin-top:16px}
+.note img{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none}
 
-/* tarjeta con imagen arriba */
-.cover{aspect-ratio:16/9;background:var(--card2) center/cover;position:relative}
-.cover .lvl{position:absolute;left:10px;bottom:10px;background:rgba(10,14,23,.85);border:1px solid var(--line2);padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;color:var(--gold2)}
-.cover.ph{display:grid;place-items:center;font-family:Cinzel,serif;font-size:2.4rem;color:rgba(245,185,66,.45);background:radial-gradient(circle at 30% 20%,#25304a,#121a2a)}
+/* tiles de inicio */
+.tile{position:relative;display:block;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);color:var(--text)}
+.tile .bgz{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .4s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(8,12,20,.95))}
+.tile .t{position:absolute;z-index:1;left:16px;right:16px;bottom:14px}
+.tile b{display:block;font-size:1.15rem}
+.tile span.d{font-size:.82rem;color:var(--soft)}
+.tile:hover{border-color:var(--gold)}
+.tile:hover .bgz{transform:scale(1.06)}
 
-/* novedades destacadas */
-.feat{display:grid;grid-template-columns:120px 1fr;gap:0}
-.feat .ic{background:var(--card2);display:grid;place-items:center;border-right:1px solid var(--line)}
-.feat .ic img{width:100%;height:100%;object-fit:cover}
-.feat .ic.ph{font-family:Cinzel,serif;font-size:1.8rem;color:var(--gold)}
+/* novedad con imagen lateral */
+.feat{display:grid;grid-template-columns:130px 1fr}
+.feat .ic{background:var(--card2) center/cover no-repeat;min-height:130px}
 
 /* tier list */
-.tier{display:grid;grid-template-columns:72px 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:10px;background:var(--card)}
-.tier .lt{display:grid;place-items:center;font-family:Cinzel,serif;font-size:2rem;font-weight:800;color:#111}
+.tier{display:grid;grid-template-columns:76px 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:10px;background:var(--card)}
+.tier .lt{display:grid;place-items:center;font-family:Cinzel,serif;font-size:2.1rem;font-weight:800;color:#111}
 .tier .row{display:flex;flex-wrap:wrap;gap:10px;padding:12px}
-.fr{width:92px;text-align:center}
-.fr img{width:92px;height:92px;border-radius:10px;border:1px solid var(--line2);background:var(--card2)}
-.fr .ph{width:92px;height:92px;border-radius:10px;border:1px dashed var(--gold);display:grid;place-items:center;font-family:Cinzel,serif;font-weight:800;color:var(--gold);background:var(--card2);font-size:.95rem}
-.fr small{display:block;margin-top:4px;font-size:.7rem;font-weight:700;color:var(--gold2);text-transform:uppercase;letter-spacing:.04em;min-height:1em}
+.fr{width:96px;text-align:center}
+.fr img{width:96px;height:96px;border-radius:10px;border:1px solid var(--line2);object-fit:cover;background:var(--card2)}
+.fr .nm{display:block;font-size:.78rem;font-weight:600;margin-top:4px}
+.fr small{display:block;font-size:.66rem;font-weight:800;color:var(--gold2);text-transform:uppercase;letter-spacing:.04em;min-height:1em}
 .bS{background:var(--s)}.bA{background:var(--a)}.bB{background:var(--b)}.bC{background:var(--c)}.bD{background:var(--d)}.bQ{background:var(--gold)}
 
-/* uso */
 .use{display:flex;gap:14px;align-items:center}
-.use img{width:68px;height:68px;border-radius:10px;border:1px solid var(--line2);flex:none}
-.use .t{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.use img{width:74px;height:74px;border-radius:12px;border:1px solid var(--line2);flex:none;object-fit:cover}
+.use .t{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
 .use b{font-size:1.02rem}
 .use p{margin:2px 0 0;font-size:.84rem;color:var(--muted)}
 
-/* tabla */
+/* tablas */
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
-th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-th{background:var(--card2);color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--card2);color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em}
 tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:rgba(255,255,255,.02)}
-td .mini{display:inline-flex;align-items:center;gap:10px}
-td .mini img{width:36px;height:36px;border-radius:8px;border:1px solid var(--line2)}
+.mini{display:inline-flex;align-items:center;gap:10px}
+.mini img{width:38px;height:38px;border-radius:8px;border:1px solid var(--line2);object-fit:cover;flex:none}
 .bar{height:6px;border-radius:6px;background:var(--card2);overflow:hidden;min-width:90px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
 
-/* mapa */
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+/* mapas */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
-.seg button{background:none;border:0;color:var(--muted);padding:8px 14px;border-radius:9px;font:600 .88rem Inter,sans-serif;cursor:pointer}
+.seg button{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--muted);padding:6px 12px 6px 6px;border-radius:9px;font-weight:600;font-size:.86rem;cursor:pointer}
+.seg button img{width:26px;height:26px;border-radius:7px;object-fit:cover}
 .seg button.on{background:var(--gold);color:#1a1205}
 .search{flex:1;min-width:220px;position:relative}
 .search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 14px 11px 38px;font:500 .92rem Inter,sans-serif}
 .search input:focus{outline:none;border-color:var(--gold)}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
 .isl .body{padding:14px 16px 16px}
-.isl h4{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .q{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.q li{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;padding:6px 10px;background:var(--card2);border-radius:8px;border:1px solid var(--line)}
-.q li span:last-child{color:var(--gold2);font-weight:700;white-space:nowrap;font-size:.8rem}
-.loot{margin-top:10px;font-size:.84rem;color:#c3cbdb;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(245,185,66,.06);border-radius:0 8px 8px 0}
+.q li{display:flex;align-items:center;gap:10px;font-size:.87rem;padding:5px 10px 5px 5px;background:var(--card2);border-radius:9px;border:1px solid var(--line)}
+.q li img{width:34px;height:34px;border-radius:7px;object-fit:cover;flex:none;border:1px solid var(--line2)}
+.q li .n{flex:1}
+.q li .lv{color:var(--gold2);font-weight:700;white-space:nowrap;font-size:.78rem}
+.loot{margin-top:10px;font-size:.83rem;color:var(--soft);padding:8px 10px;border-left:3px solid var(--gold);background:rgba(245,185,66,.06);border-radius:0 8px 8px 0}
 .empty{display:none;padding:30px;text-align:center;color:var(--muted)}
 
-/* pasos */
-.steps{counter-reset:s;list-style:none;margin:0;padding:0}
-.steps li{position:relative;padding:0 0 16px 46px;font-size:.92rem;color:#c3cbdb}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1205;font-weight:800;display:grid;place-items:center;font-size:.85rem}
-.steps li::after{content:"";position:absolute;left:14px;top:30px;bottom:2px;width:2px;background:var(--line2)}
-.steps li:last-child::after{display:none}
+/* pasos con imagen */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:grid;grid-template-columns:30px 64px 1fr;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.9rem;color:var(--soft)}
+.steps .num{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1205;font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.steps li img{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid var(--line2)}
 .steps b{color:var(--text)}
-.journey{display:flex;flex-direction:column}
-.journey .cover{aspect-ratio:auto;height:200px}
+.journey .cover{aspect-ratio:21/8}
 
 /* jefes */
-.boss .cover{aspect-ratio:16/8}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{font-size:.76rem;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:#c3cbdb}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.86rem;margin-top:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.85rem;margin-top:8px}
 .kv dt{color:var(--muted)}
-.kv dd{margin:0}
+.kv dd{margin:0;color:var(--soft)}
 
 /* objetos */
-.item{display:flex;gap:12px;padding:12px;align-items:flex-start}
-.item img,.item .ph{width:78px;height:78px;border-radius:10px;border:1px solid var(--line2);flex:none}
-.item .ph{display:grid;place-items:center;font-family:Cinzel,serif;font-weight:800;color:var(--gold);background:var(--card2);border-style:dashed;border-color:var(--gold)}
+.item{display:flex;gap:12px;padding:12px;align-items:center}
+.item img{width:84px;height:84px;border-radius:12px;border:1px solid var(--line2);flex:none;object-fit:cover}
+.item img.gold{filter:sepia(.6) saturate(2.2) hue-rotate(-8deg) brightness(1.1)}
 .item h4{font-size:.95rem}
 .item p{font-size:.84rem}
 
 /* códigos */
-.code{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
-.code code{font:700 .95rem ui-monospace,Consolas,monospace;color:var(--gold2)}
-.code span{font-size:.82rem;color:var(--muted)}
-.copy{background:var(--card2);border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:6px 12px;font:600 .8rem Inter,sans-serif;cursor:pointer;flex:none}
+.code{display:flex;align-items:center;gap:12px;padding:12px}
+.code img{width:48px;height:48px;border-radius:10px;flex:none;object-fit:cover}
+.code .c{flex:1;min-width:0}
+.code code{font:700 .92rem ui-monospace,Consolas,monospace;color:var(--gold2);word-break:break-all}
+.code span{display:block;font-size:.8rem;color:var(--muted)}
+.copy{background:var(--card2);border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:6px 12px;font-weight:600;font-size:.8rem;cursor:pointer;flex:none}
 .copy:hover{border-color:var(--gold);color:var(--gold)}
 .copy.ok{background:var(--c);color:#06210f;border-color:var(--c)}
 
-.note{background:rgba(74,168,255,.07);border:1px solid rgba(74,168,255,.25);border-radius:12px;padding:12px 16px;font-size:.88rem;color:#c3d6ee;margin-top:14px}
+/* navegación entre secciones */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.pager a{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;color:var(--text)}
+.pager a:hover{border-color:var(--gold)}
+.pager a img{width:54px;height:54px;border-radius:10px;object-fit:cover}
+.pager a.next{justify-content:flex-end;text-align:right}
+.pager small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.pager b{font-size:.98rem}
 
-footer{margin-top:60px;border-top:1px solid var(--line);background:var(--bg2)}
-footer .in{max-width:1240px;margin:0 auto;padding:30px 16px 40px;display:grid;grid-template-columns:1.2fr 2fr;gap:30px}
-footer h5{margin:0 0 10px;color:var(--gold);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
-footer ul{margin:0;padding:0;list-style:none;columns:2;column-gap:20px}
-footer li{font-size:.84rem;margin-bottom:6px;break-inside:avoid}
-footer p{font-size:.84rem;color:var(--muted);margin:0 0 8px}
-.totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:12px;background:var(--gold);color:#1a1205;border:0;font-size:1.2rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}
-.totop.show{opacity:1;pointer-events:auto}
+.src{columns:2;column-gap:24px;padding:0;margin:0;list-style:none}
+.src li{font-size:.85rem;margin-bottom:6px;break-inside:avoid}
 
-@media (max-width:760px){
+@media (max-width:980px){
+  .side{display:none}
+  .mbar{display:block}
+  .main{margin-left:0}
+  .wrap{padding:0 16px 40px}
+  .banner .in{padding:0 16px 18px}
+  .banner{height:200px}
+  .hero{height:430px}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .feat{grid-template-columns:90px 1fr}
-  footer .in{grid-template-columns:1fr}
-  footer ul{columns:1}
-  .tier{grid-template-columns:52px 1fr}
-  .fr,.fr img,.fr .ph{width:74px}
-  .fr img,.fr .ph{height:74px}
-  .brand span{display:none}
+  .feat{grid-template-columns:100px 1fr}
+  .src{columns:1}
+}
+@media (max-width:560px){
+  .tier{grid-template-columns:50px 1fr}
+  .fr{width:72px}.fr img{width:72px;height:72px}
+  .steps li{grid-template-columns:26px 48px 1fr;gap:9px}
+  .steps li img{width:48px;height:48px}
+  .pager{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<div class="top"><div class="in">
-  <div class="brand"><i>KL</i><span>King Legacy</span></div>
-  <nav class="menu" id="menu">
-    <a href="#novedades">Novedades</a><a href="#frutas">Frutas</a><a href="#conseguir">Conseguir</a><a href="#mapas">Mapas</a><a href="#viajar">Mares</a><a href="#farm">Farm</a><a href="#jefes">Jefes</a><a href="#eventos">Eventos</a><a href="#objetos">Objetos</a><a href="#codigos">Códigos</a>
-  </nav>
-</div></div>
+<aside class="side">
+  <div class="logo"><img src="img/g/icon.jpg" alt=""><div><b>King Legacy</b><span>Guía · Act. 11 P1</span></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="ver">Revisada el 1-dic-2026</div>
+</aside>
 
-<header class="hero">
-  <div class="bg"></div>
-  <div class="in">
-    <span class="kicker">● Actualización 11 · Parte 1</span>
-    <h1>King Legacy <span>Guía completa</span></h1>
-    <p>Frutas top, mapas con todas las misiones, jefes, eventos y cómo farmear. Todo en español y actualizado.</p>
-    <div class="stats">
-      <div class="stat"><b>5450</b><span>Nivel máximo</span></div>
-      <div class="stat"><b>3</b><span>Mares</span></div>
-      <div class="stat"><b>45</b><span>Frutas</span></div>
-      <div class="stat"><b>1-dic</b><span>Revisado 2026</span></div>
+<div class="mbar">
+  <div class="row"><img src="img/g/icon.jpg" alt=""><b>King Legacy</b></div>
+  <div class="mtabs" id="mtabs"></div>
+</div>
+
+<div class="main" id="main">
+
+<!-- ======================= INICIO ======================= -->
+<section class="view" data-v="inicio">
+  <div class="banner hero"><div class="bg" style="background-image:url(img/g/thumb1.jpg)"></div>
+    <div class="in">
+      <span class="kicker">Actualización 11 · Parte 1</span>
+      <h1>King Legacy <span>Guía completa</span></h1>
+      <p>Frutas top, mapas con todas las misiones, jefes, eventos y cómo farmear. En español y actualizada.</p>
+      <div class="stats">
+        <div class="stat"><b>5450</b><span>Nivel máximo</span></div>
+        <div class="stat"><b>3</b><span>Mares</span></div>
+        <div class="stat"><b>45</b><span>Frutas</span></div>
+        <div class="stat"><b>6-nov</b><span>Act. 11 P1</span></div>
+      </div>
     </div>
   </div>
-</header>
-
-<main>
-
-<!-- ================= NOVEDADES ================= -->
-<section id="novedades">
-  <div class="sh"><div><small>Lo nuevo</small><h2>Novedades de la Actualización 11</h2><p>Salió el 6 de noviembre de 2026. La Parte 2 se espera para diciembre.</p></div></div>
-  <div class="grid g2">
-    <div class="card feat"><div class="ic ph">E</div><div class="pad"><h4>Erebus <span class="tag t-myth">Mítica</span> <span class="tag t-new">Nueva</span></h4><p>Se transforma en un dragón negro que vuela. Se reporta en Gacha, Mercado Negro y frutas del mapa; aún sin método confirmado.</p></div></div>
-    <div class="card feat"><div class="ic"><img src="img/f/dragon.webp" alt="Dragon" loading="lazy"></div><div class="pad"><h4>Dragon renovada <span class="tag t-myth">Mítica</span></h4><p>Sube de Legendaria a Mítica. Ataca mientras se mueve; X rápida o cargada; Z Blazing Bullet, C Roar, E cargable. Colores por partes.</p></div></div>
-    <div class="card feat"><div class="ic ph">DK</div><div class="pad"><h4>Depth King <span class="tag t-new">Nuevo jefe</span></h4><p>Raid del Tercer Mar: tortuga gigante que se vuelve isla. ~11 M de vida y escudo de ~1,5 M. Cada ~3 h. Mejor en grupo.</p></div></div>
-    <div class="card feat"><div class="ic"><img src="img/s/muramasa.webp" alt="Muramasa" loading="lazy"></div><div class="pad"><h4>Muramasa renovada + True Muramasa</h4><p>V2 entra en estado potenciado con la barra especial llena. La nueva True Muramasa sale del cofre del Depth King (~4 %).</p></div></div>
-    <div class="card feat"><div class="ic ph">⚖</div><div class="pad"><h4>Sistema de pity</h4><p>Materiales del Depth King con contador de pity. Accesorios con pity de una vez (se reinicia al conseguirlo).</p></div></div>
-    <div class="card feat"><div class="ic ph">⇄</div><div class="pad"><h4>Calidad de vida</h4><p>Log Pose muestra jefes y barcos que vienen. Fijar favoritos (no se venden por error). Intercambios de 4 → 8 objetos. Nuevo Pase de Batalla.</p></div></div>
+  <div class="wrap">
+    <h3 class="sub" style="margin-top:0">Elige una sección</h3>
+    <div class="grid g3" id="tiles"></div>
   </div>
-
-  <h3 class="sub">Cambios de equilibrio</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Qué</th><th>Cambio</th></tr></thead>
-    <tbody>
-    <tr><td><span class="mini"><img src="img/s/longaevus.webp" alt="">Longavice</span></td><td>Z y X renovadas, con versión cargada (mantener la tecla)</td></tr>
-    <tr><td><span class="mini"><img src="img/s/hell-sword.webp" alt="">Hellsword</span></td><td>Z viaja más rápido · X rompe Ken 3 → 4</td></tr>
-    <tr><td><span class="mini"><img src="img/s/bloodmoon-twins.webp" alt="">Blood Moon</span></td><td>Z rompe Ken 5 → 3</td></tr>
-    <tr><td><span class="mini"><img src="img/s/authentic-triple-katana.webp" alt="">Authentic Triple Katana V2</span></td><td>X rompe Ken 5 → 3</td></tr>
-    <tr><td><span class="mini"><img src="img/s/acroscyth.webp" alt="">Acrocythe</span></td><td>Z sin retraso final · X rompe Ken 3 → 4 · E menos enfriamiento</td></tr>
-    <tr><td><span class="mini"><img src="img/s/abyssal-crab-axe.webp" alt="">Crab Axe</span></td><td>X con invulnerabilidad, menos distancia</td></tr>
-    <tr><td><span class="mini"><img src="img/s/dawnbreaker.webp" alt="">Dawn Breaker</span></td><td>X sin retraso final</td></tr>
-    <tr><td><span class="mini"><img src="img/f/rumble.webp" alt="">Rumble</span></td><td>V1 C rompe 2 Ken menos · V2 C más lento · V2 V +3 s de enfriamiento</td></tr>
-    <tr><td><span class="mini"><img src="img/f/pteranodon.webp" alt="">Pteranodon</span></td><td>Z, X y C usables volando; X más rápida y con hitbox mayor; C con menos enfriamiento</td></tr>
-    <tr><td><span class="mini"><img src="img/f/snow.webp" alt="">Snow V2</span></td><td>X sin retraso final</td></tr>
-    <tr><td><span class="mini"><img src="img/b/galleon.webp" alt="">Galleon</span></td><td>Vida 5 M → 3 M</td></tr>
-    <tr><td>Gale Fist</td><td>C con menos enfriamiento</td></tr>
-    <tr><td>Raza Fishman V3</td><td>Regeneración en agua 2x → 5x · nado +25 %</td></tr>
-    <tr><td>Raza Demon V3</td><td>Daño +10 % → +20 % · penalización 50 % → 40 %</td></tr>
-    <tr><td>Raza Angel V3</td><td>Vuelo un poco más lento, escala más con la vida que te queda</td></tr>
-    </tbody>
-  </table></div>
 </section>
 
-<!-- ================= FRUTAS ================= -->
-<section id="frutas">
-  <div class="sh"><div><small>Ranking</small><h2>Tier list de frutas</h2><p>Ranking combinado de 3 listas de noviembre de 2026. <b>Desp.</b> = despertada (V2).</p></div></div>
-  <div id="tiers"></div>
-
-  <h3 class="sub">La mejor según para qué</h3>
-  <div class="grid g3" id="uses"></div>
-
-  <h3 class="sub">Rareza y valor de intercambio</h3>
-  <p class="muted" style="margin-top:-4px">Valor en "Fins", la unidad que usa la comunidad para intercambiar (no es moneda del juego).</p>
-  <div class="tbl"><table>
-    <thead><tr><th>Fruta</th><th>Rareza</th><th>Valor</th><th style="width:30%"></th></tr></thead>
-    <tbody id="values"></tbody>
-  </table></div>
-</section>
-
-<!-- ================= CONSEGUIR ================= -->
-<section id="conseguir">
-  <div class="sh"><div><small>Frutas</small><h2>Cómo conseguir frutas</h2></div></div>
-  <div class="grid g3">
-    <div class="card pad"><h4>🌴 Frutas en el mapa</h4><p>Aparecen en el suelo cada <b>1–2 horas</b> y desaparecen a los <b>15 minutos</b>. Recorre las islas.</p></div>
-    <div class="card pad"><h4>🛒 Mercado Negro</h4><p>Tienda con stock que rota. Se paga con Beli.</p></div>
-    <div class="card pad"><h4>🎲 Fruit Gacha</h4><p>Tirada al azar con Beli. Dragon es la más difícil; Gas y Magma salen más.</p></div>
-    <div class="card pad"><h4>👑 Jefes y eventos</h4><p>Cofres de jefes; el cofre del Depth King da frutas.</p></div>
-    <div class="card pad"><h4>🤝 Intercambio</h4><p>Ahora hasta 8 objetos por intercambio.</p></div>
-    <div class="card pad"><h4>💎 Permanentes</h4><p>Tienda con Robux.</p></div>
-  </div>
-  <h3 class="sub">Despertar (V2)</h3>
-  <div class="grid g2">
-    <div class="card item"><img src="img/a/oni-mask.webp" alt="Oni Mask" loading="lazy"><div><h4>Magma → Oni Mask</h4><p>La suelta <b>The Crimson Demon</b> en Shred Endangering, Segundo Mar (5 %).</p></div></div>
-    <div class="card item"><img src="img/a/lucidus-coat.webp" alt="Lucidus Coat" loading="lazy"><div><h4>Light → Lucidus Coat</h4><p>La suelta <b>Lucidus</b> en Soldier Headquarters, Segundo Mar (~1 %).</p></div></div>
-  </div>
-  <p class="note">El NPC de Despertar de Frutas está en el muelle de <b>Viridans</b> (Segundo Mar).</p>
-</section>
-
-<!-- ================= MAPAS ================= -->
-<section id="mapas">
-  <div class="sh"><div><small>Mundo</small><h2>Mapas, niveles y misiones</h2><p>Haz siempre la misión más alta que te permita tu nivel. Busca una isla, un enemigo o un nivel.</p></div></div>
-  <div class="toolbar">
-    <div class="seg" id="seas">
-      <button data-s="1" class="on">Primer Mar · 1–2250</button>
-      <button data-s="2">Segundo Mar · 2250–4000</button>
-      <button data-s="3">Tercer Mar · 4000–5450</button>
+<!-- ======================= NOVEDADES ======================= -->
+<section class="view" data-v="novedades">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb1.jpg)"></div><div class="in"><div class="crumb">Lo nuevo</div><h1>Novedades de la Actualización 11</h1><p>Salió el 6 de noviembre de 2026. La Parte 2 se espera para diciembre.</p></div></div>
+  <div class="wrap">
+    <div class="grid g2">
+      <div class="card feat"><div class="ic" style="background-image:url(img/g/icon.jpg)"></div><div class="pad"><h4>Erebus <span class="tag t-myth">Mítica</span><span class="tag t-new">Nueva</span></h4><p>Se transforma en un dragón negro que vuela. Se reporta en Gacha, Mercado Negro y frutas del mapa; aún sin método confirmado.</p></div></div>
+      <div class="card feat"><div class="ic" style="background-image:url(img/f/dragon.webp)"></div><div class="pad"><h4>Dragon renovada <span class="tag t-myth">Mítica</span></h4><p>Sube de Legendaria a Mítica. Ataca mientras se mueve; X rápida o cargada; Z Blazing Bullet, C Roar, E cargable. Colores por partes.</p></div></div>
+      <div class="card feat"><div class="ic" style="background-image:url(img/i/the-unearthly.webp)"></div><div class="pad"><h4>Depth King <span class="tag t-new">Nuevo jefe</span></h4><p>Raid del Tercer Mar: tortuga gigante que se vuelve isla. ~11 M de vida y escudo de ~1,5 M. Cada ~3 h. Mejor en grupo.</p></div></div>
+      <div class="card feat"><div class="ic" style="background-image:url(img/s/muramasa.webp)"></div><div class="pad"><h4>Muramasa + True Muramasa</h4><p>V2 entra en estado potenciado con la barra especial llena. La nueva True Muramasa sale del cofre del Depth King (~4 %).</p></div></div>
+      <div class="card feat"><div class="ic" style="background-image:url(img/g/thumb3.jpg)"></div><div class="pad"><h4>Sistema de pity</h4><p>Materiales del Depth King con contador de pity. Accesorios con pity de una vez (se reinicia al conseguirlo).</p></div></div>
+      <div class="card feat"><div class="ic" style="background-image:url(img/g/thumb4.jpg)"></div><div class="pad"><h4>Calidad de vida</h4><p>El Log Pose muestra jefes y barcos que vienen. Fijar favoritos (no se venden por error). Intercambios de 4 → 8 objetos. Nuevo Pase de Batalla.</p></div></div>
     </div>
-    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar… ej. Kraken, 3200, Dark Beard"></label>
+    <h3 class="sub">Cambios de equilibrio</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Qué</th><th>Cambio</th></tr></thead>
+      <tbody id="balance"></tbody>
+    </table></div>
   </div>
-  <div class="grid g3" id="islands"></div>
-  <div class="empty" id="empty">No hay resultados.</div>
 </section>
 
-<!-- ================= VIAJAR ================= -->
-<section id="viajar">
-  <div class="sh"><div><small>Progreso</small><h2>Cómo cambiar de mar</h2></div></div>
-  <div class="grid g2">
-    <div class="card journey">
-      <div class="cover" style="background-image:url(img/i/war-island.webp)"><span class="lvl">Nivel 2250</span></div>
-      <div class="pad"><h4 style="margin-bottom:14px">Al Segundo Mar</h4>
-      <ol class="steps">
-        <li>En <b>War Island</b>, habla con el NPC detrás de la torre grande y acepta la misión.</li>
-        <li>En <b>Fishland</b>, derrota al <b>Seasoned Fishman</b> hasta que suelte el <b>Mapa</b> (~30 %).</li>
-        <li>Entrega el mapa al NPC de War Island (100K Beli + 150K EXP).</li>
-        <li>Habla con el <b>Elite Pirate</b> en el muelle de Starter Island (pared secreta junto a la misión de la serpiente).</li>
-      </ol></div>
-    </div>
-    <div class="card journey">
-      <div class="cover" style="background-image:url(img/b/kraken.webp)"><span class="lvl">Nivel 4000</span></div>
-      <div class="pad"><h4 style="margin-bottom:14px">Al Tercer Mar</h4>
-      <ol class="steps">
-        <li>Habla con <b>The Squid</b> en el muelle de <b>Viridans</b>.</li>
-        <li>Craftea el <b>Heart of Sea</b> con <b>Jack Stones</b> (ático de la mansión de Fiore): 50 Logs, 50 Fresh Fish, 10 Pile of Bones, 1 Sea King's Blood, 15 Angelic's Feather, 10 Undead's Ooze.</li>
-        <li>Usa el objeto en el <b>Mystery Altar</b> (detrás de The Squid) para invocar al <b>Kraken</b>.</li>
-        <li>Derrota los tentáculos en <b>6 minutos</b> → Kraken Cache + título.</li>
-        <li>Vuelve con The Squid: te da acceso al Tercer Mar.</li>
-      </ol></div>
-    </div>
+<!-- ======================= FRUTAS ======================= -->
+<section class="view" data-v="frutas">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb4.jpg)"></div><div class="in"><div class="crumb">Ranking</div><h1>Tier list de frutas</h1><p>Ranking combinado de 3 listas de noviembre de 2026. <b>Desp.</b> = despertada (V2).</p></div></div>
+  <div class="wrap">
+    <div id="tiers"></div>
+    <h3 class="sub">La mejor según para qué</h3>
+    <div class="grid g3" id="uses"></div>
+    <h3 class="sub">Rareza y valor de intercambio</h3>
+    <p class="muted" style="margin-top:-6px">Valor en "Fins", la unidad que usa la comunidad para intercambiar (no es moneda del juego).</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Fruta</th><th>Rareza</th><th>Valor</th><th style="width:30%"></th></tr></thead>
+      <tbody id="values"></tbody>
+    </table></div>
   </div>
-  <p class="note">Sea King's Blood sale de los cofres del Sea King y de la Hydra del Segundo Mar.</p>
 </section>
 
-<!-- ================= FARM ================= -->
-<section id="farm">
-  <div class="sh"><div><small>Grindeo</small><h2>Cómo farmear</h2></div></div>
-  <div class="grid g3">
-    <div class="card pad"><span class="tag t-blue">EXP</span><h4 style="margin-top:8px">Misión más alta posible</h4><p>Las misiones de jefe dan más EXP que las de grupo. Cambia de isla en cuanto subas de rango.</p></div>
-    <div class="card pad"><span class="tag t-blue">EXP</span><h4 style="margin-top:8px">Fruta de área</h4><p><b>Tree</b> o <b>Magma Desp.</b> limpian grupos enteros. Tree permite seguir pegando entre enfriamientos.</p></div>
-    <div class="card pad"><span class="tag t-blue">EXP</span><h4 style="margin-top:8px">Códigos 2x EXP</h4><p>Actívalos al empezar una sesión larga. Ver <a href="#codigos">Códigos</a>.</p></div>
-    <div class="card pad"><span class="tag t-blue">EXP</span><h4 style="margin-top:8px">Ruta</h4><p>1–2250 Primer Mar → 2250–4000 Segundo Mar → 4000–5450 Tercer Mar (Primeval Isle hasta el máximo).</p></div>
-    <div class="card pad"><span class="tag t-new">Beli</span><h4 style="margin-top:8px">Misiones especiales</h4><p>Fried Chicken (Starter, sin nivel), Ancient Artifacts (Desert, 625), la llave (Bubble, 750).</p></div>
-    <div class="card pad"><span class="tag t-new">Beli</span><h4 style="margin-top:8px">Ghost Ship</h4><p>Al hundirlo salen 3–5 cofres al mar.</p></div>
-  </div>
-
-  <h3 class="sub">Objetos raros: dónde farmearlos</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Objeto</th><th>Farmear a</th><th>Isla</th><th>Prob.</th></tr></thead>
-    <tbody>
-    <tr><td><span class="mini"><img src="img/a/oni-mask.webp" alt="">Oni Mask</span></td><td><span class="mini"><img src="img/b/crimson-demon.webp" alt="">The Crimson Demon</span></td><td>Shred Endangering</td><td>5 %</td></tr>
-    <tr><td><span class="mini"><img src="img/a/lucidus-coat.webp" alt="">Lucidus Coat</span></td><td><span class="mini"><img src="img/b/lucidus.webp" alt="">Lucidus</span></td><td>Soldier Headquarters</td><td>~1 %</td></tr>
-    <tr><td><span class="mini"><img src="img/a/tengu-mask.webp" alt="">Tengu Mask</span></td><td><span class="mini"><img src="img/b/ice-king.webp" alt="">The Ice King</span></td><td>Shred Endangering</td><td>5 %</td></tr>
-    <tr><td><span class="mini"><img src="img/s/anubis-axe.webp" alt="">Anubis Axe</span></td><td><span class="mini"><img src="img/b/anubis.webp" alt="">Anubis</span></td><td>Dead Tundra</td><td>10 %</td></tr>
-    <tr><td>Bisento</td><td><span class="mini"><img src="img/b/quake-woman.webp" alt="">Quake Woman</span></td><td>War Island</td><td>5 %</td></tr>
-    <tr><td>Twilight Orb / Black Orb</td><td><span class="mini"><img src="img/b/shadow-master.webp" alt="">Shadow Master</span></td><td>Zombie Island</td><td>1 %</td></tr>
-    <tr><td><span class="mini"><img src="img/s/tashi-blade.webp" alt="">Tashi Blade</span></td><td><span class="mini"><img src="img/b/tashi.webp" alt="">Tashi</span></td><td>Starter Island</td><td>25 %</td></tr>
-    <tr><td>True Muramasa</td><td>Cofre del Depth King</td><td>Tercer Mar</td><td>~4 %</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ================= JEFES ================= -->
-<section id="jefes">
-  <div class="sh"><div><small>Combate</small><h2>Jefes y eventos de mar</h2><p>Sostén el <b>Log Pose</b> para ver qué jefe o barco viene y dónde.</p></div></div>
-  <div class="grid g3" id="bosses"></div>
-</section>
-
-<!-- ================= EVENTOS ================= -->
-<section id="eventos">
-  <div class="sh"><div><small>Temporada</small><h2>Eventos</h2></div></div>
-  <div class="grid g2">
-    <div class="card journey">
-      <div class="cover" style="background-image:url(img/b/jack-o-lantern.webp)"><span class="lvl">Desde 6-nov-2026</span></div>
-      <div class="pad"><h4 style="margin-bottom:14px">Halloween → Dreadbroom</h4>
-      <ol class="steps">
-        <li>Junta <b>Cursed Candy</b> matando los jefes de Halloween que salen en los mares.</li>
-        <li>Paga <b>200 dulces</b> en la <b>Forsaken Grave</b> (Isla de Halloween, 2.º mar) para invocar al <b>Skull King</b> → Corrupted String (~1,8 %).</li>
-        <li>Mata al <b>Jack-O'-Lantern</b> (Tercer Mar) → Withered Straw.</li>
-        <li>Con <b>Broomhilda</b>: Rotten Handle = 300 dulces + 10 Twilight's Orb + 100 Undead's Ooze + 250 Logs.</li>
-        <li><b>Dreadbroom</b> = 750 dulces + String + Straw + Handle.</li>
-      </ol>
-      <p class="muted">Total ~1.050 dulces + 200 por invocación. Pumpkin Smasher y Bone Scythe ya no vuelven.</p></div>
+<!-- ======================= CONSEGUIR ======================= -->
+<section class="view" data-v="conseguir">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb2.jpg)"></div><div class="in"><div class="crumb">Frutas</div><h1>Cómo conseguir frutas</h1><p>Todas las formas de sacar frutas y cómo despertarlas.</p></div></div>
+  <div class="wrap">
+    <div class="grid g3" id="getfruit"></div>
+    <h3 class="sub">Despertar (V2)</h3>
+    <div class="grid g2">
+      <div class="card item"><img src="img/a/oni-mask.webp" alt=""><div><h4>Magma → Oni Mask</h4><p>La suelta <b>The Crimson Demon</b> en Shred Endangering, Segundo Mar (5 %).</p></div></div>
+      <div class="card item"><img src="img/a/lucidus-coat.webp" alt=""><div><h4>Light → Lucidus Coat</h4><p>La suelta <b>Lucidus</b> en Soldier Headquarters, Segundo Mar (~1 %).</p></div></div>
     </div>
-    <div class="card">
-      <div class="pad"><h4>Eventos fijos</h4></div>
-      <div class="tbl" style="border:0;border-top:1px solid var(--line);border-radius:0"><table style="min-width:0">
-        <thead><tr><th>Evento</th><th>Frecuencia</th></tr></thead>
-        <tbody>
-        <tr><td><span class="mini"><img src="img/f/tree.webp" alt="">Frutas en el mapa</span></td><td>Cada 1–2 h · duran 15 min</td></tr>
-        <tr><td><span class="mini"><img src="img/b/sea-king.webp" alt="">Sea King</span></td><td>Cada hora</td></tr>
-        <tr><td><span class="mini"><img src="img/b/hydra.webp" alt="">Hydra</span></td><td>En lugar del 4.º Sea King</td></tr>
-        <tr><td><span class="mini"><img src="img/b/ghost-ship.webp" alt="">Ghost Ship</span></td><td>Cada 1 h – 1 h 40 min</td></tr>
-        <tr><td>Depth King</td><td>Cada ~3 h (Tercer Mar)</td></tr>
-        <tr><td>Pase de Batalla</td><td>Nuevo en la Act. 11</td></tr>
-        </tbody>
-      </table></div>
+    <div class="note"><img src="img/b/kappa.webp" alt=""><span>El NPC de Despertar de Frutas está en el muelle de <b>Viridans</b> (Segundo Mar).</span></div>
+  </div>
+</section>
+
+<!-- ======================= MAPAS ======================= -->
+<section class="view" data-v="mapas">
+  <div class="banner"><div class="bg" style="background-image:url(img/i/starter-island.webp)"></div><div class="in"><div class="crumb">Mundo</div><h1>Mapas, niveles y misiones</h1><p>Haz siempre la misión más alta que te permita tu nivel.</p></div></div>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="seg" id="seas">
+        <button data-s="1" class="on"><img src="img/i/starter-island.webp" alt="">Primer Mar · 1–2250</button>
+        <button data-s="2"><img src="img/i/loaf-island.webp" alt="">Segundo Mar · 2250–4000</button>
+        <button data-s="3"><img src="img/i/the-unearthly.webp" alt="">Tercer Mar · 4000–5450</button>
+      </div>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar… ej. Kraken, 3200, Dark Beard"></label>
+    </div>
+    <div class="grid g3" id="islands"></div>
+    <div class="empty" id="empty">No hay resultados.</div>
+  </div>
+</section>
+
+<!-- ======================= MARES ======================= -->
+<section class="view" data-v="mares">
+  <div class="banner"><div class="bg" style="background-image:url(img/b/kraken.webp)"></div><div class="in"><div class="crumb">Progreso</div><h1>Cómo cambiar de mar</h1><p>Requisitos y pasos para llegar al Segundo y al Tercer Mar.</p></div></div>
+  <div class="wrap">
+    <div class="grid g2">
+      <div class="card journey">
+        <div class="cover" style="background-image:url(img/i/war-island.webp)"><span class="lvl">Nivel 2250</span></div>
+        <div class="pad"><h4 style="margin-bottom:12px">Al Segundo Mar</h4>
+        <ol class="steps">
+          <li><span class="num">1</span><img src="img/i/war-island.webp" alt=""><span>En <b>War Island</b>, habla con el NPC detrás de la torre grande y acepta la misión.</span></li>
+          <li><span class="num">2</span><img src="img/b/seasoned-fishman.webp" alt=""><span>En <b>Fishland</b>, derrota al <b>Seasoned Fishman</b> hasta que suelte el <b>Mapa</b> (~30 %).</span></li>
+          <li><span class="num">3</span><img src="img/i/war-island.webp" alt=""><span>Entrega el mapa al NPC de War Island (100K Beli + 150K EXP).</span></li>
+          <li><span class="num">4</span><img src="img/i/starter-island.webp" alt=""><span>Habla con el <b>Elite Pirate</b> en el muelle de Starter Island (pared secreta junto a la misión de la serpiente).</span></li>
+        </ol></div>
+      </div>
+      <div class="card journey">
+        <div class="cover" style="background-image:url(img/i/fiore.webp)"><span class="lvl">Nivel 4000</span></div>
+        <div class="pad"><h4 style="margin-bottom:12px">Al Tercer Mar</h4>
+        <ol class="steps">
+          <li><span class="num">1</span><img src="img/b/kappa.webp" alt=""><span>Habla con <b>The Squid</b> en el muelle de <b>Viridans</b>.</span></li>
+          <li><span class="num">2</span><img src="img/i/fiore.webp" alt=""><span>Craftea el <b>Heart of Sea</b> con <b>Jack Stones</b> (ático de la mansión de Fiore): 50 Logs, 50 Fresh Fish, 10 Pile of Bones, 1 Sea King's Blood, 15 Angelic's Feather, 10 Undead's Ooze.</span></li>
+          <li><span class="num">3</span><img src="img/b/kraken.webp" alt=""><span>Usa el objeto en el <b>Mystery Altar</b> (detrás de The Squid) para invocar al <b>Kraken</b>.</span></li>
+          <li><span class="num">4</span><img src="img/b/kraken.webp" alt=""><span>Derrota los tentáculos en <b>6 minutos</b> → Kraken Cache + título.</span></li>
+          <li><span class="num">5</span><img src="img/i/the-unearthly.webp" alt=""><span>Vuelve con The Squid: te da acceso al Tercer Mar.</span></li>
+        </ol></div>
+      </div>
+    </div>
+    <div class="note"><img src="img/b/sea-king.webp" alt=""><span>Sea King's Blood sale de los cofres del Sea King y de la Hydra del Segundo Mar.</span></div>
+  </div>
+</section>
+
+<!-- ======================= FARM ======================= -->
+<section class="view" data-v="farm">
+  <div class="banner"><div class="bg" style="background-image:url(img/i/primeval-isle.webp)"></div><div class="in"><div class="crumb">Grindeo</div><h1>Cómo farmear</h1><p>EXP, Beli y objetos raros: qué hacer y dónde.</p></div></div>
+  <div class="wrap">
+    <div class="grid g3" id="farmcards"></div>
+    <h3 class="sub">Objetos raros: dónde farmearlos</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Objeto</th><th>Farmear a</th><th>Isla</th><th>Prob.</th></tr></thead>
+      <tbody id="drops"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ======================= JEFES ======================= -->
+<section class="view" data-v="jefes">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb5.jpg)"></div><div class="in"><div class="crumb">Combate</div><h1>Jefes y eventos de mar</h1><p>Sostén el Log Pose para ver qué jefe o barco viene y dónde.</p></div></div>
+  <div class="wrap"><div class="grid g3" id="bosses"></div></div>
+</section>
+
+<!-- ======================= EVENTOS ======================= -->
+<section class="view" data-v="eventos">
+  <div class="banner"><div class="bg" style="background-image:url(img/b/jack-o-lantern.webp)"></div><div class="in"><div class="crumb">Temporada</div><h1>Eventos</h1><p>Halloween (desde el 6-nov-2026) y eventos que se repiten.</p></div></div>
+  <div class="wrap">
+    <div class="grid g2">
+      <div class="card journey">
+        <div class="cover contain" style="background-image:url(img/s/dreadbroom.webp)"><span class="lvl">Recompensa: Dreadbroom</span></div>
+        <div class="pad"><h4 style="margin-bottom:12px">Halloween → Dreadbroom</h4>
+        <ol class="steps">
+          <li><span class="num">1</span><img src="img/b/jack-o-lantern.webp" alt=""><span>Junta <b>Cursed Candy</b> matando los jefes de Halloween que salen en los mares.</span></li>
+          <li><span class="num">2</span><img src="img/b/elite-skeleton.webp" alt=""><span>Paga <b>200 dulces</b> en la <b>Forsaken Grave</b> (Isla de Halloween, 2.º mar) para invocar al <b>Skull King</b> → Corrupted String (~1,8 %).</span></li>
+          <li><span class="num">3</span><img src="img/b/jack-o-lantern.webp" alt=""><span>Mata al <b>Jack-O'-Lantern</b> (Tercer Mar) → Withered Straw.</span></li>
+          <li><span class="num">4</span><img src="img/b/shadow-master.webp" alt=""><span>Con <b>Broomhilda</b>: Rotten Handle = 300 dulces + 10 Twilight's Orb + 100 Undead's Ooze + 250 Logs.</span></li>
+          <li><span class="num">5</span><img src="img/s/dreadbroom.webp" alt=""><span><b>Dreadbroom</b> = 750 dulces + String + Straw + Handle.</span></li>
+        </ol>
+        <p class="muted" style="margin-top:12px">Total ~1.050 dulces + 200 por invocación. Pumpkin Smasher y Bone Scythe ya no vuelven.</p></div>
+      </div>
+      <div>
+        <h3 class="sub" style="margin-top:0">Eventos fijos</h3>
+        <div class="grid" id="fixed"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= OBJETOS ================= -->
-<section id="objetos">
-  <div class="sh"><div><small>Equipo</small><h2>Espadas, accesorios y razas</h2></div></div>
-  <h3 class="sub">Espadas</h3>
-  <div class="grid g3" id="swords"></div>
-  <h3 class="sub">Accesorios</h3>
-  <div class="grid g3" id="accs"></div>
-  <h3 class="sub">Razas</h3>
-  <div class="grid g2">
-    <div class="card pad"><span class="tag t-blue">V2</span><h4 style="margin-top:8px">Nivel 3000+ en el Segundo Mar</h4><p>Haz la misión de tu raza.</p></div>
-    <div class="card pad"><span class="tag t-blue">V3</span><h4 style="margin-top:8px">Progreso del Tercer Mar</h4><p>Islas de raza (Animal, Angel, Demon, Gale, Fish, Human, Sea Beast) y el Racekeeper en The Shallow.</p></div>
+<!-- ======================= EQUIPO ======================= -->
+<section class="view" data-v="equipo">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb3.jpg)"></div><div class="in"><div class="crumb">Equipo</div><h1>Espadas, accesorios y razas</h1><p>Dónde sale cada uno y qué cambió en la Act. 11.</p></div></div>
+  <div class="wrap">
+    <h3 class="sub" style="margin-top:0">Espadas</h3>
+    <div class="grid g3" id="swords"></div>
+    <h3 class="sub">Accesorios</h3>
+    <div class="grid g3" id="accs"></div>
+    <h3 class="sub">Razas</h3>
+    <div class="grid g2">
+      <div class="card item"><img src="img/i/loaf-island.webp" alt=""><div><h4>V2 <span class="tag t-blue">Nivel 3000+</span></h4><p>En el Segundo Mar, haz la misión de tu raza.</p></div></div>
+      <div class="card item"><img src="img/i/the-shallow.webp" alt=""><div><h4>V3 <span class="tag t-blue">Tercer Mar</span></h4><p>Islas de raza (Animal, Angel, Demon, Gale, Fish, Human, Sea Beast) y el Racekeeper en The Shallow.</p></div></div>
+    </div>
   </div>
 </section>
 
-<!-- ================= CODIGOS ================= -->
-<section id="codigos">
-  <div class="sh"><div><small>Gratis</small><h2>Códigos</h2><p>Se canjean en el menú de ajustes del juego. Algunos pueden haber caducado.</p></div></div>
-  <div class="grid g3" id="codes"></div>
+<!-- ======================= CÓDIGOS ======================= -->
+<section class="view" data-v="codigos">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb2.jpg)"></div><div class="in"><div class="crumb">Gratis</div><h1>Códigos</h1><p>Se canjean en el menú de ajustes del juego. Algunos pueden haber caducado.</p></div></div>
+  <div class="wrap"><div class="grid g3" id="codes"></div></div>
 </section>
 
-</main>
-
-<footer><div class="in">
-  <div>
-    <div class="brand" style="margin-bottom:10px"><i>KL</i>King Legacy · Guía</div>
-    <p>Guía hecha por fans. King Legacy pertenece a Sea King Games.</p>
-    <p>Revisada el 1 de diciembre de 2026 · Actualización 11 Parte 1.</p>
-    <p>Imágenes: wiki de King Legacy en bloxodes.com.</p>
-  </div>
-  <div>
-    <h5>Fuentes</h5>
-    <ul>
-      <li><a href="https://stealthygaming.com/king-legacy-fruit-tier-list/">Stealthy Gaming — tier list (22-nov)</a></li>
-      <li><a href="https://trtc.io/blog/details/king-legacy-tier-list">TRTC — tier list por uso (13-nov)</a></li>
-      <li><a href="https://www.propelrc.com/king-legacy-fruit-tier-list/">Propel RC — tier list (27-nov)</a></li>
-      <li><a href="https://www.treyexgaming.com/roblox-king-legacy-update-11-part-1-guide/">Treyex Gaming — Act. 11 P1 (7-nov)</a></li>
-      <li><a href="https://axeetech.com/king-legacy-update-11-guide/">AxeeTech — Act. 11 (9-nov)</a></li>
-      <li><a href="https://bloxodes.com/wiki/king-legacy/islands">Bloxodes — islas, jefes, imágenes (9-nov)</a></li>
-      <li><a href="https://kinglegacy.app/islands/sea-3/">kinglegacy.app — Tercer Mar (7-nov)</a></li>
-      <li><a href="https://itemlevel.net/king-legacy-map-all-locations-guide/">ItemLevel — misiones 1.º y 2.º mar</a></li>
-      <li><a href="https://itemlevel.net/king-legacy-how-to-get-to-third-sea-update-5/">ItemLevel — Tercer Mar</a></li>
-      <li><a href="https://gamerjournalist.com/how-to-get-to-the-second-sea-in-king-legacy/">Gamer Journalist — Segundo Mar</a></li>
+<!-- ======================= FUENTES ======================= -->
+<section class="view" data-v="fuentes">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb5.jpg)"></div><div class="in"><div class="crumb">Créditos</div><h1>Fuentes</h1><p>Guía hecha por fans. King Legacy pertenece a Sea King Games.</p></div></div>
+  <div class="wrap">
+    <div class="card pad">
+    <ul class="src">
+      <li><a href="https://stealthygaming.com/king-legacy-fruit-tier-list/">Stealthy Gaming — tier list (22-nov-2026)</a></li>
+      <li><a href="https://trtc.io/blog/details/king-legacy-tier-list">TRTC — tier list por uso (13-nov-2026)</a></li>
+      <li><a href="https://www.propelrc.com/king-legacy-fruit-tier-list/">Propel RC — tier list (27-nov-2026)</a></li>
+      <li><a href="https://www.treyexgaming.com/roblox-king-legacy-update-11-part-1-guide/">Treyex Gaming — Act. 11 P1 (7-nov-2026)</a></li>
+      <li><a href="https://axeetech.com/king-legacy-update-11-guide/">AxeeTech — Act. 11 (9-nov-2026)</a></li>
+      <li><a href="https://bloxodes.com/wiki/king-legacy/islands">Bloxodes — islas, jefes e imágenes (9-nov-2026)</a></li>
+      <li><a href="https://kinglegacy.app/islands/sea-3/">kinglegacy.app — Tercer Mar (7-nov-2026)</a></li>
+      <li><a href="https://itemlevel.net/king-legacy-map-all-locations-guide/">ItemLevel — misiones del 1.º y 2.º mar</a></li>
+      <li><a href="https://itemlevel.net/king-legacy-how-to-get-to-third-sea-update-5/">ItemLevel — cómo ir al Tercer Mar</a></li>
+      <li><a href="https://gamerjournalist.com/how-to-get-to-the-second-sea-in-king-legacy/">Gamer Journalist — cómo ir al Segundo Mar</a></li>
       <li><a href="https://king-legacy.fandom.com/wiki/Sea_King">Wiki King Legacy — jefes de mar</a></li>
-      <li><a href="https://trello.com/b/pb6yySnh/kings-legacy-trello">Trello oficial</a></li>
+      <li><a href="https://trello.com/b/pb6yySnh/kings-legacy-trello">Trello oficial de King Legacy</a></li>
+      <li><a href="https://www.roblox.com/games/4520749081">Página del juego en Roblox (arte oficial)</a></li>
     </ul>
+    </div>
+    <p class="muted" style="margin-top:14px">Imágenes de frutas, islas, jefes, espadas y accesorios: wiki de King Legacy en bloxodes.com. Arte de portada: miniaturas oficiales del juego en Roblox.</p>
   </div>
-</div></footer>
+</section>
 
-<button class="totop" id="totop" aria-label="Subir">↑</button>
+</div>
 
 <script>
-/* ================= DATOS ================= */
+/* ======================= SECCIONES ======================= */
+var VIEWS=[
+ ['inicio','Inicio','g/icon.jpg','Portada de la guía'],
+ ['novedades','Novedades','g/thumb1.jpg','Erebus, Dragon, Depth King y cambios'],
+ ['frutas','Tier list de frutas','f/tree.webp','Ranking S a D y la mejor para cada uso'],
+ ['conseguir','Conseguir frutas','f/dragon.webp','Mercado Negro, Gacha y despertar'],
+ ['mapas','Mapas y misiones','i/starter-island.webp','Islas, niveles y enemigos de los 3 mares'],
+ ['mares','Cambiar de mar','b/kraken.webp','Pasos al Segundo y Tercer Mar'],
+ ['farm','Cómo farmear','i/primeval-isle.webp','EXP, Beli y objetos raros'],
+ ['jefes','Jefes','b/sea-king.webp','Sea King, Hydra, Ghost Ship y más'],
+ ['eventos','Eventos','b/jack-o-lantern.webp','Halloween y eventos fijos'],
+ ['equipo','Espadas y accesorios','s/muramasa.webp','Equipo, drops y razas'],
+ ['codigos','Códigos','g/thumb2.jpg','Recompensas gratis'],
+ ['fuentes','Fuentes','g/thumb5.jpg','Créditos y enlaces']
+];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function navHTML(){return VIEWS.map(function(v){return '<a href="#'+v[0]+'" data-l="'+v[0]+'"><img src="img/'+v[2]+'" alt="">'+v[1]+'</a>'}).join('')}
+$('nav').innerHTML=navHTML();
+$('mtabs').innerHTML=navHTML();
+$('tiles').innerHTML=VIEWS.slice(1).map(function(v){return '<a class="tile" href="#'+v[0]+'"><span class="bgz" style="background-image:url(img/'+v[2]+')"></span><span class="t"><b>'+v[1]+'</b><span class="d">'+v[3]+'</span></span></a>'}).join('');
+
+/* paginador al final de cada sección */
+document.querySelectorAll('.view').forEach(function(sec){
+  var i=-1; VIEWS.forEach(function(v,k){if(v[0]===sec.dataset.v)i=k}); if(i<1)return;
+  var p=VIEWS[i-1], n=VIEWS[i+1], w=sec.querySelector('.wrap');
+  var h='<div class="pager">'+(p?'<a href="#'+p[0]+'"><img src="img/'+p[2]+'" alt=""><span><small>← Anterior</small><b>'+p[1]+'</b></span></a>':'<span></span>')+
+        (n?'<a class="next" href="#'+n[0]+'"><span><small>Siguiente →</small><b>'+n[1]+'</b></span><img src="img/'+n[2]+'" alt=""></a>':'')+'</div>';
+  w.insertAdjacentHTML('beforeend',h);
+});
+
+function route(){
+  var id=(location.hash||'#inicio').slice(1);
+  if(!document.querySelector('.view[data-v="'+id+'"]'))id='inicio';
+  document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.dataset.v===id)});
+  document.querySelectorAll('[data-l]').forEach(function(a){a.classList.toggle('on',a.dataset.l===id)});
+  var t=document.querySelector('#mtabs a.on'); if(t&&t.scrollIntoView&&window.innerWidth<=980)t.scrollIntoView({block:'nearest',inline:'center'});
+  window.scrollTo(0,0);
+  var name=''; VIEWS.forEach(function(v){if(v[0]===id&&id!=='inicio')name=v[1]+' · '});
+  document.title=name+'King Legacy Guía';
+}
+window.addEventListener('hashchange',route);
+
+/* ======================= DATOS ======================= */
+var BAL=[
+ ['s/longaevus.webp','Longavice','Z y X renovadas, con versión cargada (mantener la tecla)'],
+ ['s/hell-sword.webp','Hellsword','Z viaja más rápido · X rompe Ken 3 → 4'],
+ ['s/bloodmoon-twins.webp','Blood Moon','Z rompe Ken 5 → 3'],
+ ['s/authentic-triple-katana.webp','Authentic Triple Katana V2','X rompe Ken 5 → 3'],
+ ['s/acroscyth.webp','Acrocythe','Z sin retraso final · X rompe Ken 3 → 4 · E menos enfriamiento'],
+ ['s/abyssal-crab-axe.webp','Crab Axe','X con invulnerabilidad, menos distancia'],
+ ['s/dawnbreaker.webp','Dawn Breaker','X sin retraso final'],
+ ['f/rumble.webp','Rumble','V1 C rompe 2 Ken menos · V2 C más lento · V2 V +3 s de enfriamiento'],
+ ['f/pteranodon.webp','Pteranodon','Z, X y C usables volando; X más rápida y con hitbox mayor; C con menos enfriamiento'],
+ ['f/snow.webp','Snow V2','X sin retraso final'],
+ ['b/galleon.webp','Galleon','Vida 5 M → 3 M'],
+ ['g/thumb3.jpg','Gale Fist','C con menos enfriamiento'],
+ ['i/fishland.webp','Raza Fishman V3','Regeneración en agua 2x → 5x · nado +25 %'],
+ ['b/crimson-demon.webp','Raza Demon V3','Daño +10 % → +20 % · penalización 50 % → 40 %'],
+ ['i/sky-island.webp','Raza Angel V3','Vuelo un poco más lento, escala más con la vida que te queda']
+];
+$('balance').innerHTML=BAL.map(function(b){return '<tr><td><span class="mini"><img src="img/'+b[0]+'" alt="" loading="lazy">'+b[1]+'</span></td><td>'+b[2]+'</td></tr>'}).join('');
+
 var TIERS=[
  ['S','bS',[['tree','Tree'],['demon','Demon'],['magma','Magma','Desp.'],['dough','Dough','Desp.']]],
  ['A','bA',[['phoenix','Phoenix'],['light','Light','Desp.'],['dragon','Dragon','Mítica'],['pteranodon','Pteranodon'],['gate','Gate'],['toy','Toy'],['quake','Quake','Desp.'],['rumble','Rumble','Desp.'],['gravity','Gravity','Desp.'],['ice','Ice','Desp.'],['snow','Snow','Desp.'],['buddha','Buddha'],['control','Control']]],
  ['B','bB',[['gas','Gas'],['allosaurus','Allosaurus'],['palm','Palm'],['flame','Flame','Desp.'],['dark','Dark','Desp.'],['venom','Venom','Desp.'],['love','Love','Desp.'],['melody','Melody'],['gold','Gold'],['rubber','Rubber'],['spinosaurus','Spinosaurus'],['brachiosaurus','Brachiosaurus']]],
  ['C','bC',[['spirit','Spirit'],['magnet','Magnet'],['leopard','Leopard'],['mammoth','Mammoth'],['sand','Sand'],['string','String'],['barrier','Barrier']]],
  ['D','bD',[['telekinesis','Telekinesis'],['bomb','Bomb'],['shadow','Shadow'],['spike','Spike'],['wolf','Wolf'],['spin','Spin'],['smoke','Smoke'],['giraffe','Giraffe']]],
- ['?','bQ',[[null,'Erebus','Sin evaluar']]]
+ ['?','bQ',[['@erebus','Erebus','Sin evaluar']]]
 ];
-var USES=[
- ['Subir nivel / farm','magma','Tree o Magma Desp.','También: Demon, Light, Gravity Desp., Quake Desp., Dough Desp.'],
- ['PvP / recompensas','dough','Dough Desp. o Demon','También: Phoenix, Gate, Toy, Rumble Desp., Ice Desp.'],
- ['Jefes y eventos de mar','tree','Magma Desp. o Tree','También: Gravity Desp., Demon, Phoenix Desp., Quake Desp., Dragon'],
- ['Viajar (volar)','light','Light','También: Pteranodon, Dragon, Erebus'],
- ['Barata para empezar','flame','Magma o Light','También: Flame, Sand, String']
-];
-var VALUES=[['dragon','Dragon','Mítica',825],['dough','Dough','Legendaria',775],['phoenix','Phoenix','Legendaria',735],['pteranodon','Pteranodon','Mítica',725],['tree','Tree','Legendaria',700],['gate','Gate','Legendaria',690],['demon','Demon','Legendaria',650],['toy','Toy','Legendaria',637.5],['melody','Melody','Legendaria',615],['quake','Quake','Épica',425],['rumble','Rumble','Épica',410],['gas','Gas','Épica',410],['control','Control','Rara',325],['light','Light','Épica',275],['snow','Snow','Épica',265],['gravity','Gravity','Rara',215],['buddha','Buddha','Rara',210],['magma','Magma','Épica',190],['ice','Ice','Épica',125]];
+function fimg(k){return k==='@erebus'?'img/g/icon.jpg':'img/f/'+k+'.webp'}
+$('tiers').innerHTML=TIERS.map(function(t){
+  return '<div class="tier"><div class="lt '+t[1]+'">'+t[0]+'</div><div class="row">'+t[2].map(function(f){
+    return '<div class="fr"><img src="'+fimg(f[0])+'" alt="'+f[1]+'" title="'+f[1]+'" loading="lazy">'+(f[0]==='@erebus'?'<span class="nm">Erebus</span>':'')+'<small>'+(f[2]||'')+'</small></div>';
+  }).join('')+'</div></div>';
+}).join('');
 
-/* islas: [nombre, imagen, nivel, misiones [[texto,nivel]], botín] */
+var USES=[
+ ['Subir nivel / farm','tree','Tree o Magma Desp.','También: Demon, Light, Gravity Desp., Quake Desp., Dough Desp.'],
+ ['PvP / recompensas','dough','Dough Desp. o Demon','También: Phoenix, Gate, Toy, Rumble Desp., Ice Desp.'],
+ ['Jefes y eventos de mar','magma','Magma Desp. o Tree','También: Gravity Desp., Demon, Phoenix Desp., Quake Desp., Dragon'],
+ ['Viajar (volar)','light','Light','También: Pteranodon, Dragon, Erebus'],
+ ['Barata para empezar','flame','Magma o Light','También: Flame, Sand, String'],
+ ['La más valiosa','dragon','Dragon','Mítica tras la renovación; la más difícil de sacar en Gacha']
+];
+$('uses').innerHTML=USES.map(function(u){return '<div class="card pad use"><img src="img/f/'+u[1]+'.webp" alt="" loading="lazy"><div><div class="t">'+u[0]+'</div><b>'+u[2]+'</b><p>'+u[3]+'</p></div></div>'}).join('');
+
+var VALUES=[['dragon','Dragon','Mítica',825],['dough','Dough','Legendaria',775],['phoenix','Phoenix','Legendaria',735],['pteranodon','Pteranodon','Mítica',725],['tree','Tree','Legendaria',700],['gate','Gate','Legendaria',690],['demon','Demon','Legendaria',650],['toy','Toy','Legendaria',637.5],['melody','Melody','Legendaria',615],['quake','Quake','Épica',425],['rumble','Rumble','Épica',410],['gas','Gas','Épica',410],['control','Control','Rara',325],['light','Light','Épica',275],['snow','Snow','Épica',265],['gravity','Gravity','Rara',215],['buddha','Buddha','Rara',210],['magma','Magma','Épica',190],['ice','Ice','Épica',125]];
+$('values').innerHTML=VALUES.map(function(v){
+  var cls=v[2]==='Mítica'?'t-myth':v[2]==='Legendaria'?'t-new':'t-gray';
+  return '<tr><td><span class="mini"><img src="img/f/'+v[0]+'.webp" alt="" loading="lazy">'+v[1]+'</span></td><td><span class="tag '+cls+'">'+v[2]+'</span></td><td><b>'+String(v[3]).replace('.',',')+'</b></td><td><div class="bar"><i style="width:'+(v[3]/825*100)+'%"></i></div></td></tr>';
+}).join('');
+
+var GET=[
+ ['f/tree.webp','Frutas en el mapa','Aparecen en el suelo cada <b>1–2 horas</b> y desaparecen a los <b>15 minutos</b>. Recorre las islas.'],
+ ['f/gate.webp','Mercado Negro','Tienda con stock que rota. Se paga con Beli.'],
+ ['f/dragon.webp','Fruit Gacha','Tirada al azar con Beli. Dragon es la más difícil; Gas y Magma salen más.'],
+ ['b/sea-king.webp','Jefes y eventos','Cofres de jefes; el cofre del Depth King da frutas.'],
+ ['f/dough.webp','Intercambio','Ahora hasta 8 objetos por intercambio.'],
+ ['f/phoenix.webp','Permanentes','Tienda con Robux.']
+];
+$('getfruit').innerHTML=GET.map(function(g){return '<div class="card"><div class="cover" style="background-image:url(img/'+g[0]+')"></div><div class="pad"><h4>'+g[1]+'</h4><p>'+g[2]+'</p></div></div>'}).join('');
+
+/* ======================= MAPAS ======================= */
+var QA={'Smoky':'smoky','Tashi':'tashi','The Clown':'the-clown','The Captain':'the-captain','Karate Fishman':'karate-fishman','Shark Man':'shark-man','Dark Leg':'dark-leg','King of Snow':'king-snow','Candle Man':'candle-man','Bomb Man':'bomb-man','King of Sand':'king-of-sand','Ball Man':'ball-man','Rumble Man':'rumble-man','Leaders':'leader','Pasta':'pasta','Wolf':'wolf','Giraffe':'giraffe','Leo':'leo','Shadow Master':'shadow-master','True Karate Fishman':'true-karate-fishman','Quake Woman':'quake-woman','Combat Fishman':'combat-fishman','Sword Fishman':'sword-fishman','Seasoned Fishman':'seasoned-fishman','Expert Swordsman':'expert-swordman','Violet Samurai':'violet-samurai','Kitsune Samurai':'kitsune-samurai','Bear Man':'bear-man','Magician':'magician','Kappa':'kappa','Elite Skeleton':'elite-skeleton','Desert Thief':'desert-thief','Anubis':'anubis','Pharaoh':'pharaoh','Flame User':'flame-user','Sunken Vessel':'sunken-vessel','Biscuit Man':'biscuit-man','Dough Master':'dough-master','The Ice King':'ice-king','The Crimson Demon':'crimson-demon','Supreme Swordsman':'supreme-swordman','Sally':'sally','Dark Beard':'dark-beard','Pondere':'pondere','Hefty':'hefty','Lucidus':'lucidus','Lomeo':'lomeo','Prince Aria':'prince-aria','Floffy':'floffy','Fugitive':'fugitive','The Deep One':'the-deep-one',"Fishman King's Guard":'fishman-kings-guard','Saber Lord':'saber-lord','Cyborg Gorilla':'cyborg-gorilla','Ocean Gladiator':'ocean-gladiator','Tempest Tidebreaker':'tempest-tidebreaker','Abyssal Swordsman':'abyssal-swordsman','Prisoner of Gravity':'prisoner-of-gravity','Veyzor':'veyzor','Chaos Crab':'chaos-crab','Craberno':'craberno','Nightbound Explorer':'nightbound-explorer','Ancient Wayfarer':'ancient-wayfarer','Allosaurus':'allosaurus','Spinosaurus':'spinosaurus','Pteranodon':'pteranodon','Kraken':'kraken'};
 var SEAS={
 1:[
- ['Starter Island','starter-island','0–50',[['6 Soldiers','0'],['7 Clown Pirates','10'],['Smoky','20'],['Tashi','30'],['Especial: 3 Fried Chicken','—']],'Tashi: 25 % Tashi Blade (mejor con un amigo) · Fried Chicken: el mejor Beli al inicio'],
- ['Pirate Island','pirate-island','50–100',[['5 Clown Pirates','50'],['The Clown','75']],''],
- ['Soldier Island','soldier-island','100–180',[['6 Commanders','100'],['The Captain','120'],['Axe Hand','145']],''],
- ['Shark Island','shark-island','180–250',[['5 Fishman','180'],['Karate Fishman','200'],['Shark Man','230']],'Shark Man: 15 % Shark Blade'],
- ['Chef Ship','chef-ship','250–400',[['4 Trainer Chef','250'],['Dark Leg','300'],['Weapon Man','350']],''],
- ['Snow Island','snow-island','400–525',[['5 Snow Soldiers','400'],['King of Snow','450'],['Heavy Man','500']],''],
- ['Rocks Island','rocks-island','Especial',[['Encontrar 3 Diamonds','500']],''],
- ['Desert Island','sand-kingdom','525–800',[['Candle Man','525'],['Bomb Man','625'],['Especial: 2 Ancient Artifacts','625'],['King of Sand','725']],'Ancient Artifacts: muy buena para Beli'],
- ['Sky Island','sky-island','800–1000',[['4 Sky Soldiers','800'],['Ball Man','850'],['Rumble Man','900']],'Rumble Man: 5 % Pole'],
- ['Bubble Island','bubble-island','1000–1250',[['Especial: encontrar la llave','750'],['5 Soldiers','1000'],['Leaders','1100'],['Pasta','1150']],'La llave: mucho Beli, poca EXP'],
- ['Lobby Island','lobby-island','1250–1500',[['Wolf','1250'],['Giraffe','1325'],['Leo','1400']],''],
- ['Zombie Island','zombie-island','1500–1700',[['5 Zombies','1500'],['Shadow Master','1600']],'Shadow Master: 1 % Black Orb y Twilight Orb (invoca a Oars)'],
- ['War Island','war-island','1700–2000',[['6 New World Pirates','1700'],['6 Rear Admirals','1800'],['True Karate Fishman','1850'],['Quake Woman','1925']],'Quake Woman: 5 % Bisento · NPC de la misión al Segundo Mar'],
- ['Fishland','fishland','2000–2250',[['7 Fishmen','2000'],['Combat Fishman','2050'],['Sword Fishman','2100'],['8 Fishman Soldiers','2150'],['Seasoned Fishman','2200']],'Seasoned Fishman: ~30 % Mapa (para ir al Segundo Mar)'],
- ['Stone Arena','stone-arena','Jefe',[['Expert Swordsman','—']],'']
+ ['Starter Island','i/starter-island','0–50',[['6 Soldiers','0'],['7 Clown Pirates','10'],['Smoky','20'],['Tashi','30'],['Especial: 3 Fried Chicken','']],'Tashi: 25 % Tashi Blade (mejor con un amigo) · Fried Chicken: el mejor Beli al inicio'],
+ ['Pirate Island','i/pirate-island','50–100',[['5 Clown Pirates','50'],['The Clown','75']],''],
+ ['Soldier Island','i/soldier-island','100–180',[['6 Commanders','100'],['The Captain','120'],['Axe Hand','145']],''],
+ ['Shark Island','i/shark-island','180–250',[['5 Fishman','180'],['Karate Fishman','200'],['Shark Man','230']],'Shark Man: 15 % Shark Blade'],
+ ['Chef Ship','i/chef-ship','250–400',[['4 Trainer Chef','250'],['Dark Leg','300'],['Weapon Man','350']],''],
+ ['Snow Island','i/snow-island','400–525',[['5 Snow Soldiers','400'],['King of Snow','450'],['Heavy Man','500']],''],
+ ['Rocks Island','i/rocks-island','Especial',[['Encontrar 3 Diamonds','500']],''],
+ ['Desert Island','i/sand-kingdom','525–800',[['Candle Man','525'],['Bomb Man','625'],['Especial: 2 Ancient Artifacts','625'],['King of Sand','725']],'Ancient Artifacts: muy buena para Beli'],
+ ['Sky Island','i/sky-island','800–1000',[['4 Sky Soldiers','800'],['Ball Man','850'],['Rumble Man','900']],'Rumble Man: 5 % Pole'],
+ ['Bubble Island','i/bubble-island','1000–1250',[['Especial: encontrar la llave','750'],['5 Soldiers','1000'],['Leaders','1100'],['Pasta','1150']],'La llave: mucho Beli, poca EXP'],
+ ['Lobby Island','i/lobby-island','1250–1500',[['Wolf','1250'],['Giraffe','1325'],['Leo','1400']],''],
+ ['Zombie Island','i/zombie-island','1500–1700',[['5 Zombies','1500'],['Shadow Master','1600']],'Shadow Master: 1 % Black Orb y Twilight Orb (invoca a Oars)'],
+ ['War Island','i/war-island','1700–2000',[['6 New World Pirates','1700'],['6 Rear Admirals','1800'],['True Karate Fishman','1850'],['Quake Woman','1925']],'Quake Woman: 5 % Bisento · NPC de la misión al Segundo Mar'],
+ ['Fishland','i/fishland','2000–2250',[['7 Fishmen','2000'],['Combat Fishman','2050'],['Sword Fishman','2100'],['8 Fishman Soldiers','2150'],['Seasoned Fishman','2200']],'Seasoned Fishman: ~30 % Mapa (para ir al Segundo Mar)'],
+ ['Stone Arena','i/stone-arena','Jefe',[['Expert Swordsman','']],'']
 ],
 2:[
- ['Floresco Town (parte 1)',null,'2250–2400',[['5 Beast Pirates','2250'],['6 Beast Pirates','2300'],['Snake Man','2350']],'Buen lugar para subir Haki rápido'],
- ['Hibernus Land',null,'2400–2550',[['5 Bandit Beast Pirates','2400'],['6 Powerful Beast Pirate','2450'],['Violet Samurai','2500']],''],
- ['Floresco Town (parte 2)',null,'2550–2700',[['Rabbit Man','2550'],['Bat Man','2600'],['Kitsune Samurai','2650']],''],
- ['Carcer',null,'2700–2850',[['5 Elite Beast Pirate','2700'],['6 Elite Beast Pirate','2750'],['Bear Man','2800']],''],
- ['Torrefacio',null,'2850–2950',[['Magician','2850'],['Pachy Woman','2900']],''],
- ['Viridans',null,'2950–3000',[['Kappa','2950'],['Mammoth Man','3000']],'Muelle: NPC de Despertar y The Squid (Tercer Mar)'],
- ['Skull Island','skull-island','3000–3100',[['5 Skull Pirates','3025'],['Elite Skeleton','3075']],'Elite Skeleton: 0,5 % Orange Orb'],
- ['Dead Tundra','dead-tundra','3100–3200',[['Desert Thief','3125'],['Anubis','3150'],['Pharaoh','3175'],['Flame User','3200']],'Anubis: 10 % Anubis Axe · Flame User: 1 % Adventure Knife'],
- ['Loaf Island','loaf-island','3200–3300',[['4 Chess Soldiers','3200'],['Sunken Vessel','3225'],['Biscuit Man','3250'],['Dough Master','3275']],'Sunken Blade 5 % · Biscuit Shoulder y Cookie Sword 5 % · Blue Scarf 5 % · aquí sale Ms. Mother'],
- ['Shred Endangering','shred-endangering','3300–3400',[['4 Azlan','3300'],['4 The Volcano','3325'],['The Ice King','3350'],['The Crimson Demon','3375']],'Ice Crystal 1 % · Magma Crystal 1 % · Tengu Mask 5 % · Oni Mask 5 %'],
- ['Pirate Skull Island','pirate-skull-island','3400–3500',[['4 Dark Beard Servants','3400'],['Supreme Swordsman','3425'],['Sally','3450'],['Dark Beard','3475']],'Servants: ~1 % permiso para invocar a Dark Beard'],
- ['Soldier Headquarters','soldier-headquarters','3500–3600',[['5 Vice Admirals','3500'],['Pondere','3525'],['Hefty','3550'],['Lucidus','3575']],'Vice Admirals: ~1 % permiso de Lucidus · Lucidus Coat ~1 %'],
- ['Fiore','fiore','3600–4000',[['Lomeo','3675'],['Prince Aria','3700'],['Floffy','3775'],['Devastate · Physicus · Ryu','—']],'Jack Stones (ático de la mansión, trampilla secreta) y el Kraken'],
- ['Lavahold Prison','lavahold-prison','Mazmorra 2250+',[['Shadowbane · Firelord · Volcanus','—'],['Lightbane · Darkbane Sentinel · Ravthus','—']],'']
+ ['Floresco Town (parte 1)','i/japan-island','2250–2400',[['5 Beast Pirates','2250'],['6 Beast Pirates','2300'],['Snake Man','2350']],'Buen lugar para subir Haki rápido'],
+ ['Hibernus Land','b/violet-samurai','2400–2550',[['5 Bandit Beast Pirates','2400'],['6 Powerful Beast Pirate','2450'],['Violet Samurai','2500']],''],
+ ['Floresco Town (parte 2)','b/kitsune-samurai','2550–2700',[['Rabbit Man','2550'],['Bat Man','2600'],['Kitsune Samurai','2650']],''],
+ ['Carcer','b/bear-man','2700–2850',[['5 Elite Beast Pirate','2700'],['6 Elite Beast Pirate','2750'],['Bear Man','2800']],''],
+ ['Torrefacio','b/magician','2850–2950',[['Magician','2850'],['Pachy Woman','2900']],''],
+ ['Viridans','b/kappa','2950–3000',[['Kappa','2950'],['Mammoth Man','3000']],'Muelle: NPC de Despertar y The Squid (Tercer Mar)'],
+ ['Skull Island','i/skull-island','3000–3100',[['5 Skull Pirates','3025'],['Elite Skeleton','3075']],'Elite Skeleton: 0,5 % Orange Orb'],
+ ['Dead Tundra','i/dead-tundra','3100–3200',[['Desert Thief','3125'],['Anubis','3150'],['Pharaoh','3175'],['Flame User','3200']],'Anubis: 10 % Anubis Axe · Flame User: 1 % Adventure Knife'],
+ ['Loaf Island','i/loaf-island','3200–3300',[['4 Chess Soldiers','3200'],['Sunken Vessel','3225'],['Biscuit Man','3250'],['Dough Master','3275']],'Sunken Blade 5 % · Biscuit Shoulder y Cookie Sword 5 % · Blue Scarf 5 % · aquí sale Ms. Mother'],
+ ['Shred Endangering','i/shred-endangering','3300–3400',[['4 Azlan','3300'],['4 The Volcano','3325'],['The Ice King','3350'],['The Crimson Demon','3375']],'Ice Crystal 1 % · Magma Crystal 1 % · Tengu Mask 5 % · Oni Mask 5 %'],
+ ['Pirate Skull Island','i/pirate-skull-island','3400–3500',[['4 Dark Beard Servants','3400'],['Supreme Swordsman','3425'],['Sally','3450'],['Dark Beard','3475']],'Servants: ~1 % permiso para invocar a Dark Beard'],
+ ['Soldier Headquarters','i/soldier-headquarters','3500–3600',[['5 Vice Admirals','3500'],['Pondere','3525'],['Hefty','3550'],['Lucidus','3575']],'Vice Admirals: ~1 % permiso de Lucidus · Lucidus Coat ~1 %'],
+ ['Fiore','i/fiore','3600–4000',[['Lomeo','3675'],['Prince Aria','3700'],['Floffy','3775'],['Kraken','']],'Jack Stones (ático de la mansión, trampilla secreta) · también Devastate, Physicus y Ryu'],
+ ['Lavahold Prison','i/lavahold-prison','Mazmorra 2250+',[['Shadowbane · Firelord · Volcanus',''],['Lightbane · Darkbane Sentinel · Ravthus','']],'']
 ],
 3:[
- ['The Unearthly','the-unearthly','4000–4300',[['4 Deep Divers','—'],['Fugitive','—'],['Fishman King\'s Guard','—'],['The Deep One','—'],['Saber Lord (jefe)','—']],'NPC: Unearthly Guardian, Jack Stones, Gacha, Mercado Negro'],
- ['The Shallow','the-shallow','4300–4400',[['5 Jungle Gorillas','—'],['5 Wilderness Gorillas','—'],['5 Jungle Apes','—'],['Cyborg Gorilla','—']],'NPC: Mystic Bookkeeper, Material Dealer, Racekeeper'],
- ['Drakenhold Fortress','drakenhold-fortress','4400–4550',[['Tres misiones de mini-jefe','—'],['Ocean Gladiator','—']],'NPC: Serpentforger Elwyn, Sea\'s Codex, Strange Pond'],
- ['Forgotten Coliseum','forgotten-coliseum','4550–4800',[['Tempest Tidebreaker','—'],['Abyssal Swordsman','—']],'NPC: Ryn Storm, Sea Citizen, Man In The Bubble'],
- ['Land of Detention','land-of-detention','4800–4900',[['4 Rogue Prisoners','4800'],['4 Prisoner Buccaneers','—'],['Prisoner of Gravity','4875']],'NPC: Dravhiel, Juste, Passive Tree, Portal de Mazmorra'],
- ['Crownfall Isle','crownfall-isle','4900–5000',[['Veyzor','—'],['Chaos Crab','—'],['Craberno','—']],'Misión secundaria · NPC: Tiki Taka'],
- ['Primeval Isle','primeval-isle','5000–5450',[['Nightbound Explorer','—'],['Ancient Wayfarer','—'],['Allosaurus · Spinosaurus · Pteranodon','—']],'Última isla, hasta el nivel máximo · NPC: Whirlseer'],
- ['Luma Grove','luma-grove','Misión',[['Mejora Kioru V2','—']],'NPC: Mikaru'],
- ['Islas de raza',null,'4000+',[['Animal · Angel · Demon · Gale','—'],['Fish · Human · Sea Beast','—']],'Progreso de razas V3']
+ ['The Unearthly','i/the-unearthly','4000–4300',[['4 Deep Divers',''],['Fugitive',''],["Fishman King's Guard",''],['The Deep One',''],['Saber Lord','']],'NPC: Unearthly Guardian, Jack Stones, Gacha, Mercado Negro'],
+ ['The Shallow','i/the-shallow','4300–4400',[['5 Jungle Gorillas',''],['5 Wilderness Gorillas',''],['5 Jungle Apes',''],['Cyborg Gorilla','']],'NPC: Mystic Bookkeeper, Material Dealer, Racekeeper'],
+ ['Drakenhold Fortress','i/drakenhold-fortress','4400–4550',[['Tres misiones de mini-jefe',''],['Ocean Gladiator','']],"NPC: Serpentforger Elwyn, Sea's Codex, Strange Pond"],
+ ['Forgotten Coliseum','i/forgotten-coliseum','4550–4800',[['Tempest Tidebreaker',''],['Abyssal Swordsman','']],'NPC: Ryn Storm, Sea Citizen, Man In The Bubble'],
+ ['Land of Detention','i/land-of-detention','4800–4900',[['4 Rogue Prisoners','4800'],['4 Prisoner Buccaneers',''],['Prisoner of Gravity','4875']],'NPC: Dravhiel, Juste, Passive Tree, Portal de Mazmorra'],
+ ['Crownfall Isle','i/crownfall-isle','4900–5000',[['Veyzor',''],['Chaos Crab',''],['Craberno','']],'Misión secundaria · NPC: Tiki Taka'],
+ ['Primeval Isle','i/primeval-isle','5000–5450',[['Nightbound Explorer',''],['Ancient Wayfarer',''],['Allosaurus',''],['Spinosaurus',''],['Pteranodon','']],'Última isla, hasta el nivel máximo · NPC: Whirlseer'],
+ ['Luma Grove','i/luma-grove','Misión',[['Mejora Kioru V2','']],'NPC: Mikaru'],
+ ['Islas de raza','g/thumb3','4000+',[['Animal · Angel · Demon · Gale',''],['Fish · Human · Sea Beast','']],'Progreso de razas V3']
 ]};
+function islandCard(i){
+  var cov='img/'+i[1]+(i[1].indexOf('g/')===0?'.jpg':'.webp');
+  var txt=(i[0]+' '+i[2]+' '+i[3].map(function(q){return q.join(' ')}).join(' ')+' '+i[4]).toLowerCase();
+  return {t:txt,h:'<div class="card isl"><div class="cover" style="background-image:url('+cov+')"><span class="lvl">'+i[2]+'</span></div>'+
+    '<div class="body"><h4>'+i[0]+'</h4><ul class="q">'+i[3].map(function(q){
+      var a=QA[q[0]]?'img/b/'+QA[q[0]]+'.webp':cov;
+      return '<li><img src="'+a+'" alt="" loading="lazy"><span class="n">'+q[0]+'</span><span class="lv">'+(q[1]?'Nv. '+q[1]:'')+'</span></li>';
+    }).join('')+'</ul>'+(i[4]?'<div class="loot">'+i[4]+'</div>':'')+'</div></div>'};
+}
+var sea='1';
+function renderIslands(){
+  var q=$('q').value.trim().toLowerCase();
+  var list=q?[].concat(SEAS[1],SEAS[2],SEAS[3]):SEAS[sea];
+  var html=list.map(islandCard).filter(function(c){return !q||c.t.indexOf(q)>-1}).map(function(c){return c.h}).join('');
+  $('islands').innerHTML=html; $('empty').style.display=html?'none':'block';
+  document.querySelectorAll('#seas button').forEach(function(b){b.classList.toggle('on',!q&&b.dataset.s===sea)});
+}
+document.querySelectorAll('#seas button').forEach(function(b){b.onclick=function(){sea=b.dataset.s;$('q').value='';renderIslands()}});
+$('q').addEventListener('input',renderIslands);
+renderIslands();
 
-/* jefes: [nombre, img, dónde, cuándo, premio, etiqueta] */
-var BOSSES=[
- ['Depth King',null,'Tercer Mar','Cada ~3 h · ~11 M vida · escudo 1,5 M','Depth Scale, Depth Crystal, Depth King\'s Blood, Turtle Core · Tail y Shell · cofre con True Muramasa','Nuevo'],
- ['Sea King','sea-king','En el mar (Legacy Island)','Cada 1 h · ~1,57 M vida','Cofres · Sea King\'s Blood (2.º mar)',''],
- ['Hydra','hydra','En el mar','En lugar del 4.º Sea King','Cofres · Sea King\'s Blood (2.º mar)',''],
- ['Ghost Ship','ghost-ship','En el mar','Cada 1 h – 1 h 40 min','3–5 cofres Tier 1',''],
- ['Kraken','kraken','Mystery Altar (Viridans)','Con Heart of Sea · 6 min','Kraken Cache + acceso al Tercer Mar',''],
- ['King Samurai','king-samurai','Segundo Mar','Cada 3–4 h','Muramasa',''],
- ['Saber Lord','saber-lord','The Unearthly','Raid','Saber V2',''],
- ['Dark Beard','dark-beard','Pirate Skull Island','Permiso de los Servants (~1 %)','—',''],
- ['Lucidus','lucidus','Soldier Headquarters','Permiso de los Vice Admirals (~1 %)','Lucidus Coat ~1 %',''],
- ['Ms. Mother','ms-mother','Loaf Island','Requiere equipo','—',''],
- ['Galleon','galleon','En el mar','Vida bajada a 3 M','—','Cambio'],
- ['Jack-O\'-Lantern','jack-o-lantern','Tercer Mar','Evento Halloween','Withered Straw','Evento']
+/* ======================= FARM ======================= */
+var FARM=[
+ ['i/war-island.webp','EXP','Misión más alta posible','Las misiones de jefe dan más EXP que las de grupo. Cambia de isla en cuanto subas de rango.'],
+ ['f/magma.webp','EXP','Fruta de área','<b>Tree</b> o <b>Magma Desp.</b> limpian grupos enteros. Tree permite seguir pegando entre enfriamientos.'],
+ ['g/thumb3.jpg','EXP','Códigos de 2x EXP','Actívalos al empezar una sesión larga. Ver <a href="#codigos">Códigos</a>.'],
+ ['i/primeval-isle.webp','EXP','Ruta de niveles','1–2250 Primer Mar → 2250–4000 Segundo Mar → 4000–5450 Tercer Mar (Primeval Isle hasta el máximo).'],
+ ['i/starter-island.webp','Beli','Misiones especiales','Fried Chicken (Starter, sin nivel), Ancient Artifacts (Desert, 625), la llave (Bubble, 750).'],
+ ['b/ghost-ship.webp','Beli','Ghost Ship','Al hundirlo salen 3–5 cofres al mar.']
 ];
+$('farmcards').innerHTML=FARM.map(function(f){return '<div class="card"><div class="cover" style="background-image:url(img/'+f[0]+')"><span class="lvl">'+f[1]+'</span></div><div class="pad"><h4>'+f[2]+'</h4><p>'+f[3]+'</p></div></div>'}).join('');
+var DROPS=[
+ ['a/oni-mask','Oni Mask','b/crimson-demon','The Crimson Demon','Shred Endangering','5 %'],
+ ['a/lucidus-coat','Lucidus Coat','b/lucidus','Lucidus','Soldier Headquarters','~1 %'],
+ ['a/tengu-mask','Tengu Mask','b/ice-king','The Ice King','Shred Endangering','5 %'],
+ ['a/blue-scarf','Blue Scarf','b/dough-master','Dough Master','Loaf Island','5 %'],
+ ['s/cookie-sword','Cookie Sword','b/biscuit-man','Biscuit Man','Loaf Island','5 %'],
+ ['s/sunken-blade','Sunken Blade','b/sunken-vessel','Sunken Vessel','Loaf Island','5 %'],
+ ['s/anubis-axe','Anubis Axe','b/anubis','Anubis','Dead Tundra','10 %'],
+ ['s/adventure-knife','Adventure Knife','b/flame-user','Flame User','Dead Tundra','1 %'],
+ ['s/pole','Pole','b/rumble-man','Rumble Man','Sky Island','5 %'],
+ ['s/shark-blade','Shark Blade','b/shark-man','Shark Man','Shark Island','15 %'],
+ ['s/tashi-blade','Tashi Blade','b/tashi','Tashi','Starter Island','25 %'],
+ ['b/quake-woman','Bisento','b/quake-woman','Quake Woman','War Island','5 %'],
+ ['b/shadow-master','Twilight Orb / Black Orb','b/shadow-master','Shadow Master','Zombie Island','1 %'],
+ ['s/muramasa','True Muramasa','i/the-unearthly','Cofre del Depth King','Tercer Mar','~4 %']
+];
+$('drops').innerHTML=DROPS.map(function(d){return '<tr><td><span class="mini"><img src="img/'+d[0]+'.webp" alt="" loading="lazy">'+d[1]+'</span></td><td><span class="mini"><img src="img/'+d[2]+'.webp" alt="" loading="lazy">'+d[3]+'</span></td><td>'+d[4]+'</td><td><b>'+d[5]+'</b></td></tr>'}).join('');
 
-/* espadas: [nombre, img, cómo, etiqueta] */
+/* ======================= JEFES ======================= */
+var BOSSES=[
+ ['Depth King','i/the-unearthly.webp','Tercer Mar','Cada ~3 h · ~11 M vida · escudo 1,5 M',"Depth Scale, Depth Crystal, Depth King's Blood, Turtle Core · Tail y Shell · cofre con True Muramasa",'Nuevo','Imagen: Tercer Mar'],
+ ['Sea King','b/sea-king.webp','En el mar (Legacy Island)','Cada 1 h · ~1,57 M vida',"Cofres · Sea King's Blood (2.º mar)",'',''],
+ ['Hydra','b/hydra.webp','En el mar','En lugar del 4.º Sea King',"Cofres · Sea King's Blood (2.º mar)",'',''],
+ ['Ghost Ship','b/ghost-ship.webp','En el mar','Cada 1 h – 1 h 40 min','3–5 cofres Tier 1','',''],
+ ['Kraken','b/kraken.webp','Mystery Altar (Viridans)','Con Heart of Sea · 6 min','Kraken Cache + acceso al Tercer Mar','',''],
+ ['King Samurai','b/king-samurai.webp','Segundo Mar','Cada 3–4 h','Muramasa','',''],
+ ['Saber Lord','b/saber-lord.webp','The Unearthly','Raid','Saber V2','',''],
+ ['Dark Beard','b/dark-beard.webp','Pirate Skull Island','Permiso de los Servants (~1 %)','—','',''],
+ ['Lucidus','b/lucidus.webp','Soldier Headquarters','Permiso de los Vice Admirals (~1 %)','Lucidus Coat ~1 %','',''],
+ ['Ms. Mother','b/ms-mother.webp','Loaf Island','Requiere equipo','—','',''],
+ ['Galleon','b/galleon.webp','En el mar','Vida bajada a 3 M','—','Cambio',''],
+ ["Jack-O'-Lantern",'b/jack-o-lantern.webp','Tercer Mar','Evento Halloween','Withered Straw','Evento',''],
+ ['Cyborg Gorilla','b/cyborg-gorilla.webp','The Shallow','Misión 4300–4400','—','',''],
+ ['Prisoner of Gravity','b/prisoner-of-gravity.webp','Land of Detention','Misión 4875+','—','',''],
+ ['Expert Swordsman','b/expert-swordman.webp','Stone Arena','Jefe del Primer Mar','—','','']
+];
+$('bosses').innerHTML=BOSSES.map(function(b){
+  var tag=b[5]?' <span class="tag '+(b[5]==='Nuevo'?'t-new':b[5]==='Evento'?'t-myth':'t-blue')+'">'+b[5]+'</span>':'';
+  return '<div class="card"><div class="cover" style="background-image:url(img/'+b[1]+')">'+(b[6]?'<span class="cap">'+b[6]+'</span>':'')+'</div><div class="pad"><h4>'+b[0]+tag+'</h4><dl class="kv"><dt>Dónde</dt><dd>'+b[2]+'</dd><dt>Cuándo</dt><dd>'+b[3]+'</dd><dt>Premio</dt><dd>'+b[4]+'</dd></dl></div></div>';
+}).join('');
+
+/* ======================= EVENTOS FIJOS ======================= */
+var FIXED=[
+ ['f/tree.webp','Frutas en el mapa','Cada 1–2 h · duran 15 min'],
+ ['b/sea-king.webp','Sea King','Cada hora'],
+ ['b/hydra.webp','Hydra','En lugar del 4.º Sea King'],
+ ['b/ghost-ship.webp','Ghost Ship','Cada 1 h – 1 h 40 min'],
+ ['i/the-unearthly.webp','Depth King','Cada ~3 h (Tercer Mar)'],
+ ['g/thumb4.jpg','Pase de Batalla','Nuevo en la Act. 11']
+];
+$('fixed').innerHTML=FIXED.map(function(f){return '<div class="card item"><img src="img/'+f[0]+'" alt="" loading="lazy"><div><h4>'+f[1]+'</h4><p>'+f[2]+'</p></div></div>'}).join('');
+
+/* ======================= EQUIPO ======================= */
 var SWORDS=[
- ['True Muramasa',null,'Cofre del Depth King (~4 %). Distinta de la Muramasa normal.','Nueva'],
+ ['True Muramasa','muramasa','Cofre del Depth King (~4 %). Distinta de la Muramasa normal.','Nueva',1],
  ['Muramasa','muramasa','King Samurai (2.º mar). Renovada en la Act. 11.','Cambio'],
  ['Saber V2','saber','Saber Lord + Kraken Cache.',''],
  ['Dreadbroom','dreadbroom','Crafteo del evento de Halloween.','Evento'],
  ['Longavice','longaevus','Z y X renovadas con carga.','Cambio'],
  ['Acrocythe','acroscyth','Teletransporta al enemigo cada 5 golpes.','Cambio'],
  ['Hellsword','hell-sword','Herrero del Segundo Mar.','Cambio'],
+ ['Blood Moon','bloodmoon-twins','Z rompe menos Ken (5 → 3).','Cambio'],
+ ['Authentic Triple Katana','authentic-triple-katana','V2: X rompe Ken 5 → 3.','Cambio'],
+ ['Dawn Breaker','dawnbreaker','X sin retraso final.','Cambio'],
+ ['Crab Axe','abyssal-crab-axe','X con invulnerabilidad.','Cambio'],
  ['Anubis Axe','anubis-axe','Anubis, Dead Tundra (10 %).',''],
  ['Sunken Blade','sunken-blade','Sunken Vessel, Loaf Island (5 %).',''],
  ['Cookie Sword','cookie-sword','Biscuit Man, Loaf Island (5 %).',''],
@@ -549,64 +712,18 @@ var ACCS=[
  ['Biscuit Shoulder','biscuit-shoulder','Biscuit Man, Loaf Island (5 %).'],
  ['Sea King Jaw','sea-king-jaw','Sea King.']
 ];
-var CODES=[['HALLOWEENRESET','Reinicio de estadísticas'],['TRADE8SLOTS','Recompensa Act. 11'],['PITYSYSTEM','Recompensa Act. 11'],['LEGACYISLAND','Recompensa Act. 11'],['MYTHICALDRAGON','Recompensa Act. 11'],['4BVISITS','Recompensa'],['<3LEEPUNGG','30 min de 2x EXP'],['WELCOMETOKINGLEGACY','30 min de 2x EXP'],['FREESTATSRESET','Reinicio de estadísticas'],['2MFAV','Reinicio de estadísticas'],['DragonColorRefund','50 gemas']];
-
-/* ================= RENDER ================= */
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function $(id){return document.getElementById(id)}
-function initials(n){return n.split(/[\s'-]+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()}
-
-$('tiers').innerHTML=TIERS.map(function(t){
-  return '<div class="tier"><div class="lt '+t[1]+'">'+t[0]+'</div><div class="row">'+t[2].map(function(f){
-    var pic=f[0]?'<img src="img/f/'+f[0]+'.webp" alt="'+f[1]+'" title="'+f[1]+'" loading="lazy">':'<div class="ph">'+f[1]+'</div>';
-    return '<div class="fr">'+pic+'<small>'+(f[2]||'')+'</small></div>';
-  }).join('')+'</div></div>';
-}).join('');
-
-$('uses').innerHTML=USES.map(function(u){
-  return '<div class="card pad use"><img src="img/f/'+u[1]+'.webp" alt="" loading="lazy"><div><div class="t">'+u[0]+'</div><b>'+u[2]+'</b><p>'+u[3]+'</p></div></div>';
-}).join('');
-
-$('values').innerHTML=VALUES.map(function(v){
-  var cls=v[2]==='Mítica'?'t-myth':v[2]==='Legendaria'?'t-new':'t-gray';
-  return '<tr><td><span class="mini"><img src="img/f/'+v[0]+'.webp" alt="" loading="lazy">'+v[1]+'</span></td><td><span class="tag '+cls+'">'+v[2]+'</span></td><td><b>'+String(v[3]).replace('.',',')+'</b></td><td><div class="bar"><i style="width:'+(v[3]/825*100)+'%"></i></div></td></tr>';
-}).join('');
-
-function islandCard(i){
-  var cover=i[1]?'<div class="cover" style="background-image:url(img/i/'+i[1]+'.webp)"><span class="lvl">'+i[2]+'</span></div>'
-                :'<div class="cover ph">'+initials(i[0])+'<span class="lvl">'+i[2]+'</span></div>';
-  return '<div class="card isl" data-t="'+esc((i[0]+' '+i[2]+' '+i[3].map(function(q){return q.join(' ')}).join(' ')+' '+i[4]).toLowerCase())+'">'+cover+
-    '<div class="body"><h4>'+i[0]+'</h4><ul class="q">'+i[3].map(function(q){return '<li><span>'+q[0]+'</span><span>'+(q[1]==='—'?'':'Nv. '+q[1])+'</span></li>'}).join('')+'</ul>'+
-    (i[4]?'<div class="loot">'+i[4]+'</div>':'')+'</div></div>';
-}
-var sea='1';
-function renderIslands(){
-  var q=$('q').value.trim().toLowerCase(), html='';
-  var list=q?[].concat(SEAS[1],SEAS[2],SEAS[3]):SEAS[sea];
-  list.forEach(function(i){var c=islandCard(i); if(!q||c.indexOf('data-t="')>-1&&c.split('data-t="')[1].split('"')[0].indexOf(q)>-1) html+=c;});
-  $('islands').innerHTML=html; $('empty').style.display=html?'none':'block';
-  document.querySelectorAll('#seas button').forEach(function(b){b.classList.toggle('on',!q&&b.dataset.s===sea)});
-}
-document.querySelectorAll('#seas button').forEach(function(b){b.onclick=function(){sea=b.dataset.s;$('q').value='';renderIslands()}});
-$('q').addEventListener('input',renderIslands);
-renderIslands();
-
-$('bosses').innerHTML=BOSSES.map(function(b){
-  var cover=b[1]?'<div class="cover" style="background-image:url(img/b/'+b[1]+'.webp)"></div>':'<div class="cover ph">'+initials(b[0])+'</div>';
-  var tag=b[5]?' <span class="tag '+(b[5]==='Nuevo'?'t-new':'t-blue')+'">'+b[5]+'</span>':'';
-  return '<div class="card boss">'+cover+'<div class="pad"><h4>'+b[0]+tag+'</h4><dl class="kv"><dt>Dónde</dt><dd>'+b[2]+'</dd><dt>Cuándo</dt><dd>'+b[3]+'</dd><dt>Premio</dt><dd>'+b[4]+'</dd></dl></div></div>';
-}).join('');
-
-function itemCard(name,img,dir,txt,tag){
-  var pic=img?'<img src="img/'+dir+'/'+img+'.webp" alt="'+name+'" loading="lazy">':'<div class="ph">'+initials(name)+'</div>';
+function itemCard(name,src,txt,tag,gold){
   var t=tag?' <span class="tag '+(tag==='Nueva'?'t-new':tag==='Evento'?'t-myth':'t-blue')+'">'+tag+'</span>':'';
-  return '<div class="card item">'+pic+'<div><h4>'+name+t+'</h4><p>'+txt+'</p></div></div>';
+  return '<div class="card item"><img src="'+src+'" alt="'+name+'" loading="lazy"'+(gold?' class="gold"':'')+'><div><h4>'+name+t+'</h4><p>'+txt+'</p></div></div>';
 }
-$('swords').innerHTML=SWORDS.map(function(s){return itemCard(s[0],s[1],'s',s[2],s[3])}).join('');
-$('accs').innerHTML=ACCS.map(function(a){return itemCard(a[0],a[1],'a',a[2],'')}).join('');
+$('swords').innerHTML=SWORDS.map(function(s){return itemCard(s[0],'img/s/'+s[1]+'.webp',s[2],s[3],s[4])}).join('');
+$('accs').innerHTML=ACCS.map(function(a){return itemCard(a[0],'img/a/'+a[1]+'.webp',a[2],'')}).join('');
 
+/* ======================= CÓDIGOS ======================= */
+var CODES=[['HALLOWEENRESET','Reinicio de estadísticas'],['TRADE8SLOTS','Recompensa Act. 11'],['PITYSYSTEM','Recompensa Act. 11'],['LEGACYISLAND','Recompensa Act. 11'],['MYTHICALDRAGON','Recompensa Act. 11'],['4BVISITS','Recompensa'],['<3LEEPUNGG','30 min de 2x EXP'],['WELCOMETOKINGLEGACY','30 min de 2x EXP'],['FREESTATSRESET','Reinicio de estadísticas'],['2MFAV','Reinicio de estadísticas'],['DragonColorRefund','50 gemas']];
 $('codes').innerHTML=CODES.map(function(c){
-  return '<div class="card code"><div><code>'+esc(c[0])+'</code><br><span>'+c[1]+'</span></div><button class="copy" data-c="'+esc(c[0])+'">Copiar</button></div>';
+  var im=/EXP/.test(c[1])?'g/thumb3.jpg':/gemas/.test(c[1])?'f/dragon.webp':/Reinicio/.test(c[1])?'g/thumb4.jpg':'g/icon.jpg';
+  return '<div class="card code"><img src="img/'+im+'" alt=""><div class="c"><code>'+esc(c[0])+'</code><span>'+c[1]+'</span></div><button class="copy" data-c="'+esc(c[0])+'">Copiar</button></div>';
 }).join('');
 document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){
   var v=b.getAttribute('data-c');
@@ -614,16 +731,7 @@ document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){
   if(navigator.clipboard){navigator.clipboard.writeText(v).then(done,done)}else{done()}
 }});
 
-/* menú activo + botón subir */
-var links=[].slice.call(document.querySelectorAll('#menu a'));
-var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-window.addEventListener('scroll',function(){
-  var y=window.scrollY+90, cur=0;
-  secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i});
-  links.forEach(function(a,i){a.classList.toggle('on',i===cur&&window.scrollY>300)});
-  $('totop').classList.toggle('show',window.scrollY>600);
-},{passive:true});
-$('totop').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+route();
 </script>
 </body>
 </html>
