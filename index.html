@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King Legacy Guía</title>
+<meta name="description" content="Guía en español de King Legacy (Legado del Rey) — Actualización 11 Parte 1: frutas, mapas, misiones, jefes, eventos y farm.">
+<style>
+:root{
+  --bg:#0f1420; --panel:#171e2e; --panel2:#1e2739; --text:#e8ecf4; --muted:#9aa6bd;
+  --line:#2a3550; --acc:#f2b632; --acc2:#3fb6ff;
+  --s:#ff4d5e; --a:#ff9f40; --b:#f2d64b; --c:#5fd38d; --d:#7c8aa5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#1b2a4a,#0f1420 70%);border-bottom:1px solid var(--line);padding:28px 16px 18px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem)}
+h1 span{color:var(--acc)}
+.sub{color:var(--muted);margin:.3rem 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem}
+nav{position:sticky;top:0;z-index:5;background:rgba(15,20,32,.96);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;color:var(--muted);text-decoration:none;padding:12px 12px;font-size:.92rem}
+nav a:hover{color:var(--acc)}
+section{padding:26px 0 8px;border-bottom:1px solid var(--line)}
+h2{font-size:1.45rem;margin:0 0 12px;color:var(--acc)}
+h3{font-size:1.1rem;margin:20px 0 8px;color:var(--acc2)}
+p{margin:.4rem 0}
+.muted{color:var(--muted);font-size:.9rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--acc);font-weight:600;position:sticky;top:0}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+tr:last-child td{border-bottom:0}
+.tier{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0}
+.tier b{display:flex;align-items:center;justify-content:center;min-width:56px;font-size:1.4rem;color:#111}
+.tier div{padding:10px 12px;background:var(--panel);flex:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.f{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:.9rem}
+.f small{color:var(--muted)}
+.tS{background:var(--s)}.tA{background:var(--a)}.tB{background:var(--b)}.tC{background:var(--c)}.tD{background:var(--d)}
+.new{color:#111;background:var(--acc);border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:700;margin-left:4px}
+input[type=search]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:1rem;margin:6px 0 4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer;font-size:.92rem}
+.tabs button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+.sea{display:none}.sea.on{display:block}
+ol,ul{margin:.3rem 0;padding-left:1.3rem}
+li{margin:.25rem 0}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.92rem}
+a{color:var(--acc2)}
+footer{padding:22px 0 40px;color:var(--muted);font-size:.88rem}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>King Legacy <span>· Legado del Rey</span></h1>
+  <p class="sub">Guía en español — Actualización 11 Parte 1 · Sea King Games · Roblox</p>
+  <div class="badges">
+    <span class="badge">Nivel máximo: 5450</span>
+    <span class="badge">3 mares</span>
+    <span class="badge">Act. 11 P1: 6-nov-2026</span>
+    <span class="badge">Revisado: 1-dic-2026</span>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#novedades">Novedades</a><a href="#frutas">Frutas top</a><a href="#conseguir">Conseguir frutas</a><a href="#mapas">Mapas y misiones</a><a href="#viajar">Cambiar de mar</a><a href="#farm">Cómo farmear</a><a href="#jefes">Jefes</a><a href="#eventos">Eventos</a><a href="#espadas">Espadas y razas</a><a href="#codigos">Códigos</a><a href="#fuentes">Fuentes</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- NOVEDADES -->
+<section id="novedades">
+<h2>Novedades de la Actualización 11 Parte 1</h2>
+<div class="grid">
+  <div class="card"><h3>Erebus <span class="new">NUEVA</span></h3><p>Fruta <b>Mítica</b>. Se transforma en un dragón negro que vuela. Aún no hay forma confirmada de conseguirla: se reporta en Gacha, Mercado Negro y frutas del mapa.</p></div>
+  <div class="card"><h3>Dragon renovada</h3><p>Pasa de Legendaria a <b>Mítica</b>. Se mueve y ataca a la vez; X tiene versión rápida y cargada; Z = Blazing Bullet, C = Roar, E cargable. Colores separados de cabeza, ojos, etc.</p></div>
+  <div class="card"><h3>Depth King <span class="new">NUEVO</span></h3><p>Jefe de raid en el <b>Tercer Mar</b> (tortuga gigante que se vuelve isla). ~11 M de vida, escudo de ~1,5 M. Sale cada ~3 h; el Log Pose marca dónde. Mejor en grupo.</p></div>
+  <div class="card"><h3>Sistema de pity</h3><p>Los materiales del Depth King tienen contador de pity. Los accesorios tienen pity de una sola vez (se reinicia al conseguirlo).</p></div>
+  <div class="card"><h3>Log Pose mejorado</h3><p>Al sostenerlo muestra próximos barcos, Jefe Mundial, otros jefes, jefe de Halloween y Depth King.</p></div>
+  <div class="card"><h3>Calidad de vida</h3><p>Fijar favoritos arriba en frutas/espadas/accesorios (las frutas fijadas no se venden ni intercambian por error). Intercambios de <b>4 → 8</b> objetos. Siluetas de fruta al abrir gacha. Nuevo Pase de Batalla.</p></div>
+</div>
+
+<h3>Cambios de equilibrio</h3>
+<div class="tbl"><table>
+<tr><th>Qué</th><th>Cambio</th></tr>
+<tr><td>Muramasa V1 / V2</td><td>Renovadas. V2 entra en estado potenciado con la barra especial llena; muestra pity de kills.</td></tr>
+<tr><td>Longavice</td><td>Z y X renovadas, con versión cargada (mantener la tecla).</td></tr>
+<tr><td>Hellsword</td><td>Z viaja más rápido · X rompe Ken 3 → 4</td></tr>
+<tr><td>Blood Moon</td><td>Z rompe Ken 5 → 3</td></tr>
+<tr><td>Authentic Triple Katana V2</td><td>X rompe Ken 5 → 3</td></tr>
+<tr><td>Acrocythe</td><td>Z sin retraso final · X rompe Ken 3 → 4 · E menos enfriamiento</td></tr>
+<tr><td>Crab Axe / Dawn Breaker</td><td>Crab Axe X con invulnerabilidad (menos distancia) · Dawn Breaker X sin retraso final</td></tr>
+<tr><td>Rumble</td><td>V1 C rompe 2 Ken menos · V2 C viaja más lento · V2 V +3 s de enfriamiento</td></tr>
+<tr><td>Pteranodon</td><td>Z, X y C se usan volando; X más rápida y con hitbox mayor; C con menos enfriamiento</td></tr>
+<tr><td>Snow V2</td><td>X sin retraso final</td></tr>
+<tr><td>Gale Fist</td><td>C con menos enfriamiento</td></tr>
+<tr><td>Raza Fishman V3</td><td>Regeneración en agua 2x → 5x · nado +25 %</td></tr>
+<tr><td>Raza Demon V3</td><td>Daño +10 % → +20 % · penalización 50 % → 40 %</td></tr>
+<tr><td>Raza Angel V3</td><td>Vuelo un poco más lento, escala más con la vida que te queda</td></tr>
+<tr><td>Galleon (jefe)</td><td>Vida 5 M → 3 M</td></tr>
+</table></div>
+<p class="muted">La Parte 2 se espera para diciembre de 2026, sin fecha confirmada.</p>
+</section>
+
+<!-- FRUTAS -->
+<section id="frutas">
+<h2>Frutas top (ranking)</h2>
+<p class="muted">Ranking combinado de 3 listas de noviembre 2026. Donde las listas no coinciden, la fruta va en el tier en que más se repite. <b>Desp.</b> = despertada (V2).</p>
+
+<div class="tier"><b class="tS">S</b><div>
+  <span class="f">Tree</span><span class="f">Demon</span><span class="f">Magma <small>Desp.</small></span><span class="f">Dough <small>Desp.</small></span>
+</div></div>
+<div class="tier"><b class="tA">A</b><div>
+  <span class="f">Phoenix</span><span class="f">Light <small>Desp.</small></span><span class="f">Dragon <small>Mítica, renovada</small></span><span class="f">Pteranodon</span><span class="f">Gate</span><span class="f">Toy</span><span class="f">Quake <small>Desp.</small></span><span class="f">Rumble <small>Desp.</small></span><span class="f">Gravity <small>Desp.</small></span><span class="f">Ice <small>Desp.</small></span><span class="f">Snow <small>Desp.</small></span><span class="f">Buddha</span><span class="f">Control</span>
+</div></div>
+<div class="tier"><b class="tB">B</b><div>
+  <span class="f">Gas</span><span class="f">Allosaurus</span><span class="f">Palm</span><span class="f">Flame <small>Desp.</small></span><span class="f">Dark <small>Desp.</small></span><span class="f">Venom <small>Desp.</small></span><span class="f">Love <small>Desp.</small></span><span class="f">Melody</span><span class="f">Gold</span><span class="f">Rubber</span><span class="f">Spinosaurus</span><span class="f">Brachiosaurus</span>
+</div></div>
+<div class="tier"><b class="tC">C</b><div>
+  <span class="f">Spirit</span><span class="f">Magnet</span><span class="f">Leopard</span><span class="f">Mammoth</span><span class="f">Sand</span><span class="f">String</span><span class="f">Barrier</span>
+</div></div>
+<div class="tier"><b class="tD">D</b><div>
+  <span class="f">Telekinesis</span><span class="f">Bomb</span><span class="f">Shadow</span><span class="f">Spike</span><span class="f">Wolf</span><span class="f">Spin</span><span class="f">Smoke</span><span class="f">Giraffe</span>
+</div></div>
+<div class="tier"><b style="background:var(--acc)">?</b><div>
+  <span class="f">Erebus <small>nueva, todavía sin evaluar</small></span>
+</div></div>
+
+<h3>La mejor según para qué</h3>
+<div class="tbl"><table>
+<tr><th>Uso</th><th>1.ª opción</th><th>También sirven</th></tr>
+<tr><td>Subir nivel / farm</td><td><b>Tree</b> o <b>Magma Desp.</b></td><td>Demon, Light, Gravity Desp., Quake Desp., Dough Desp.</td></tr>
+<tr><td>PvP / recompensas</td><td><b>Dough Desp.</b> o <b>Demon</b></td><td>Phoenix, Gate, Toy, Rumble Desp., Ice Desp.</td></tr>
+<tr><td>Jefes y eventos de mar</td><td><b>Magma Desp.</b> o <b>Tree</b></td><td>Gravity Desp., Demon, Phoenix Desp., Quake Desp., Dragon</td></tr>
+<tr><td>Viajar (volar)</td><td><b>Light</b></td><td>Pteranodon, Dragon, Erebus</td></tr>
+<tr><td>Barata para empezar</td><td><b>Magma</b> o <b>Light</b></td><td>Flame, Sand, String</td></tr>
+</table></div>
+
+<h3>Rareza y valor de intercambio</h3>
+<p class="muted">Valor en "Fins" (unidad que usa la comunidad para intercambiar, no es moneda del juego). Noviembre 2026.</p>
+<div class="tbl"><table>
+<tr><th>Fruta</th><th>Rareza</th><th>Valor</th></tr>
+<tr><td>Dragon</td><td>Mítica (antes Legendaria)</td><td>825</td></tr>
+<tr><td>Dough</td><td>Legendaria</td><td>775</td></tr>
+<tr><td>Phoenix</td><td>Legendaria</td><td>735</td></tr>
+<tr><td>Pteranodon</td><td>Mítica</td><td>725</td></tr>
+<tr><td>Tree</td><td>Legendaria</td><td>700</td></tr>
+<tr><td>Gate</td><td>Legendaria</td><td>690</td></tr>
+<tr><td>Demon</td><td>Legendaria</td><td>650</td></tr>
+<tr><td>Toy</td><td>Legendaria</td><td>637,5</td></tr>
+<tr><td>Melody</td><td>Legendaria</td><td>615</td></tr>
+<tr><td>Quake</td><td>Épica</td><td>425</td></tr>
+<tr><td>Rumble</td><td>Épica</td><td>410</td></tr>
+<tr><td>Gas</td><td>Épica</td><td>410</td></tr>
+<tr><td>Control</td><td>Rara</td><td>325</td></tr>
+<tr><td>Light</td><td>Épica</td><td>275</td></tr>
+<tr><td>Snow</td><td>Épica</td><td>265</td></tr>
+<tr><td>Gravity</td><td>Rara</td><td>215</td></tr>
+<tr><td>Buddha</td><td>Rara</td><td>210</td></tr>
+<tr><td>Magma</td><td>Épica</td><td>190</td></tr>
+<tr><td>Ice</td><td>Épica</td><td>125</td></tr>
+</table></div>
+</section>
+
+<!-- CONSEGUIR -->
+<section id="conseguir">
+<h2>Cómo conseguir frutas</h2>
+<div class="tbl"><table>
+<tr><th>Forma</th><th>Cómo funciona</th></tr>
+<tr><td>Frutas en el mapa</td><td>Aparecen en el suelo cada <b>1–2 horas</b> y desaparecen a los <b>15 minutos</b>. Recorre las islas.</td></tr>
+<tr><td>Mercado Negro</td><td>Tienda con stock que rota; se paga con Beli.</td></tr>
+<tr><td>Fruit Gacha</td><td>Tirada al azar con Beli. Dragon es la más difícil de sacar; Gas y Magma salen más.</td></tr>
+<tr><td>Jefes y eventos</td><td>Cofres de jefes (por ejemplo el cofre del Depth King da frutas).</td></tr>
+<tr><td>Intercambio</td><td>Ahora hasta 8 objetos por intercambio.</td></tr>
+<tr><td>Permanentes</td><td>Tienda con Robux.</td></tr>
+</table></div>
+<h3>Despertar (V2)</h3>
+<div class="tbl"><table>
+<tr><th>Fruta</th><th>Objeto que necesitas</th><th>De dónde sale</th></tr>
+<tr><td>Magma</td><td>Oni Mask</td><td>The Crimson Demon — Shred Endangering, 2.º mar (5 %)</td></tr>
+<tr><td>Light</td><td>Lucidus Coat</td><td>Lucidus — Soldier Headquarters, 2.º mar (~1 %)</td></tr>
+<tr><td>Otras</td><td>—</td><td>NPC de Despertar de Frutas en el muelle de Viridans (2.º mar)</td></tr>
+</table></div>
+</section>
+
+<!-- MAPAS -->
+<section id="mapas">
+<h2>Mapas, niveles y misiones</h2>
+<p class="muted">Haz siempre la misión más alta que te permita tu nivel. Escribe para buscar una isla, enemigo o nivel:</p>
+<input type="search" id="buscar" placeholder="Buscar… (ej. Kraken, 3200, Dark Beard)">
+<div class="tabs" id="tabs">
+  <button class="on" data-sea="m1">Primer Mar (1–2250)</button>
+  <button data-sea="m2">Segundo Mar (2250–4000)</button>
+  <button data-sea="m3">Tercer Mar (4000–5450)</button>
+</div>
+
+<div class="sea on" id="m1">
+<div class="tbl"><table class="q">
+<tr><th>Isla</th><th>Nivel</th><th>Misión (nivel requerido)</th><th>Botín / nota</th></tr>
+<tr><td>Starter Island</td><td>0–50</td><td>6 Soldiers (0) · 7 Clown Pirates (10) · Smoky (20) · Tashi (30)</td><td>Tashi: 25 % Tashi Blade. Mejor ir con un amigo.</td></tr>
+<tr><td>Starter Island</td><td>especial</td><td>Encontrar 3 Fried Chicken</td><td>La que más Beli da al inicio</td></tr>
+<tr><td>Pirate Island</td><td>50–100</td><td>5 Clown Pirates (50) · The Clown (75)</td><td></td></tr>
+<tr><td>Soldier Island</td><td>100–180</td><td>6 Commanders (100) · The Captain (120) · Axe Hand (145)</td><td></td></tr>
+<tr><td>Shark Island</td><td>180–250</td><td>5 Fishman (180) · Karate Fishman (200) · Shark Man (230)</td><td>Shark Man: 15 % Shark Blade</td></tr>
+<tr><td>Chef Ship</td><td>250–400</td><td>4 Trainer Chef (250) · Dark Leg (300) · Weapon Man (350)</td><td></td></tr>
+<tr><td>Snow Island</td><td>400–525</td><td>5 Snow Soldiers (400) · King of Snow (450) · Heavy Man (500)</td><td></td></tr>
+<tr><td>Rocks Island</td><td>especial</td><td>Encontrar 3 Diamonds (500)</td><td></td></tr>
+<tr><td>Desert Island</td><td>525–800</td><td>Candle Man (525) · Bomb Man (625) · King of Sand (725)</td><td></td></tr>
+<tr><td>Desert Island</td><td>especial</td><td>Encontrar 2 Ancient Artifacts (625)</td><td>Buena para Beli</td></tr>
+<tr><td>Sky Island</td><td>800–1000</td><td>4 Sky Soldiers (800) · Ball Man (850) · Rumble Man (900)</td><td>Rumble Man: 5 % Pole</td></tr>
+<tr><td>Bubble Island</td><td>1000–1250</td><td>5 Soldiers (1000) · Leaders (1100) · Pasta (1150)</td><td>Especial "Encontrar la llave" (750): mucho Beli, poca EXP</td></tr>
+<tr><td>Lobby Island</td><td>1250–1500</td><td>Wolf (1250) · Giraffe (1325) · Leo (1400)</td><td></td></tr>
+<tr><td>Zombie Island</td><td>1500–1700</td><td>5 Zombies (1500) · Shadow Master (1600)</td><td>Shadow Master: 1 % Black Orb y Twilight Orb (Twilight Orb invoca a Oars)</td></tr>
+<tr><td>War Island</td><td>1700–2000</td><td>6 New World Pirates (1700) · 6 Rear Admirals (1800) · True Karate Fishman (1850) · Quake Woman (1925)</td><td>Quake Woman: 5 % Bisento</td></tr>
+<tr><td>Fishland</td><td>2000–2250</td><td>7 Fishmen (2000) · Combat Fishman (2050) · Sword Fishman (2100) · 8 Fishman Soldiers (2150) · Seasoned Fishman (2200)</td><td>Seasoned Fishman: ~30 % Mapa (para ir al 2.º mar)</td></tr>
+<tr><td>Stone Arena</td><td>—</td><td>Jefe Expert Swordsman</td><td></td></tr>
+</table></div>
+</div>
+
+<div class="sea" id="m2">
+<div class="tbl"><table class="q">
+<tr><th>Isla</th><th>Nivel</th><th>Misión (nivel requerido)</th><th>Botín / nota</th></tr>
+<tr><td>Floresco Town (parte 1)</td><td>2250–2400</td><td>5 Beast Pirates (2250) · 6 Beast Pirates (2300) · Snake Man (2350)</td><td>Buen lugar para subir Haki rápido</td></tr>
+<tr><td>Hibernus Land</td><td>2400–2550</td><td>5 Bandit Beast Pirates (2400) · 6 Powerful Beast Pirate (2450) · Violet Samurai (2500)</td><td></td></tr>
+<tr><td>Floresco Town (parte 2)</td><td>2550–2700</td><td>Rabbit Man (2550) · Bat Man (2600) · Kitsune Samurai (2650)</td><td></td></tr>
+<tr><td>Carcer</td><td>2700–2850</td><td>5 Elite Beast Pirate (2700) · 6 Elite Beast Pirate (2750) · Bear Man (2800)</td><td></td></tr>
+<tr><td>Torrefacio</td><td>2850–2950</td><td>Magician (2850) · Pachy Woman (2900)</td><td></td></tr>
+<tr><td>Viridans</td><td>2950–3000</td><td>Kappa (2950) · Mammoth Man (3000)</td><td>Muelle: NPC de Despertar y The Squid (Tercer Mar)</td></tr>
+<tr><td>Skull Island</td><td>3000–3100</td><td>5 Skull Pirates (3025) · Elite Skeleton (3075)</td><td>Elite Skeleton: 0,5 % Orange Orb</td></tr>
+<tr><td>Dead Tundra</td><td>3100–3200</td><td>Desert Thief (3125) · Anubis (3150) · Pharaoh (3175) · Flame User (3200)</td><td>Anubis: 10 % Anubis Axe · Flame User: 1 % Adventure Knife</td></tr>
+<tr><td>Loaf Island</td><td>3200–3300</td><td>4 Chess Soldiers (3200) · Sunken Vessel (3225) · Biscuit Man (3250) · Dough Master (3275)</td><td>Sunken Blade 5 % · Biscuit Shoulder y Cookie Sword 5 % · Blue Scarf 5 % · aquí sale Mrs. Mother</td></tr>
+<tr><td>Shred Endangering</td><td>3300–3400</td><td>4 Azlan (3300) · 4 The Volcano (3325) · The Ice King (3350) · The Crimson Demon (3375)</td><td>Ice Crystal 1 % · Magma Crystal 1 % · Tengu Mask 5 % · <b>Oni Mask 5 %</b></td></tr>
+<tr><td>Pirate Skull Island</td><td>3400–3500</td><td>4 Dark Beard Servants (3400) · Supreme Swordsman (3425) · Sally (3450) · Dark Beard (3475)</td><td>Servants: ~1 % permiso para invocar a Dark Beard</td></tr>
+<tr><td>Soldier Headquarters</td><td>3500–3600</td><td>5 Vice Admirals (3500) · Pondere (3525) · Hefty (3550) · Lucidus (3575)</td><td>Vice Admirals: ~1 % permiso de Lucidus · <b>Lucidus Coat ~1 %</b></td></tr>
+<tr><td>Fiore</td><td>3600–4000</td><td>Lomeo (3675) · Prince Aria (3700) · Floffy (3775) · Devastate · Physicus · Ryu</td><td>NPC Jack Stones (ático de la mansión, trampilla secreta) y jefe Kraken</td></tr>
+<tr><td>Lavahold Prison</td><td>2250+</td><td>Mazmorra: Shadowbane, Firelord, Volcanus, Lightbane, Darkbane Sentinel, Ravthus</td><td></td></tr>
+</table></div>
+</div>
+
+<div class="sea" id="m3">
+<div class="tbl"><table class="q">
+<tr><th>Isla</th><th>Nivel</th><th>Misiones / jefes</th><th>NPC importantes</th></tr>
+<tr><td>The Unearthly</td><td>4000–4300</td><td>4 Deep Divers · Fugitive · Fishman King's Guard · The Deep One · Saber Lord (jefe)</td><td>Unearthly Guardian, Jack Stones, Gacha, Mercado Negro</td></tr>
+<tr><td>The Shallow</td><td>4300–4400</td><td>5 Jungle Gorillas · 5 Wilderness Gorillas · 5 Jungle Apes · Cyborg Gorilla</td><td>Mystic Bookkeeper, Material Dealer, Racekeeper</td></tr>
+<tr><td>Drakenhold Fortress</td><td>4400–4550</td><td>Tres misiones de mini-jefe · Ocean Gladiator</td><td>Serpentforger Elwyn, Sea's Codex, Strange Pond</td></tr>
+<tr><td>Forgotten Coliseum</td><td>4550–4800</td><td>Tempest Tidebreaker · Abyssal Swordsman</td><td>Ryn Storm, Sea Citizen, Man In The Bubble</td></tr>
+<tr><td>Land of Detention</td><td>4800–4900</td><td>4 Rogue Prisoners (4800) · 4 Prisoner Buccaneers · Prisoner of Gravity (4875)</td><td>Dravhiel, Juste, Passive Tree, Portal de Mazmorra</td></tr>
+<tr><td>Crownfall Isle</td><td>4900–5000</td><td>Veyzor · Chaos Crab · Craberno (misión secundaria)</td><td>Tiki Taka</td></tr>
+<tr><td>Primeval Isle</td><td>5000–5450</td><td>Nightbound Explorer · Ancient Wayfarer · Allosaurus · Spinosaurus · Pteranodon</td><td>Whirlseer — última isla, hasta el nivel máximo</td></tr>
+<tr><td>Luma Grove</td><td>—</td><td>Misión de mejora Kioru V2</td><td>Mikaru</td></tr>
+<tr><td>Islas de raza</td><td>4000+</td><td>Animal, Angel, Demon, Gale, Fish, Human, Sea Beast Island</td><td>Progreso de razas</td></tr>
+</table></div>
+</div>
+</section>
+
+<!-- VIAJAR -->
+<section id="viajar">
+<h2>Cómo cambiar de mar</h2>
+<div class="grid">
+<div class="card">
+<h3>Al Segundo Mar (nivel 2250)</h3>
+<ol>
+<li>En <b>War Island</b>, habla con el NPC detrás de la torre grande y acepta la misión.</li>
+<li>Ve a <b>Fishland</b> y derrota al <b>Seasoned Fishman</b> hasta que suelte el <b>Mapa</b> (~30 %, puede tomar varios intentos).</li>
+<li>Entrega el mapa al NPC de War Island (100K Beli + 150K EXP).</li>
+<li>Habla con el <b>Elite Pirate</b> en el muelle de Starter Island (detrás de una pared secreta, junto a la misión de la serpiente). Te lleva al Segundo Mar.</li>
+</ol>
+</div>
+<div class="card">
+<h3>Al Tercer Mar (nivel 4000)</h3>
+<ol>
+<li>Habla con <b>The Squid</b> en el muelle de <b>Viridans</b> (cerca del NPC de Despertar).</li>
+<li>Craftea el <b>Heart of Sea</b> con <b>Jack Stones</b> (mansión de Fiore, ático, trampilla secreta): 50 Logs, 50 Fresh Fish, 10 Pile of Bones, 1 Sea King's Blood, 15 Angelic's Feather, 10 Undead's Ooze.</li>
+<li>Sal al mar, busca el <b>Mystery Altar</b> (detrás de The Squid) y usa el objeto para invocar al <b>Kraken</b>.</li>
+<li>Derrota los tentáculos del Kraken en <b>6 minutos</b>. Premio: Kraken Cache (sirve para Saber V2) y un título.</li>
+<li>Vuelve con The Squid: tras una escena te da acceso al Tercer Mar.</li>
+</ol>
+<p class="muted">Sea King's Blood sale de los cofres del Sea King y de la Hydra del Segundo Mar. Ve con fruta despertada y buena arma.</p>
+</div>
+</div>
+</section>
+
+<!-- FARM -->
+<section id="farm">
+<h2>Cómo farmear</h2>
+<h3>EXP (subir nivel)</h3>
+<div class="tbl"><table>
+<tr><th>Qué hacer</th><th>Detalle</th></tr>
+<tr><td>Misión más alta posible</td><td>Toma siempre la misión de mayor nivel que te deje la tabla de arriba; las de jefe dan más EXP que las de grupo.</td></tr>
+<tr><td>Fruta de área</td><td><b>Tree</b> o <b>Magma Desp.</b>: limpian grupos enteros de una. Tree permite seguir pegando entre enfriamientos.</td></tr>
+<tr><td>Códigos de 2x EXP</td><td>Úsalos al empezar una sesión larga (ver <a href="#codigos">Códigos</a>).</td></tr>
+<tr><td>Jefes con amigos</td><td>Tashi, jefes del 2.º mar y raids: en grupo se matan mucho más rápido.</td></tr>
+<tr><td>Ruta</td><td>1–2250 Primer Mar → 2250–4000 Segundo Mar → 4000–5450 Tercer Mar (Primeval Isle hasta el máximo).</td></tr>
+</table></div>
+
+<h3>Beli (dinero)</h3>
+<div class="tbl"><table>
+<tr><th>Dónde</th><th>Detalle</th></tr>
+<tr><td>Fried Chicken — Starter Island</td><td>Sin nivel mínimo; la que más Beli da al inicio.</td></tr>
+<tr><td>Ancient Artifacts — Desert Island</td><td>Nivel 625; muy buena para Beli.</td></tr>
+<tr><td>Encontrar la llave — Bubble Island</td><td>Nivel 750; mucho Beli, poca EXP.</td></tr>
+<tr><td>Ghost Ship</td><td>Al hundirlo salen 3–5 cofres al mar.</td></tr>
+</table></div>
+
+<h3>Objetos raros (drop)</h3>
+<div class="tbl"><table>
+<tr><th>Objeto</th><th>Farmear a</th><th>Prob.</th></tr>
+<tr><td>Oni Mask (despertar Magma)</td><td>The Crimson Demon — Shred Endangering</td><td>5 %</td></tr>
+<tr><td>Lucidus Coat (despertar Light)</td><td>Lucidus — Soldier Headquarters</td><td>~1 %</td></tr>
+<tr><td>Tengu Mask</td><td>The Ice King — Shred Endangering</td><td>5 %</td></tr>
+<tr><td>Anubis Axe</td><td>Anubis — Dead Tundra</td><td>10 %</td></tr>
+<tr><td>Bisento</td><td>Quake Woman — War Island</td><td>5 %</td></tr>
+<tr><td>Twilight Orb / Black Orb</td><td>Shadow Master — Zombie Island</td><td>1 %</td></tr>
+<tr><td>True Muramasa</td><td>Cofre del Depth King (Gate of Behemoth)</td><td>~4 % por cofre</td></tr>
+<tr><td>Saber V2</td><td>Saber Lord — The Unearthly (necesita Kraken Cache)</td><td>—</td></tr>
+</table></div>
+</section>
+
+<!-- JEFES -->
+<section id="jefes">
+<h2>Jefes y eventos de mar</h2>
+<div class="tbl"><table>
+<tr><th>Jefe</th><th>Dónde</th><th>Cuándo aparece / cómo</th><th>Premio</th></tr>
+<tr><td><b>Depth King</b> <span class="new">NUEVO</span></td><td>Tercer Mar</td><td>Cada ~3 h · Log Pose marca el lugar · ~11 M vida</td><td>Depth Scale, Depth Crystal, Depth King's Blood, Turtle Core; accesorios Tail y Shell; cofre con cristales, frutas y True Muramasa</td></tr>
+<tr><td><b>Sea King</b></td><td>En el mar (Legacy Island aleatoria)</td><td>Cada 1 h (servidor público) · ~1.575.000 vida</td><td>Cofres; Sea King's Blood (2.º mar)</td></tr>
+<tr><td><b>Hydra</b></td><td>En el mar</td><td>Sale en lugar del 4.º Sea King del servidor</td><td>Cofres; Sea King's Blood (2.º mar)</td></tr>
+<tr><td><b>Ghost Ship</b></td><td>En el mar</td><td>Cada 1 h – 1 h 40 min</td><td>3–5 cofres Tier 1 al hundirlo</td></tr>
+<tr><td><b>Kraken</b></td><td>Mystery Altar (Viridans)</td><td>Con Heart of Sea; 6 min para matarlo</td><td>Kraken Cache + acceso al Tercer Mar</td></tr>
+<tr><td><b>King Samurai</b></td><td>Segundo Mar</td><td>Cada 3–4 h</td><td>Muramasa</td></tr>
+<tr><td><b>Dark Beard</b></td><td>Pirate Skull Island</td><td>Con permiso de los Dark Beard Servants (~1 %)</td><td>—</td></tr>
+<tr><td><b>Lucidus</b></td><td>Soldier Headquarters</td><td>Con permiso de los Vice Admirals (~1 %)</td><td>Lucidus Coat ~1 %</td></tr>
+<tr><td><b>Oars</b></td><td>Primer Mar</td><td>Se invoca con Twilight Orb</td><td>—</td></tr>
+<tr><td><b>Mrs. Mother</b></td><td>Loaf Island</td><td>Requiere equipo</td><td>—</td></tr>
+<tr><td><b>Saber Lord</b></td><td>The Unearthly</td><td>Raid</td><td>Saber V2</td></tr>
+<tr><td><b>Galleon</b></td><td>En el mar</td><td>Vida bajada a 3 M en la Act. 11</td><td>—</td></tr>
+</table></div>
+<p class="muted">Truco: sostén el <b>Log Pose</b> para ver qué jefe o barco viene y dónde. El pase Legacy Pose agrega el temporizador.</p>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos">
+<h2>Eventos</h2>
+<h3>Halloween (empezó el 6-nov-2026)</h3>
+<div class="tbl"><table>
+<tr><th>Paso</th><th>Qué hacer</th></tr>
+<tr><td>1. Cursed Candy</td><td>Mata a los jefes de Halloween que aparecen en los mares (el Log Pose muestra dónde).</td></tr>
+<tr><td>2. Skull King</td><td>Habla con la <b>Forsaken Grave</b> en la Isla de Halloween del Segundo Mar y paga <b>200 dulces</b> para invocarlo. Suelta Corrupted String (~1,8 %).</td></tr>
+<tr><td>3. Jack-O'-Lantern</td><td>Jefe del Tercer Mar. Suelta Withered Straw.</td></tr>
+<tr><td>4. Rotten Handle</td><td>Con Broomhilda: 300 Cursed Candy + 10 Twilight's Orb + 100 Undead's Ooze + 250 Logs.</td></tr>
+<tr><td>5. Dreadbroom</td><td>Con <b>Broomhilda</b> en la Isla de Halloween: 750 Cursed Candy + 1 Corrupted String + 1 Withered Straw + 1 Rotten Handle.</td></tr>
+</table></div>
+<p class="muted">Total: ~1.050 dulces + 200 por cada invocación del Skull King. Pumpkin Smasher y Bone Scythe ya son limitados y no vuelven.</p>
+
+<h3>Eventos fijos</h3>
+<div class="tbl"><table>
+<tr><th>Evento</th><th>Frecuencia</th></tr>
+<tr><td>Frutas en el mapa</td><td>Cada 1–2 h, duran 15 min</td></tr>
+<tr><td>Sea King / Hydra</td><td>Cada hora; el 4.º es Hydra</td></tr>
+<tr><td>Ghost Ship</td><td>Cada 1 h – 1 h 40 min</td></tr>
+<tr><td>Depth King</td><td>Cada ~3 h (Tercer Mar)</td></tr>
+<tr><td>Pase de Batalla</td><td>Nuevo en la Act. 11</td></tr>
+</table></div>
+</section>
+
+<!-- ESPADAS -->
+<section id="espadas">
+<h2>Espadas y razas</h2>
+<h3>Espadas destacadas</h3>
+<div class="tbl"><table>
+<tr><th>Espada</th><th>Cómo conseguirla</th><th>Nota</th></tr>
+<tr><td>True Muramasa <span class="new">NUEVA</span></td><td>Cofre del Depth King (~4 %)</td><td>Distinta de la Muramasa normal</td></tr>
+<tr><td>Muramasa V1/V2</td><td>King Samurai</td><td>Renovada en Act. 11</td></tr>
+<tr><td>Saber V2</td><td>Saber Lord + Kraken Cache</td><td></td></tr>
+<tr><td>Acrocythe</td><td>—</td><td>Teletransporta al enemigo cada 5 golpes</td></tr>
+<tr><td>Longavice</td><td>—</td><td>Z/X renovadas con carga</td></tr>
+<tr><td>Hellsword</td><td>Herrero del Segundo Mar</td><td></td></tr>
+<tr><td>Anubis Axe</td><td>Anubis (10 %)</td><td></td></tr>
+<tr><td>Sunken Blade / Cookie Sword</td><td>Sunken Vessel / Biscuit Man (5 %)</td><td></td></tr>
+</table></div>
+<h3>Razas</h3>
+<div class="tbl"><table>
+<tr><th>Nivel</th><th>Cómo</th></tr>
+<tr><td>V2</td><td>Nivel 3000+ en el Segundo Mar, misión de tu raza</td></tr>
+<tr><td>V3</td><td>Progreso del Tercer Mar (islas de raza y Racekeeper en The Shallow)</td></tr>
+</table></div>
+</section>
+
+<!-- CODIGOS -->
+<section id="codigos">
+<h2>Códigos</h2>
+<p class="muted">Se canjean en el menú de ajustes del juego. Algunos pueden haber caducado.</p>
+<div class="tbl"><table>
+<tr><th>Código</th><th>Premio</th></tr>
+<tr><td><code>HALLOWEENRESET</code></td><td>Reinicio de estadísticas</td></tr>
+<tr><td><code>TRADE8SLOTS</code></td><td>Recompensa (Act. 11)</td></tr>
+<tr><td><code>PITYSYSTEM</code></td><td>Recompensa (Act. 11)</td></tr>
+<tr><td><code>LEGACYISLAND</code></td><td>Recompensa (Act. 11)</td></tr>
+<tr><td><code>MYTHICALDRAGON</code></td><td>Recompensa (Act. 11)</td></tr>
+<tr><td><code>4BVISITS</code></td><td>Recompensa</td></tr>
+<tr><td><code>&lt;3LEEPUNGG</code></td><td>30 min de 2x EXP</td></tr>
+<tr><td><code>WELCOMETOKINGLEGACY</code></td><td>30 min de 2x EXP</td></tr>
+<tr><td><code>FREESTATSRESET</code></td><td>Reinicio de estadísticas</td></tr>
+<tr><td><code>2MFAV</code></td><td>Reinicio de estadísticas</td></tr>
+<tr><td><code>DragonColorRefund</code></td><td>50 gemas</td></tr>
+</table></div>
+</section>
+
+<!-- FUENTES -->
+<section id="fuentes">
+<h2>Fuentes</h2>
+<ul class="muted">
+<li><a href="https://stealthygaming.com/king-legacy-fruit-tier-list/">Stealthy Gaming — tier list (22-nov-2026)</a></li>
+<li><a href="https://trtc.io/blog/details/king-legacy-tier-list">TRTC — tier list por uso (13-nov-2026)</a></li>
+<li><a href="https://www.propelrc.com/king-legacy-fruit-tier-list/">Propel RC — tier list (27-nov-2026)</a></li>
+<li><a href="https://www.treyexgaming.com/roblox-king-legacy-update-11-part-1-guide/">Treyex Gaming — Act. 11 Parte 1 (7-nov-2026)</a></li>
+<li><a href="https://axeetech.com/king-legacy-update-11-guide/">AxeeTech — Act. 11 (9-nov-2026)</a></li>
+<li><a href="https://kinglegacy.app/islands/sea-3/">kinglegacy.app — Tercer Mar (7-nov-2026)</a></li>
+<li><a href="https://bloxodes.com/wiki/king-legacy/islands">Bloxodes — islas (9-nov-2026)</a></li>
+<li><a href="https://itemlevel.net/king-legacy-map-all-locations-guide/">ItemLevel — misiones Primer y Segundo Mar</a></li>
+<li><a href="https://itemlevel.net/king-legacy-how-to-get-to-third-sea-update-5/">ItemLevel — cómo ir al Tercer Mar</a></li>
+<li><a href="https://gamerjournalist.com/how-to-get-to-the-second-sea-in-king-legacy/">Gamer Journalist — cómo ir al Segundo Mar</a></li>
+<li><a href="https://king-legacy.fandom.com/wiki/Sea_King">Wiki King Legacy — Sea King, Hydra, Ghost Ship</a></li>
+<li><a href="https://trello.com/b/pb6yySnh/kings-legacy-trello">Trello oficial de King Legacy</a></li>
+</ul>
+</section>
+</main>
+
+<footer><div class="wrap">Guía hecha por fans · King Legacy es de Sea King Games · Revisada el 1 de diciembre de 2026 (Actualización 11 Parte 1).</div></footer>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('#tabs button'), seas=document.querySelectorAll('.sea');
+  function show(id){
+    tabs.forEach(function(b){b.classList.toggle('on',b.dataset.sea===id)});
+    seas.forEach(function(s){s.classList.toggle('on',s.id===id)});
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){document.getElementById('buscar').value='';filtrar('');show(b.dataset.sea)})});
+  function filtrar(q){
+    q=q.trim().toLowerCase();
+    document.querySelectorAll('table.q tr').forEach(function(tr,i){
+      if(tr.querySelector('th'))return;
+      tr.classList.toggle('hide',!!q && tr.textContent.toLowerCase().indexOf(q)===-1);
+    });
+    if(q){seas.forEach(function(s){s.classList.add('on')});tabs.forEach(function(b){b.classList.remove('on')});}
+    else if(!document.querySelector('#tabs button.on')){show('m1')}
+    else{show(document.querySelector('#tabs button.on').dataset.sea)}
+  }
+  document.getElementById('buscar').addEventListener('input',function(e){filtrar(e.target.value)});
+})();
+</script>
+</body>
+</html>
