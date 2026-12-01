@@ -378,6 +378,11 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
     </div>
     <p class="muted">Las fuentes no publican cuánto cura la esfera ni con qué estadística aumenta la curación. El orden de estadísticas sigue la prioridad general de un build de fruta.</p>
 
+    <h3 class="sub">Equipo de soporte total</h3>
+    <p class="muted" style="margin-top:-6px">Todo lo que te mantiene vivo para seguir curando. Efectos al máximo de mejora. Cambia de accesorio según la pelea.</p>
+    <div class="chipbar" id="suptabs"></div>
+    <div class="grid g3" id="supgear"></div>
+
     <h3 class="sub">Elige tu fruta</h3>
     <div class="chipbar" id="bfilter"></div>
     <div id="bpick" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px"></div>
@@ -1427,6 +1432,48 @@ $('awk').innerHTML=AWK.map(function(a){return '<div class="card item"><img src="
   }
   catTabs('bfilter',['Todas','Farm','Jefes y raids','Uso medio','Tanque','Movilidad','Fruta de inicio'],bsel,function(x){bsel=x;pick()});
   pick(); build(cur);
+})();
+
+/* ======================= EQUIPO DE SOPORTE ======================= */
+(function(){
+  /* [categoría, img, nombre, efecto, cómo se consigue, etapa] */
+  var SG=[
+   ['Regeneración','a/water-hydra-mask.webp','Water Hydra Mask','+1,5 % de vida por segundo, -47 % daño de la Hydra','Cofres de la Hydra (1,5-15 %), Segundo Mar','Mid'],
+   ['Regeneración','r/demon.webp','Raza Demon','Regenera vida: V1 15 % de día y 30 % de noche; V2 25 % y 50 %','Requiere Human. Misión con Dravhiel, Land of Detention','End'],
+   ['Regeneración','r/fish.webp','Raza Fish','Regenera más rápido en el agua; V3 (Act. 11) regeneración en agua x5','Al azar al entrar o con Hector (35 gemas)','Early'],
+   ['Vida','a/drakenfyr-cape.webp','Drakenfyr Cape','+20.000 vida, +20 % todo el daño','Drakenfyr the Inferno King (2 %), Tercer Mar','End'],
+   ['Vida','a/infernal-manehelm.webp','Infernal Manehelm','+25.000 vida, -25 % daño recibido, +25 % espada','Drop de jefe del Tercer Mar (0,1 %)','End'],
+   ['Vida','a/abyssal-tyrant-armor.webp','Abyssal Tyrant Armor','+35 % vida, -30 % daño recibido, +2 esquivas','Abyssal Tyrant (1 %), Tercer Mar','End'],
+   ['Vida','a/gold-serpent.webp','Gold Serpent','+25 % vida, +25 velocidad, -40 % daño del Serpent','Crafteo con el Whirlseer, Primeval Isle','End'],
+   ['Vida','a/tomoe-taiko.webp','Tomoe Taiko','+17 % vida, +32 % daño de fruta','Cofres de la Hydra (0,9-15 %)','Mid'],
+   ['Vida','a/hefty-coat.webp','Hefty Coat','+17 % vida, +12 % daño de fruta','Hefty, Soldier Headquarters (2 %)','Mid'],
+   ['Vida','a/dark-beard-hat.webp','Dark Beard Hat','+17 % vida, -42 % daño de fruta recibido','Dark Beard, Pirate Skull Island (0,625 %)','Mid'],
+   ['Vida','a/blue-admiral-coat.webp','Blue Admiral Coat','+12 % vida, -12 % daño recibido','Drop de jefe (2 %)','Mid'],
+   ['Vida','a/shadow-cloak.webp','Shadow Cloak','+700 vida, +30 velocidad','Drop de jefe del Tercer Mar (10 %)','End'],
+   ['Vida','a/polar-bear-hat.webp','Polar Bear Hat','+3.000 vida, -14 % daño cuerpo a cuerpo recibido','Pase de batalla','Early'],
+   ['Vida','a/golden-shoulder.webp','Golden Shoulder','+12 % vida, -12 % daño recibido','Pase de batalla','Early'],
+   ['Reducción de daño','a/crustacean-armor.webp','Crustacean Armor','-42 % daño recibido, +16.000 vida','Deepsea Crusher (1 %), Tercer Mar','End'],
+   ['Reducción de daño','a/night-cap.webp','Night Cap','-32 % daño recibido, +12 % daño de fruta','Pase de batalla','Mid'],
+   ['Reducción de daño','a/empress-kimono.webp','Empress Kimono','-26 % daño recibido, +14 % fruta, +16 velocidad','Pase de batalla','Mid'],
+   ['Reducción de daño','a/inferno-cloak.webp','Inferno Cloak','-25,5 % daño recibido, +25 velocidad','Cofres de la Hydra (0,5-10 %)','Mid'],
+   ['Reducción de daño','a/floffy-cloak.webp','Floffy Cloak','-34 % daño de fruta recibido','Floffy, Fiore (2 %)','Mid'],
+   ['Reducción de daño','a/sentinel-armor.webp','Sentinel Armor','-14 % daño recibido, +30 velocidad','Drop de jefe del Tercer Mar (2 %)','End'],
+   ['Reducción de daño','a/horned-hat.webp','Horned Hat','-8 % daño cuerpo a cuerpo recibido','Little Dear, Snow Island (15 %)','Early'],
+   ['Movilidad','a/stealth-cape.webp','Stealth Cape','+24 velocidad, -22 % daño recibido','Pase de batalla','Early'],
+   ['Movilidad','ab/observation.webp','Observation Haki V2','Esquivas de 8 a 10','Stranger Uncle, Soldier Headquarters (nivel 3600, 45.000.000)','Mid'],
+   ['Movilidad','r/angel.webp','Raza Angel','Saltos aéreos extra y planeo para volver rápido al grupo','Al azar al entrar o con Hector (35 gemas)','Early'],
+   ['Contra un jefe','a/sea-king-jaw.webp','Sea King Jaw','-32 % daño del Sea King, +7 % todo el daño','Sea King o Skull King (5 %)','Mid'],
+   ['Contra un jefe','a/sea-king-skull.webp','Sea King Skull','-55 % daño del Sea King, +8 % todo el daño','Skull King (2 %) o Hexley Hallow (evento)','Mid'],
+   ['Contra un jefe','a/pirate-necklace.webp','Pirate Necklace','-34 % daño del Ghost Ship','Ghost Ship (70 %)','Mid'],
+   ['Pasivas','m/chronicles-lore.webp','Chronicles Lore','Libro de pasivas de nivel 4000','Mystic Bookkeeper, The Shallow','End']
+  ];
+  var cats=['Todo','Regeneración','Vida','Reducción de daño','Movilidad','Contra un jefe','Pasivas'], sc='Todo';
+  var ST={Early:'Early (1-2250)',Mid:'Mid (2250-4000)',End:'End (4000-5450)'};
+  function render(){
+    $('supgear').innerHTML=SG.filter(function(s){return sc==='Todo'||s[0]===sc}).map(function(s){return '<div class="card mat"><img src="img/'+s[1]+'" alt="" loading="lazy"><div><h4>'+s[2]+' <span class="tag t-gray">'+ST[s[5]]+'</span></h4><p class="use2">'+s[3]+'</p><p>'+s[4]+'</p></div></div>'}).join('');
+  }
+  catTabs('suptabs',cats,sc,function(x){sc=x;render()});
+  render();
 })();
 
 /* ======================= MATERIALES ======================= */
