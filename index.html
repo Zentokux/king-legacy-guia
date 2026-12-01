@@ -369,6 +369,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
       <div class="card rc"><div class="hd"><img src="img/i/starter-island.webp" alt=""><div><h4>Early game</h4><small>Nivel 1-2250, Primer Mar</small></div></div><div class="ing" style="grid-template-columns:1fr">
         <span><img src="img/f/magma.webp" alt=""><span><b>Sube de nivel primero</b><br>Las piezas de curación salen en el Segundo Mar. Mientras tanto farmea con una fruta barata (Magma o Light) y junta Beli para Phoenix</span></span>
         <span><img src="img/a/crustacean-armor.webp" alt=""><span><b>Estadísticas</b><br>Fruit y Defense. Reserva el tercer máximo para Sword (lo necesitarás para el Scepters of Flame)</span></span>
+        <span><img src="img/s/triple-katana.webp" alt=""><span><b>Arma: Triple Katana</b><br>2.500.000 Beli en Rainy Stone (Rocks Island). M1 2.290. Te sirve para practicar con Sword antes del Scepters of Flame</span></span>
         <span><img src="img/ab/observation.webp" alt=""><span><b>Haki</b><br>Observation (1.500.000, Sky Island) para esquivar y Armament (500.000, Bubble Island)</span></span>
         <span><img src="img/a/horned-hat.webp" alt=""><span><b>Accesorio</b><br>Horned Hat (-8 % daño cuerpo a cuerpo recibido). Little Dear, Snow Island</span></span>
       </div></div>
@@ -1418,19 +1419,37 @@ $('awk').innerHTML=AWK.map(function(a){return '<div class="card item"><img src="
   var SPECEND={dark:['a/abyss-sentinel-armor.webp','Abyss Sentinel Armor (+27 % daño de Dark)','Hecho para Dark, drop 2 % en el 3.er mar'],control:['a/dominion-cloak.webp','Dominion Cloak (+35 % daño de Control, +22 % vida)','Hecho para Control y la pide su despertar, Abyssal Swordsman']};
   function it(img,name,txt){return '<span><img src="img/'+img+'" alt="" loading="lazy"><span><b>'+name+'</b><br>'+txt+'</span></span>'}
   function stage(title,lv,img,rows){return '<div class="card rc"><div class="hd"><img src="img/'+img+'" alt=""><div><h4>'+title+'</h4><small>'+lv+'</small></div></div><div class="ing" style="grid-template-columns:1fr">'+rows.join('')+'</div></div>'}
+  /* arma por rol y etapa: tier S de kinglegacy.app (Authentic Mace = objetivos grandes, Phoenix Blade = objetivos pequeños, Ethereal = general) */
+  var EARLYSW=['s/triple-katana.webp','Arma: Triple Katana','2.500.000 Beli en el Sword Dealer de Rainy Stone (Rocks Island). M1 2.290, el más alto de las espadas de tienda'];
+  var SWB={
+   farm:{mid:['s/phoenix-blade.webp','Arma: Phoenix Blade (tier S)','La mejor contra objetivos pequeños, como los grupos de enemigos. Ms. Mother, Loaf Island (1-5 %)'],
+         end:['s/ethereal.webp','Arma: Ethereal (tier S)','Opción general, también contra el Serpent. Bushido Ape, The Shallow (10 %)']},
+   boss:{mid:['s/authentic-mace.webp','Arma: Authentic Mace (tier S)','La mejor contra objetivos grandes, como los jefes. M1 2.235. Dragon, Skull Island (10-20 %)'],
+         end:['s/authentic-mace.webp','Arma: Authentic Mace o Ethereal','Authentic Mace sigue siendo tier S contra jefes; Ethereal (Bushido Ape, 10 %) como opción general']},
+   mid:{mid:['s/phoenix-blade.webp','Arma: Phoenix Blade (tier S)','Contra grupos de enemigos. Ms. Mother, Loaf Island (1-5 %)'],
+        end:['s/ethereal.webp','Arma: Ethereal (tier S)','Opción general. Bushido Ape, The Shallow (10 %)']},
+   tank:{mid:['s/authentic-mace.webp','Arma: Authentic Mace (tier S)','Contra jefes, que es donde un tanque aguanta. Dragon, Skull Island (10-20 %)'],
+         end:['s/ethereal.webp','Arma: Ethereal (tier S)','Opción general. Bushido Ape, The Shallow (10 %)']},
+   mob:{mid:['s/phoenix-blade.webp','Arma: Phoenix Blade (tier S)','Contra grupos en raids. Ms. Mother, Loaf Island (1-5 %)'],
+        end:['s/ethereal.webp','Arma: Ethereal (tier S)','Opción general, también contra el Serpent. Bushido Ape (10 %)']},
+   start:{mid:['s/phoenix-blade.webp','Arma: Phoenix Blade (tier S)','Sirve igual con tu próxima fruta. Ms. Mother, Loaf Island (1-5 %)'],
+          end:['s/ethereal.webp','Arma: Ethereal (tier S)','Opción general. Bushido Ape (10 %)']}
+  };
   function build(k){
     var f=null;FP.forEach(function(x){if(x[0]===k)f=x});
     var r=R[k]||['start','',''], ro=ROLES[r[0]], t=TIER[k]||'?', aw=AWX[k], canAw=f&&f[6]!=='No';
     var st=ro.stats, statTxt='1.º '+st[0]+', 2.º '+st[1]+', 3.º '+st[2];
-    var ea=[it('f/'+k+'.webp','Estadísticas',statTxt+(k==='pteranodon'?'. Llega a 1.000 en Fruit para desbloquear la transformación':'')),
+    var ea=[it('f/'+k+'.webp','Estadísticas',statTxt+(k==='pteranodon'?'. Llega a 1.000 en Fruit para desbloquear la transformación':'')+'. Si atacas más con la espada que con el estilo de pelea, pon el 3.er máximo en Sword en vez de Melee'),
       it(ro.early[0],'Accesorio: '+ro.early[1],ro.early[2]),
       it(ro.weapon[0],ro.weapon[1],ro.weapon[2]),
+      it(EARLYSW[0],EARLYSW[1],EARLYSW[2]),
       it('ab/armament.webp','Haki','Armament (500.000, Bubble Island) y Observation (1.500.000, Sky Island)')];
+    var sw=SWB[r[0]]||SWB.farm;
     var m=SPEC[k]||ro.mid;
-    var mi=[it(m[0],'Accesorio: '+m[1],m[2]),it('ab/observation.webp','Haki V2','Armament V2 y Observation V2 desde nivel 3600 (Soldier Headquarters)')];
+    var mi=[it(m[0],'Accesorio: '+m[1],m[2]),it(sw.mid[0],sw.mid[1],sw.mid[2]),it('ab/observation.webp','Haki V2','Armament V2 y Observation V2 desde nivel 3600 (Soldier Headquarters)')];
     if(r[0]!=='start'&&canAw) mi.push(it('g/awake-master.webp','Despertar',(aw?aw[2]+': '+aw[3]+' ':'')+'Costo: '+f[6]+(k==='dough'?'. La fuente dice que la despiertes pronto':'')));
     var e=SPECEND[k]||ro.end;
-    var en=[it(e[0],'Accesorio: '+e[1],e[2]),it('m/chronicles-lore.webp','Pasivas','Chronicles Lore (nivel 4000), Mystic Bookkeeper, The Shallow')];
+    var en=[it(e[0],'Accesorio: '+e[1],e[2]),it(sw.end[0],sw.end[1],sw.end[2]),it('m/chronicles-lore.webp','Pasivas','Chronicles Lore (nivel 4000), Mystic Bookkeeper, The Shallow')];
     if(r[0]!=='start') en.push(it('fs/dragon-claw.webp','Estilo V3','V3 de tu estilo (Cyborg, Dark Leg, Electro o Dragon Claw) o Justice Fist / Gale Fist'));
     $('bout').innerHTML='<div class="card mat" style="margin-bottom:14px"><img src="img/f/'+k+'.webp" alt=""><div><h4>'+f[1]+' '+rtag(f[2])+' <span class="tag t-gray">Tier '+t+'</span> <span class="tag '+ro.tag+'">'+ro.name+'</span></h4><p>'+r[1]+'</p><p class="use2">'+ro.tip+'</p><p class="muted" style="font-size:.76rem">Notas de la fruta: '+r[2]+', Tipo: '+f[3]+', Mercado Negro: '+fmt(f[4])+' Beli, '+fmt(f[5])+' Robux'+(canAw?'':', No se puede despertar')+'</p></div></div>'+
       '<div class="grid g3">'+stage('Early game','Nivel 1-2250, Primer Mar','i/starter-island.webp',ea)+stage('Mid game','Nivel 2250-4000, Segundo Mar','i/loaf-island.webp',mi)+stage('End game','Nivel 4000-5450, Tercer Mar','i/primeval-isle.webp',en)+'</div>';
