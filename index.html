@@ -200,6 +200,35 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .src{columns:2;column-gap:24px;padding:0;margin:0;list-style:none}
 .src li{font-size:.85rem;margin-bottom:6px;break-inside:avoid}
 
+/* recetas */
+.rc .hd{display:flex;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.rc .hd img{width:72px;height:72px;border-radius:12px;border:1px solid var(--line2);object-fit:cover;flex:none}
+.rc .hd h4{margin:0}
+.rc .hd small{display:block;color:var(--muted);font-size:.8rem}
+.ing{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:12px 14px}
+.ing span{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:4px 8px 4px 4px;font-size:.8rem;line-height:1.2}
+.ing img{width:32px;height:32px;border-radius:7px;object-fit:cover;flex:none}
+.ing b{color:var(--gold2);font-size:.82rem;margin-right:2px}
+.rc .ft{padding:0 14px 12px;font-size:.8rem;color:var(--muted)}
+.chipbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.chipbar button{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:5px 12px 5px 5px;font-weight:600;font-size:.84rem;cursor:pointer}
+.chipbar button img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.chipbar button.on{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.mat{display:flex;gap:12px;padding:12px;align-items:flex-start}
+.mat img{width:64px;height:64px;border-radius:10px;border:1px solid var(--line2);flex:none;object-fit:cover}
+.mat h4{font-size:.93rem;margin-bottom:2px}
+.mat p{font-size:.82rem;margin:2px 0}
+.mat .use2{color:var(--gold2);font-size:.78rem}
+.r-Común{background:#3a4560;color:#dfe6f5}.r-Poco{background:#1f6b45;color:#d8ffe9}.r-Rara{background:#1d5ea8;color:#e1efff}.r-Épica{background:#7a2fc0;color:#f3e6ff}.r-Legendaria{background:var(--gold);color:#1a1205}.r-Mítica{background:#c0263f;color:#fff}.r-Limitada,.r-Evento{background:#c25a12;color:#fff}
+.style .cover{aspect-ratio:auto;height:150px;background-size:contain;background-color:#2a1830}
+.vlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.vlist li{font-size:.85rem;color:var(--soft);background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.vlist li b.v{display:inline-block;background:var(--gold);color:#1a1205;border-radius:5px;padding:0 6px;font-size:.7rem;margin-right:6px}
+.stage td:first-child{white-space:nowrap;font-weight:700;color:var(--gold2)}
+.sq{display:grid;grid-template-columns:110px 1fr}
+.sq .ic{background:var(--card2) center/cover no-repeat;min-height:110px}
+.sq .pad p{font-size:.86rem}
+.sq .where{display:inline-flex;gap:6px;margin-bottom:4px;flex-wrap:wrap}
 @media (max-width:980px){
   .side{display:none}
   .mbar{display:block}
@@ -298,12 +327,21 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
   <div class="banner"><div class="bg" style="background-image:url(img/g/thumb2.jpg)"></div><div class="in"><div class="crumb">Frutas</div><h1>Cómo conseguir frutas</h1><p>Todas las formas de sacar frutas y cómo despertarlas.</p></div></div>
   <div class="wrap">
     <div class="grid g3" id="getfruit"></div>
-    <h3 class="sub">Despertar (V2)</h3>
-    <div class="grid g2">
-      <div class="card item"><img src="img/a/oni-mask.webp" alt=""><div><h4>Magma → Oni Mask</h4><p>La suelta <b>The Crimson Demon</b> en Shred Endangering, Segundo Mar (5 %).</p></div></div>
-      <div class="card item"><img src="img/a/lucidus-coat.webp" alt=""><div><h4>Light → Lucidus Coat</h4><p>La suelta <b>Lucidus</b> en Soldier Headquarters, Segundo Mar (~1 %).</p></div></div>
+    <h3 class="sub">Despertar frutas (V2)</h3>
+    <div class="card journey">
+      <div class="cover" style="background-image:url(img/g/awake-master.webp)"><span class="lvl">Awake Master</span></div>
+      <div class="pad">
+        <p style="margin-bottom:12px">El <b>Awake Master</b> está en <b>Viridans</b> (Segundo Mar) y en <b>The Unearthly</b> (Tercer Mar).</p>
+        <ol class="steps">
+          <li><span class="num">1</span><img src="img/f/magma.webp" alt=""><span>Ten <b>equipada</b> la fruta que quieres despertar.</span></li>
+          <li><span class="num">2</span><img src="img/f/tree.webp" alt=""><span>Entrega las <b>copias físicas</b> de esa misma fruta que pide el tablero blanco (la rareza no cuenta, solo el nombre).</span></li>
+          <li><span class="num">3</span><img src="img/a/oni-mask.webp" alt=""><span>Cumple el <b>requisito extra</b> si tu fruta lo tiene (tabla de abajo).</span></li>
+          <li><span class="num">4</span><img src="img/g/icon.jpg" alt=""><span>Paga en <b>gemas</b> cada movimiento por separado.</span></li>
+        </ol>
+      </div>
     </div>
-    <div class="note"><img src="img/b/kappa.webp" alt=""><span>El NPC de Despertar de Frutas está en el muelle de <b>Viridans</b> (Segundo Mar).</span></div>
+    <h3 class="sub">Frutas con requisito extra</h3>
+    <div class="grid g3" id="awk"></div>
   </div>
 </section>
 
@@ -415,6 +453,65 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
   </div>
 </section>
 
+<!-- ======================= ESTILOS ======================= -->
+<section class="view" data-v="estilos">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb3.jpg)"></div><div class="in"><div class="crumb">Combate</div><h1>Estilos de pelea</h1><p>Dónde comprar cada estilo, cuánto cuesta y cómo sacar V2 y V3.</p></div></div>
+  <div class="wrap">
+    <div class="grid g3" id="styles"></div>
+    <h3 class="sub">V3 de estilos de pelea (Act. 11)</h3>
+    <p class="muted" style="margin-top:-6px">Necesitas V1 y V2 del estilo. Cada etapa se paga con Beli, gemas y materiales y termina con un reto.</p>
+    <div class="chipbar" id="v3tabs"></div>
+    <div class="card" id="v3box"></div>
+  </div>
+</section>
+
+<!-- ======================= RAZAS ======================= -->
+<section class="view" data-v="razas">
+  <div class="banner"><div class="bg" style="background-image:url(img/i/the-shallow.webp)"></div><div class="in"><div class="crumb">Personaje</div><h1>Razas</h1><p>Qué hace cada raza, cómo conseguirla y cómo mejorarla.</p></div></div>
+  <div class="wrap">
+    <div class="grid g3" id="races"></div>
+    <div class="note"><img src="img/r/human.webp" alt=""><span>Cambiar de raza: <b>Hector</b> por 35 gemas (no repite tu raza actual) o con el objeto <b>Race Reroll</b>. Al entrar por primera vez cada raza normal sale con 25 %.</span></div>
+  </div>
+</section>
+
+<!-- ======================= HAKI ======================= -->
+<section class="view" data-v="haki">
+  <div class="banner"><div class="bg" style="background-image:url(img/i/soldier-headquarters.webp)"></div><div class="in"><div class="crumb">Habilidades</div><h1>Haki y habilidades</h1><p>Dónde se compran, cuánto cuestan y las misiones de V2.</p></div></div>
+  <div class="wrap"><div class="grid g2" id="abilities"></div></div>
+</section>
+
+<!-- ======================= CRAFTEO ======================= -->
+<section class="view" data-v="crafteo">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/heart-recipe.webp)"></div><div class="in"><div class="crumb">Crafteo</div><h1>Recetas de crafteo</h1><p>Qué NPC lo hace, dónde está y los ingredientes exactos.</p></div></div>
+  <div class="wrap">
+    <div class="chipbar" id="crafttabs"></div>
+    <div class="grid g2" id="recipes"></div>
+    <div id="keyodds"></div>
+  </div>
+</section>
+
+<!-- ======================= MATERIALES ======================= -->
+<section class="view" data-v="materiales">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb2.jpg)"></div><div class="in"><div class="crumb">Ingredientes</div><h1>Materiales y peces</h1><p>Dónde sale cada material, con qué probabilidad y para qué sirve.</p></div></div>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="chipbar" id="raritytabs" style="margin:0"></div>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="mq" type="search" placeholder="Buscar material o enemigo… ej. Dragon Scale, Sally"></label>
+    </div>
+    <div class="grid g3" id="mats"></div>
+    <div class="empty" id="mempty">No hay resultados.</div>
+  </div>
+</section>
+
+<!-- ======================= SECRETAS ======================= -->
+<section class="view" data-v="secretas">
+  <div class="banner"><div class="bg" style="background-image:url(img/i/fiore.webp)"></div><div class="in"><div class="crumb">Ocultas</div><h1>Misiones secretas y especiales</h1><p>NPC escondidos, invocaciones, puzzles y misiones que no salen en el tablero.</p></div></div>
+  <div class="wrap">
+    <div class="chipbar" id="sqtabs"></div>
+    <div class="grid g2" id="secrets"></div>
+  </div>
+</section>
+
 <!-- ======================= CÓDIGOS ======================= -->
 <section class="view" data-v="codigos">
   <div class="banner"><div class="bg" style="background-image:url(img/g/thumb2.jpg)"></div><div class="in"><div class="crumb">Gratis</div><h1>Códigos</h1><p>Se canjean en el menú de ajustes del juego. Algunos pueden haber caducado.</p></div></div>
@@ -461,6 +558,12 @@ var VIEWS=[
  ['jefes','Jefes','b/sea-king.webp','Sea King, Hydra, Ghost Ship y más'],
  ['eventos','Eventos','b/jack-o-lantern.webp','Halloween y eventos fijos'],
  ['equipo','Espadas y accesorios','s/muramasa.webp','Equipo, drops y razas'],
+ ['estilos','Estilos de pelea','fs/electro.webp','Precios, V2 y V3 paso a paso'],
+ ['razas','Razas','r/angel.webp','Las 6 razas y cómo mejorarlas'],
+ ['haki','Haki y habilidades','ab/armament.webp','Armament, Observation y V2'],
+ ['crafteo','Crafteo','m/heart-of-sea.webp','Piedras, libros, llaves y más'],
+ ['materiales','Materiales','m/dragon-scale.webp','115 materiales y peces: dónde salen'],
+ ['secretas','Misiones secretas','m/map.webp','NPC ocultos, invocaciones y puzzles'],
  ['codigos','Códigos','g/thumb2.jpg','Recompensas gratis'],
  ['fuentes','Fuentes','g/thumb5.jpg','Créditos y enlaces']
 ];
@@ -665,7 +768,15 @@ var BOSSES=[
  ["Jack-O'-Lantern",'b/jack-o-lantern.webp','Tercer Mar','Evento Halloween','Withered Straw','Evento',''],
  ['Cyborg Gorilla','b/cyborg-gorilla.webp','The Shallow','Misión 4300–4400','—','',''],
  ['Prisoner of Gravity','b/prisoner-of-gravity.webp','Land of Detention','Misión 4875+','—','',''],
- ['Expert Swordsman','b/expert-swordman.webp','Stone Arena','Jefe del Primer Mar','—','','']
+ ['Expert Swordsman','b/expert-swordman.webp','Stone Arena','Jefe del Primer Mar','—','',''],
+ ['Dragon','b/dragon-raid.webp','Skull Island (2.º mar)','Se invoca con un Dragon\'s Orb (Elite Skeleton, 2 %)','Dragon Scale 10 % · Diverse Sphere 100 %','Invocación',''],
+ ['Monster','b/monster.webp','Zombie Island (1.er mar)','Se invoca con un Twilight\'s Orb (Shadow Master, 2 %)','—','Invocación',''],
+ ['Abyssal Tyrant','b/abyssal-tyrant.webp','Tercer Mar','Jefe de mar','Dragon Scale 10 % · Sea King\'s Blood 10 % · Fortune Tales 30 % · Chronicles Lore 10 %',''],
+ ['Drakenfyr the Inferno King','b/drakenfyr.webp','Tercer Mar','Jefe de mar','Dragon Scale 10 % · Dragon Fang 2,5 % · Dragon Bones 2 % · Fortune Tales 30 %',''],
+ ['Deepsea Crusher','b/deepsea-crusher.webp','Tercer Mar','Jefe de mar','Crab Meat 5 % · Fortune Tales 30 % · Chronicles Lore 10 %',''],
+ ['Chaos Kraken','b/chaos-kraken.webp','Tercer Mar','Jefe de mar','Kraken\'s Ink 1 % · Severed Kraken 1 % · Trickshard · Fortune Tales 10 %',''],
+ ['Bushido Ape','b/bushido-ape.webp','Tercer Mar','Raid','Fortune Tales 30 %',''],
+ ['Serpent','b/serpent.webp','Los 3 mares','Evento de mar','Serpent Fin 5,5–7,5 % · Serpent Heart 0,5–2 % · Acrodagger','']
 ];
 $('bosses').innerHTML=BOSSES.map(function(b){
   var tag=b[5]?' <span class="tag '+(b[5]==='Nuevo'?'t-new':b[5]==='Evento'?'t-myth':'t-blue')+'">'+b[5]+'</span>':'';
@@ -702,7 +813,17 @@ var SWORDS=[
  ['Adventure Knife','adventure-knife','Flame User, Dead Tundra (1 %).',''],
  ['Pole','pole','Rumble Man, Sky Island (5 %).',''],
  ['Shark Blade','shark-blade','Shark Man, Shark Island (15 %).',''],
- ['Tashi Blade','tashi-blade','Tashi, Starter Island (25 %).','']
+ ['Tashi Blade','tashi-blade','Tashi, Starter Island (25 %).',''],
+ ['Phoenix Blade V2','phoenix-blade-v2','Misión de Blaze en el 2.º mar; se vuelve un par de pistolas de fuego. Usa Gunpowder y Essence of Fire.',''],
+ ['Acrodagger','acrodagger','Premio del evento de mar Serpent (Mítica). Se mejora con Serpent Fin.',''],
+ ['Acrospear','acrospear','Se craftea con Aqua Gem y materiales del mar.',''],
+ ['Bloodshell Edge','bloodshell-edge','La suelta Chaos Crab (mazmorra). Se mejora con Gold Jaw, Azure Whale y Shadow Lure.',''],
+ ['Shellreaper','shellreaper','La suelta Craberno (mazmorra, Mítica). Se mejora con Shadow Lure.',''],
+ ['Draken Fangs','draken-fangs','Drop de jefe o receta en Drakenhold Fortress.',''],
+ ['Riptide Slayer','riptide-slayer','Drop de jefe o receta de crafteo.',''],
+ ['Bloodmoon Twins','bloodmoon-twins','Combina Hell Sword + Ethereal con una misión.','Cambio'],
+ ['Kioru / Kioru V2','kioru-v2','Termina la misión de Kioru en Loaf Island; la V2 es una misión oculta con Mikaru en Luma Grove.',''],
+ ['Night Blade V2','night-blade-v2','Night Blade es de pase (Robux); la V2 tiene su propia misión.','']
 ];
 var ACCS=[
  ['Oni Mask','oni-mask','The Crimson Demon (5 %). Despierta Magma.'],
@@ -730,6 +851,287 @@ document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){
   function done(){b.textContent='¡Copiado!';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1400)}
   if(navigator.clipboard){navigator.clipboard.writeText(v).then(done,done)}else{done()}
 }});
+
+/* ======================= DESPERTAR ======================= */
+var AWK=[
+ ['magma','Magma','Oni Mask','Invoca a The Crimson Demon con un Magma Crystal (The Volcano, Shred Endangering) y que la suelte.'],
+ ['ice','Ice','Tengu Mask','Ice Crystal de Azlan → invoca a The Ice King (Shred Endangering).'],
+ ['light','Light','Lucidus Coat','Lucidus\'s Totem (Vice Admiral, Pondere, Hefty) → invoca a Lucidus en Soldier HQ.'],
+ ['dark','Dark','Dark Beard Hat','Derrota a Dark Beard en Pirate Skull Island.'],
+ ['buddha','Buddha','Hefty Coat + Hefty Glasses','Derrota a Hefty en Soldier Headquarters.'],
+ ['control','Control','Dominion Cloak','Derrota a Abyssal Swordsman en Forgotten Coliseum (Tercer Mar).'],
+ ['quake','Quake','5 mazmorras','Completa 5 veces Lavahold Prison en modo Fácil (Segundo Mar).'],
+ ['dough','Dough','6 mazmorras','Completa 6 veces Lavahold Prison en modo Fácil usando Dough.'],
+ ['phoenix','Phoenix','9 mazmorras','Completa 9 veces Land of Detention en modo Fácil usando Phoenix.'],
+ ['rumble','Rumble','9 mazmorras','Completa 9 veces Land of Detention en modo Normal.']
+];
+$('awk').innerHTML=AWK.map(function(a){return '<div class="card item"><img src="img/f/'+a[0]+'.webp" alt="" loading="lazy"><div><h4>'+a[1]+' <span class="tag t-new">'+a[2]+'</span></h4><p>'+a[3]+'</p></div></div>'}).join('');
+
+/* ======================= MATERIALES ======================= */
+/* [slug, nombre, rareza, dónde sale, para qué] */
+var MATS=[
+ ['angellics-feather',"Angellic's Feather",'Común','Sky Soldier, Cloud Warrior, Ball Man, Rumble Man (30 %) · Sky Island','Mejoras, Angel V2, Heart of Sea, libros'],
+ ['carrot','Carrot','Común','Beast Pirate, Gazelle Man, Duke, Bear Man, Bean, Meji, Joey y más (30 %) · 2.º mar','Animal V2, Electro V2 (300), Fortune Tales'],
+ ['leather','Leather','Común','The Clown, Commander, Wolf, Giraffe, Leo, Duke, Bear Man, gorilas del 3.er mar (30 %)','Essence Book'],
+ ['log','Log','Común','Rompiendo árboles en los 3 mares','Human V2, Heart of Sea, Rotten Handle'],
+ ['pile-of-bones','Pile of Bones','Común','Skull Pirate, Elite Skeleton, cofres del Ghost Ship, Spinosaurus (30 %)','Heart of Sea, piedras'],
+ ['rusted-scrap','Rusted Scrap','Común','Smoky, Tashi, soldados, New World Pirate, Quake Woman, Beast Pirates, Dark Beard Servant (30 %)','Cyborg V2 (1.500), Diamond Key'],
+ ['sea-artifact','Sea Artifact','Común','Casi todos los enemigos del Tercer Mar (30 %)','Raza Sea Beast (100), piedras, Aqua Gem'],
+ ['bread-crumbs','Bread Crumbs','Poco común','Chess Soldier, Sunken Vessel, Biscuit Man, Dough Master (20 %) · Loaf Island',''],
+ ['coral','Coral','Poco común','Fugitive 20 %; Abyssal Swordsman, Ancient Wayfarer, Depths Voyager 10 %','Aqua Gem, Life Stone'],
+ ['fresh-fish','Fresh Fish','Poco común','Todos los Fishman del 1.er y 2.º mar (20 %)','Fish V2, Water Style V2 (1.500), Heart of Sea'],
+ ['iron-ingot','Iron Ingot','Poco común','Beast Pirate, Anubis, Pharaoh, Sunken Vessel, Biscuit Man, Sally, Prince Aria y más (20 %)','Cyborg V2/V3, piedras, Diamond Key'],
+ ['sharks-fin',"Shark's Fin",'Poco común','The Deep One, Fishman King\'s Guard, Ocean Gladiator y más (20 %) · 3.er mar','Aqua Gem, Dark Leg V3, Electro V3'],
+ ['thiefs-rag',"Thief's rag",'Poco común','Sand Bandit, Desert Marauder, King of Sand, Desert Thief (20 %)','Piedras de encantamiento'],
+ ['undeads-ooze',"Undead's Ooze",'Poco común','Zombie, Elite Zombie, Revenant, Sally (20 %)','Heart of Sea, Rotten Handle'],
+ ['dragon-scale','Dragon Scale','Rara','Dragon, Abyssal Tyrant, Drakenfyr (10 %)','Dragon Claw V2 (30) y V3, piedras'],
+ ['gunpowder','Gunpowder','Rara','Dory, King Snow, Bomb Man, Ball Man, Pasta, Rear Admiral, Magician, Floffy y más (10 %)','Phoenix Blade V2, libros, piedras'],
+ ['pearl','Pearl','Rara','Fugitive, Tempest Tidebreaker, Allosaurus… (10 %) · también en el suelo cerca de corales cada 20 min','Aqua Gem, Life Stone'],
+ ['rusted-trident','Rusted Trident','Rara','Obsidian Seeker, Forgotten Delver, Blackreach Scout (10 %)',''],
+ ['sea-kings-blood',"Sea King's Blood",'Rara','Sea King, Hydra, Abyssal Tyrant (10 %) y sus cofres','Heart of Sea, libros, piedras'],
+ ['fragment','Fragment','Rara','Mazmorra fácil del 1.er mar (100 %)','Barcos'],
+ ['crab-meat','Crab Meat','Épica','Deepsea Crusher (5 %)',''],
+ ['dark-beards-totem',"Dark Beard's Totem",'Épica','Dark Beard Servant, Supreme Swordsman, Sally (16 %)','Invoca a Dark Beard · Abyss Stone'],
+ ['essence-of-fire','Essence of Fire','Épica','Flame User 2 %, Inferno Diver 5 %, Allosaurus 2 %, Spinosaurus 2 %','Phoenix Blade V2, Dragon Claw V3'],
+ ['ice-crystal','Ice Crystal','Épica','Azlan (5 %) · Shred Endangering','Invoca a The Ice King'],
+ ['krakens-ink',"Kraken's Ink",'Épica','Chaos Kraken (1 %)','Piedras'],
+ ['lost-ruby','Lost Ruby','Épica','Anubis 5 %, Pharaoh 5 % · Dead Tundra','Angel V2, Cyborg V2 (10), piedras'],
+ ['lucidus-totem',"Lucidus's Totem",'Épica','Vice Admiral 5 %, Pondere 10 %, Hefty 12,5 %','Invoca a Lucidus · Light Stone'],
+ ['magma-crystal','Magma Crystal','Épica','The Volcano (5 %) · Shred Endangering','Invoca a The Crimson Demon'],
+ ['noir-pearl','Noir Pearl','Épica','Nightbound Explorer 1 % · almejas cerca de Luma Grove, The Shallow y The Unearthly cada 20 min','Piedras, espadas de evento de mar'],
+ ['obsidian','Obsidian','Épica','Mazmorra fácil del 2.º mar (100 %)','Barcos, Cyborg V3'],
+ ['samurais-bandage',"Samurai's Bandage",'Épica','Violet Samurai, Kitsune Samurai, Kappa, Nightbound Explorer (5 %)','Tempestas Stone, Dark Leg V3'],
+ ['sea-kings-fin',"Sea King's Fin",'Épica','Sea King 5 % y Hydra','Cyborg V2 (3), Gale Stone, V3'],
+ ['seas-wraith',"Sea's Wraith",'Épica','Ghost Ship','Fortune Tales, Abyss Stone'],
+ ['serpent-fin','Serpent Fin','Épica','Serpent: 5,5 % (1.er mar), 6,5 % (2.º), 7,5 % (3.º)','Mejora Acrodagger/Acromask, Whirlpool Tracking'],
+ ['severed-kraken','Severed Kraken','Épica','Chaos Kraken (1 %)','Piedras'],
+ ['sharks-canine',"Shark's Canine",'Épica','Karate Fishman, Shark Man, Seasoned Fishman, Ocean Gladiator… (5 %)','Essence Book, Glacier Stone'],
+ ['vampire-fluid',"Vampire's Vital Fluid",'Épica','Shadow Master (5 %) · Zombie Island','Bloodthirsty y Life Stone'],
+ ['crustar','Crustar','Legendaria','Mazmorra difícil del 3.er mar (100 %)','Barcos'],
+ ['dragon-fang','Dragon Fang','Legendaria','Drakenfyr (2,5 %)','Spark Stone, Dragon Claw V3'],
+ ['dragons-orb',"Dragon's Orb",'Legendaria','Elite Skeleton (2 %) · Skull Island','Invoca al Dragon en Skull Island · piedras'],
+ ['hydras-tail',"Hydra's Tail",'Legendaria','Hydra','Cyborg V2, Water Style V2 (2), Chronicles Lore'],
+ ['krakens-cache',"Kraken's Cache",'Legendaria','Kraken Tentacle (100 %)','Receta de Saber V2'],
+ ['map','Map','Legendaria','Seasoned Fishman · Fishland','Ir al Segundo Mar'],
+ ['phoenix-tear',"Phoenix's Tear",'Legendaria','Ms. Mother 5 %, Pteranodon 6 %','Human V2, Blaze y Life Stone'],
+ ['twilights-orb',"Twilight's Orb",'Legendaria','Shadow Master (2 %) · Zombie Island','Invoca a Monster · piedras · Rotten Handle'],
+ ['void-core','Void Core','Legendaria','Mazmorra fácil del 3.er mar (100 %)','Animal V3, barcos, Electro V3'],
+ ['voltix','Voltix','Legendaria','Mazmorra normal del 3.er mar (100 %)','Barcos y mejoras'],
+ ['diverse-sphere','Diverse Sphere','Mítica','Floffy, Dragon y Lucidus (100 %)','Desbloquea Authentic Triple Katana V2'],
+ ['dragon-bones','Dragon Bones','Mítica','Drakenfyr (2 %)','Mejoras'],
+ ['heartroot-gem','Heartroot Gem','Mítica','Thamior, Chaos Kraken, Drakenfyr, Deepsea Crusher y Lord of Saber, en ese orden (seguro tras cada paso)','Human V3'],
+ ['orb-of-justice','Orb of Justice','Mítica','Magma Warden y Dark Warden (100 %) · mazmorra fácil del 3.er mar','Justice Fist (5)'],
+ ['serpent-heart','Serpent Heart','Mítica','Serpent: 0,5 % (1.er mar), 1 % (2.º), 2 % (3.º)','Whirlpool Tracking, Gold Serpent'],
+ ['trickshard','Trickshard','Mítica','Tentáculos del Chaos Kraken','Trickster (10)'],
+ ['candy','Cursed Candy','Evento','Jefes de Halloween; Skull King ~88 %','Dreadbroom (750), invocar Skull King (200)'],
+ ['pebblefish','Pebblefish','Pez','Pesca 50 % · vende 250','Striker (10)'],
+ ['celestafin','Celestafin','Pez','Pesca 50 % · vende 300',''],
+ ['lunafin','Lunafin','Pez','Pesca 50 % · vende 500','Striker (10)'],
+ ['moonbite','Moonbite','Pez','Pesca 34 % · vende 750',''],
+ ['solray','Solray','Pez','Pesca 34 % · vende 1.000','Striker (5)'],
+ ['embergill','Embergill','Pez','Pesca 34 % · vende 1.250',''],
+ ['stormcatfish','Stormcatfish','Pez','Pesca 10 % · vende 2.000',''],
+ ['longtooth','Longtooth','Pez','Pesca 10 % · vende 2.250','Striker (2)'],
+ ['redbelly','Redbelly','Pez','Pesca 10 % · vende 2.500',''],
+ ['mistjaw','Mistjaw','Pez','Pesca 4,9 % · vende 10.000',''],
+ ['sapphire-razer','Sapphire Razer','Pez','Pesca 4,9 % · vende 15.000','Striker (1)'],
+ ['abyssdrake','Abyssdrake','Pez','Pesca 4,9 % · vende 20.000',''],
+ ['frost-shark','Frost Shark','Pez','Pesca 4,9 % · vende 25.000',''],
+ ['inferno-shark','Inferno Shark','Pez','Pesca 4,9 % · vende 30.000',''],
+ ['orca','Orca','Pez','Pesca 1 % · vende 50.000',''],
+ ['abyss-mosa','Abyss Mosa','Pez','Pesca 1 % · vende 100.000',''],
+ ['gold-jaw','Gold Jaw','Pez','Pesca 1 % · vende 150.000','Mejora Bloodshell Edge'],
+ ['obsidian-whale','Obsidian Whale','Pez','Pesca 1 % · vende 200.000',''],
+ ['azure-whale','Azure Whale','Pez','Pesca 1 % · vende 250.000','Mejora Bloodshell Edge'],
+ ['green-terror','Green Terror','Pez','Pesca 1 % · vende 300.000',''],
+ ['shadow-lure','Shadow Lure','Pez','Pesca 1 % · vende 500.000','Mejora Bloodshell Edge y Shellreaper'],
+ ['volt-fang','Volt Fang','Pez','Pesca 0,1 % · vende 1.000.000','+10 % de drop de objetos'],
+ ['dread-lantern','Dread Lantern','Pez','Pesca 0,1 % · vende 5.000.000','+10 % de drop de objetos'],
+ ['tidal-terror','Tidal Terror','Pez','Pesca 0,1 % · vende 10.000.000','+10 % de drop de objetos']
+];
+var RAR=['Todos','Común','Poco común','Rara','Épica','Legendaria','Mítica','Evento','Pez'];
+var RIMG={'Todos':'m/log','Común':'m/angellics-feather','Poco común':'m/fresh-fish','Rara':'m/dragon-scale','Épica':'m/lost-ruby','Legendaria':'m/dragons-orb','Mítica':'m/heartroot-gem','Evento':'m/candy','Pez':'m/orca'};
+var rsel='Todos';
+$('raritytabs').innerHTML=RAR.map(function(r){return '<button data-r="'+r+'"'+(r==='Todos'?' class="on"':'')+'><img src="img/'+RIMG[r]+'.webp" alt="">'+r+'</button>'}).join('');
+function rcls(r){return 'r-'+(r==='Poco común'?'Poco':r==='Pez'?'Rara':r)}
+function renderMats(){
+  var q=$('mq').value.trim().toLowerCase();
+  var h=MATS.filter(function(m){return (rsel==='Todos'||m[2]===rsel)&&(!q||(m[1]+' '+m[3]+' '+m[4]).toLowerCase().indexOf(q)>-1)}).map(function(m){
+    return '<div class="card mat"><img src="img/m/'+m[0]+'.webp" alt="" loading="lazy"><div><h4>'+m[1]+' <span class="tag '+rcls(m[2])+'">'+m[2]+'</span></h4><p>'+m[3]+'</p>'+(m[4]?'<p class="use2">Sirve para: '+m[4]+'</p>':'')+'</div></div>';
+  }).join('');
+  $('mats').innerHTML=h; $('mempty').style.display=h?'none':'block';
+}
+document.querySelectorAll('#raritytabs button').forEach(function(b){b.onclick=function(){rsel=b.dataset.r;document.querySelectorAll('#raritytabs button').forEach(function(x){x.classList.toggle('on',x===b)});renderMats()}});
+$('mq').addEventListener('input',renderMats);
+renderMats();
+
+/* ======================= CRAFTEO ======================= */
+var IM={'Log':'m/log','Fresh Fish':'m/fresh-fish','Pile of Bones':'m/pile-of-bones',"Sea King's Blood":'m/sea-kings-blood',"Angellic's Feather":'m/angellics-feather',"Undead's Ooze":'m/undeads-ooze',"Dark Beard's Totem":'m/dark-beards-totem',"Twilight's Orb":'m/twilights-orb',"Sea's Wraith":'m/seas-wraith','Dragon Scale':'m/dragon-scale',"Phoenix's Tear":'m/phoenix-tear',"Dragon's Orb":'m/dragons-orb','Essence of Fire':'m/essence-of-fire','Gunpowder':'m/gunpowder','Iron Ingot':'m/iron-ingot',"Vampire's Vital Fluid":'m/vampire-fluid',"Thief's rag":'m/thiefs-rag','Lost Ruby':'m/lost-ruby','Sea Artifact':'m/sea-artifact','Eye of Acro':'m/eye-of-acro','Noir Pearl':'m/noir-pearl',"Kraken's Ink":'m/krakens-ink',"Sea King's Fin":'m/sea-kings-fin',"Shark's Canine":'m/sharks-canine','Ice Crystal':'m/ice-crystal','Pearl':'m/pearl','Coral':'m/coral',"Lucidus's Totem":'m/lucidus-totem',"Hydra's Tail":'m/hydras-tail','Dragon Fang':'m/dragon-fang',"Samurai's Bandage":'m/samurais-bandage','Fate Book':'m/fate-book','Leather':'m/leather','Essence Book':'m/essence-book','Carrot':'m/carrot','Fortune Tales':'m/fortune-tales','Heart of Sea':'m/heart-of-sea','Aqua Gem':'m/aqua-gem',"Shark's Fin":'m/sharks-fin','Platinum Key':'m/platinum-key','Rusted Scrap':'m/rusted-scrap','Diamond Key':'m/diamond-key','Serpent Fin':'m/serpent-fin','Serpent Heart':'m/serpent-heart','Cursed Candy':'m/candy','Corrupted String':'b/elite-skeleton','Withered Straw':'b/jack-o-lantern','Rotten Handle':'s/dreadbroom','Beli':'g/icon','Gemas':'g/icon'};
+function ext(p){return p.indexOf('g/')===0?'.jpg':'.webp'}
+/* [categoría, img, nombre, NPC/dónde, ingredientes [[cant,nombre]], nota] */
+var REC=[
+ ['Otros','m/heart-of-sea','Heart of Sea','Jack Stones · ático de la mansión de Fiore (trampilla marrón en el techo)',[[50,'Log'],[50,'Fresh Fish'],[10,'Pile of Bones'],[1,"Sea King's Blood"],[15,"Angellic's Feather"],[10,"Undead's Ooze"]],'Sirve para invocar al Kraken e ir al Tercer Mar.'],
+ ['Otros','m/aqua-gem','Aqua Gem','Tidalgem Smith',[[1,'Pearl'],[10,'Coral'],[10,"Shark's Fin"],[25,'Sea Artifact']],'También la suelta Lord of Saber (2 %).'],
+ ['Otros','m/eye-of-acro','Eye of Acro','Crafteo',[[6,'Aqua Gem'],[10,"Sea King's Blood"],[50,'Sea Artifact']],'Ingrediente de la Dark Stone.'],
+ ['Otros','ab/whirlpool','Whirlpool Tracking','Whirlseer · Primeval Isle (Tercer Mar)',[[7,'Serpent Fin'],[1,'Serpent Heart']],'Habilidad para rastrear remolinos.'],
+ ['Otros','s/dreadbroom','Rotten Handle','Broomhilda · Isla de Halloween',[[300,'Cursed Candy'],[10,"Twilight's Orb"],[100,"Undead's Ooze"],[250,'Log']],'Ingrediente de la Dreadbroom.'],
+ ['Otros','s/dreadbroom','Dreadbroom','Broomhilda · Isla de Halloween',[[750,'Cursed Candy'],[1,'Corrupted String'],[1,'Withered Straw'],[1,'Rotten Handle']],'Corrupted String: Skull King 1,8 %. Withered Straw: Jack-O\'-Lantern.'],
+ ['Libros','m/fate-book','Fate Book','Mystic Bookkeeper · The Shallow',[[1,'Gunpowder'],[15,'Log'],[10,"Angellic's Feather"]],'Libro de pasivas. También sale en la mazmorra fácil del 1.er mar.'],
+ ['Libros','m/essence-book','Essence Book','Mystic Bookkeeper · The Shallow',[[1,'Fate Book'],[1,"Shark's Canine"],[2,'Gunpowder'],[10,'Fresh Fish'],[15,'Leather']],'Pasivas desde nivel 1000. También en la mazmorra de Lavahold Prison.'],
+ ['Libros','m/fortune-tales','Fortune Tales','Mystic Bookkeeper · The Shallow',[[1,'Essence Book'],[1,"Sea's Wraith"],[1,'Dragon Scale'],[10,'Fresh Fish'],[15,'Carrot']],'Pasivas desde nivel 2250. También: Bushido Ape, Drakenfyr, Abyssal Tyrant, Deepsea Crusher (30 %).'],
+ ['Libros','m/chronicles-lore','Chronicles Lore','Mystic Bookkeeper · The Shallow',[[1,'Fortune Tales'],[1,"Hydra's Tail"],[1,'Heart of Sea'],[1,'Aqua Gem'],[10,'Sea Artifact']],'Pasivas desde nivel 4000. También: Drakenfyr, Deepsea Crusher, Abyssal Tyrant (10 %).'],
+ ['Llaves','m/copper-key','Copper Key','Fruit Keeper',[[25000,'Beli']],'Stock de 10, se repone cada 60 min.'],
+ ['Llaves','m/iron-key','Iron Key','Fruit Keeper o Legacy Trader',[[3,'Gemas']],'O cambia frutas por 15 puntos con el Legacy Trader.'],
+ ['Llaves','m/gold-key','Gold Key','Fruit Keeper o Legacy Trader',[[15,'Gemas']],'O cambia frutas por 25 puntos con el Legacy Trader.'],
+ ['Llaves','m/platinum-key','Platinum Key','Legacy Trader',[],'Se cambia por puntos (entregando frutas) con el Legacy Trader.'],
+ ['Llaves','m/diamond-key','Diamond Key','Jack Stones · mansión de Fiore',[[3,'Platinum Key'],[15,'Iron Ingot'],[35,'Rusted Scrap']],''],
+ ['Llaves','m/iridium-key','Iridium Key','Tidalgem Smith',[[10,'Diamond Key'],[10,'Aqua Gem']],'También: Veyzor 0,3 %, Chaos Crab 0,5 %, Craberno 1 %.'],
+ ['Piedras','m/abyss-stone','Abyss Stone','Blacksmith (herrero)',[[4,"Dark Beard's Totem"],[5,"Twilight's Orb"],[250,'Pile of Bones'],[3,"Sea's Wraith"],[35,'Dragon Scale']],''],
+ ['Piedras','m/blaze-stone','Blaze Stone','Blacksmith (herrero)',[[1,"Phoenix's Tear"],[8,"Dragon's Orb"],[3,'Essence of Fire'],[50,'Gunpowder'],[150,'Iron Ingot']],''],
+ ['Piedras','m/bloodthirsty-stone','Bloodthirsty Stone','Blacksmith (herrero)',[[15,"Twilight's Orb"],[20,"Vampire's Vital Fluid"],[20,"Sea King's Blood"],[75,"Thief's rag"]],''],
+ ['Piedras','m/charm-stone','Charm Stone','Blacksmith (herrero)',[[1,"Twilight's Orb"],[3,'Lost Ruby'],[10,"Sea King's Blood"],[30,"Thief's rag"],[75,'Sea Artifact']],''],
+ ['Piedras','m/dark-stone','Dark Stone','Blacksmith (herrero)',[[1,'Eye of Acro'],[3,'Noir Pearl'],[2,"Kraken's Ink"],[10,'Dragon Scale'],[5,"Undead's Ooze"],[75,'Pile of Bones']],''],
+ ['Piedras','m/disillusion-stone','Disillusion Stone','Blacksmith (herrero)',[[1,'Dragon Scale'],[3,"Dragon's Orb"]],''],
+ ['Piedras','m/gale-stone','Gale Stone','Blacksmith (herrero)',[[7,"Sea King's Fin"],[8,"Dragon's Orb"],[250,"Angellic's Feather"],[50,'Gunpowder']],''],
+ ['Piedras','m/glacier-stone','Glacier Stone','Blacksmith (herrero)',[[7,"Shark's Canine"],[5,"Dragon's Orb"],[25,'Ice Crystal'],[300,'Fresh Fish']],''],
+ ['Piedras','m/life-stone','Life Stone','Blacksmith (herrero)',[[1,"Phoenix's Tear"],[3,"Vampire's Vital Fluid"],[10,'Pearl'],[30,'Coral'],[75,'Pile of Bones']],''],
+ ['Piedras','m/light-stone','Light Stone','Blacksmith (herrero)',[[1,"Dragon's Orb"],[3,'Noir Pearl'],[10,"Lucidus's Totem"],[15,'Gunpowder'],[35,'Iron Ingot']],''],
+ ['Piedras','m/poison-stone','Poison Stone','Blacksmith (herrero)',[[1,"Hydra's Tail"],[3,'Noir Pearl'],[3,"Kraken's Ink"],[5,"Sea King's Blood"],[75,'Sea Artifact']],''],
+ ['Piedras','m/spark-stone','Spark Stone','Blacksmith (herrero)',[[1,'Dragon Fang'],[3,'Essence of Fire'],[10,'Gunpowder'],[30,'Iron Ingot'],[75,'Sea Artifact']],''],
+ ['Piedras','m/tempestas-stone','Tempestas Stone','Blacksmith (herrero)',[[3,"Twilight's Orb"],[10,"Samurai's Bandage"],[5,"Sea King's Blood"],[75,"Thief's rag"]],'']
+];
+var CT=[['Otros','Objetos clave','m/heart-of-sea'],['Piedras','Piedras de encantamiento','m/blaze-stone'],['Libros','Libros de pasivas','m/fate-book'],['Llaves','Llaves de frutas','m/diamond-key']];
+var csel='Otros';
+$('crafttabs').innerHTML=CT.map(function(c){return '<button data-c="'+c[0]+'"'+(c[0]===csel?' class="on"':'')+'><img src="img/'+c[2]+'.webp" alt="">'+c[1]+'</button>'}).join('');
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function renderRec(){
+  $('recipes').innerHTML=REC.filter(function(r){return r[0]===csel}).map(function(r){
+    return '<div class="card rc"><div class="hd"><img src="img/'+r[1]+ext(r[1])+'" alt="" loading="lazy"><div><h4>'+r[2]+'</h4><small>'+r[3]+'</small></div></div>'+
+      (r[4].length?'<div class="ing">'+r[4].map(function(i){var p=IM[i[1]]||'g/icon';return '<span><img src="img/'+p+ext(p)+'" alt="" loading="lazy"><span><b>'+fmt(i[0])+'×</b> '+i[1]+'</span></span>'}).join('')+'</div>':'')+
+      (r[5]?'<div class="ft">'+r[5]+'</div>':'')+'</div>';
+  }).join('');
+  $('keyodds').innerHTML=csel==='Llaves'?'<h3 class="sub">Probabilidad de cada llave en el Fruit Keeper</h3><div class="tbl"><table><thead><tr><th>Llave</th><th>Común</th><th>Poco común</th><th>Rara</th><th>Épica</th><th>Legendaria</th><th>Mítica</th></tr></thead><tbody>'+
+    [['copper-key','Copper','60,25','30','8','1,5','0,2','0,05'],['iron-key','Iron','35,75','45','15','3,5','0,5','0,25'],['gold-key','Gold','25,5','35','27','11','1','0,5'],['platinum-key','Platinum','5','15','40','35','4','1'],['diamond-key','Diamond','2','8','35','45','8','2'],['iridium-key','Iridium','1','4','15','40','30','10']]
+    .map(function(k){return '<tr><td><span class="mini"><img src="img/m/'+k[0]+'.webp" alt="">'+k[1]+'</span></td>'+k.slice(2).map(function(v){return '<td>'+v+' %</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'
+    :(csel==='Otros'?'<div class="note"><img src="img/m/void-core.webp" alt=""><span>Los <b>barcos</b> se craftean con Fragment, Obsidian, Crustar, Void Core, Voltix y Heart of Sea (materiales de mazmorras).</span></div>':'');
+}
+document.querySelectorAll('#crafttabs button').forEach(function(b){b.onclick=function(){csel=b.dataset.c;document.querySelectorAll('#crafttabs button').forEach(function(x){x.classList.toggle('on',x===b)});renderRec()}});
+renderRec();
+
+/* ======================= ESTILOS ======================= */
+var STY=[
+ ['combat','Combat','Gratis','Lo tienes desde el inicio.',[]],
+ ['dark-leg','Dark Leg','150.000 Beli','Expert Dark Leg · Chef Ship (también Floresco Town 2 y The Unearthly).',[['V2','Nivel 3600 + Armament y Observation V2: Master of Dark Leg detrás de Soldier Headquarters, paga 30.000.000 Beli.'],['V3','Azure Kicker · Land of Detention (ver abajo).']]],
+ ['cyborg','Cyborg','1.000.000 Beli','Half Robot · Shark Island, detrás del edificio, en la colina junto a un árbol (también Floresco Town 2 y The Unearthly).',[['V2','Nivel 3000+: repara la máscara de Larua (Shred Endangering) con 1.500 Iron Ingot + 1.500 Rusted Scrap → invoca al Dragon de Skull Island con un Dragon\'s Orb y haz más del 5 % de su daño con Cyborg → dale a Oculus (Skull Island) 3.000 Iron Ingot, 1 Hydra\'s Tail, 10 Lost Ruby, 3 Sea King\'s Fin y 1.000.000 Beli.'],['V3','Cyber Architect · Drakenhold Fortress.']]],
+ ['dragon-claw','Dragon Claw','1.250.000 Beli','Dragon Claw Master · War Island (también Carcer y The Unearthly).',[['V2','Nivel 3000 + Human V2: 30 Dragon Scale a Dacian (Pirate Skull Island) → derrota a Pondere 25 veces → paga 25.000.000 a Gil en Fiore.'],['V3','Draconic Elder · Crownfall Isle.']]],
+ ['electro','Electro','3.500.000 Beli','Electro Master · Hibernus Land (también The Unearthly).',[['V2','Con Animal V2: 300 Carrot a Vince (Floresco Town 2) → derrota a Duke, Bean, Meji, Petra y Joey en orden → derrota al Dragon de Skull Island hasta Perception nivel 10 → paga 25.000.000 a Erast en Fiore.'],['V3','Volt Master · Forgotten Coliseum.']]],
+ ['water-style','Water Style','1.500.000 Beli','Water Style Teacher · Fishland (también Floresco Town 2 y The Unearthly).',[['V2','Con Fish V2: 2 Hydra\'s Tail + 1.500 Fresh Fish a Salmorn (Loaf Island) → derrota a Ravthus en la mazmorra fácil de Land of Detention para Sukioka (Torrefacio) → paga 30.000.000 a Karamba en Fiore.']]],
+ ['justice-fist','Justice Fist','49.000.000 Beli','Juste · Land of Detention (Tercer Mar, nivel 4000+).',[['Misión','Habla con Juste → derrota 3 veces al Abyssal Tyrant → lleva 5 Orb of Justice (Magma Warden / Dark Warden, mazmorra fácil del 3.er mar) → vence al fragmento de Juste → paga.']]],
+ ['gale-fist','Gale Fist','48.500.000 Beli + 250 gemas','Thalric · Gale Island (Tercer Mar, nivel 4500+).',[['Misión','Encuentra Gale Island (aparece de noche, o de día en servidores activos, fuera del mapa) → habla con Thalric → derrota a Windclaw, Gravestorm y Vaelyric → vuelve y paga.']]],
+ ['trickster','Trickster','25.000.000 Beli','Wisp · castillo de The Unearthly (Tercer Mar, nivel 4000+).',[['Misión','Lleva 10 Trickshard (de los tentáculos del Chaos Kraken) y paga.']]],
+ ['striker','Striker','20.202.020 Beli + 20 gemas','Tiki Taka · Crownfall Isle (Tercer Mar).',[['Misión','Derrota en orden a Fugitive, The Deep One, Fishman King\'s Guard y Lord of Saber → dale una fruta Bomb → pesca 10 Pebblefish, 10 Lunafin, 5 Solray, 2 Longtooth y 1 Sapphire Razer → paga.']]]
+];
+$('styles').innerHTML=STY.map(function(s){
+  return '<div class="card style"><div class="cover" style="background-image:url(img/fs/'+s[0]+'.webp)"><span class="lvl">'+s[2]+'</span></div><div class="pad"><h4>'+s[1]+'</h4><p>'+s[3]+'</p>'+(s[4].length?'<ul class="vlist">'+s[4].map(function(v){return '<li><b class="v">'+v[0]+'</b>'+v[1]+'</li>'}).join('')+'</ul>':'')+'</div></div>';
+}).join('');
+var V3=[
+ ['cyborg','Cyborg V3','Cyber Architect · Drakenhold Fortress',[
+   ['1','2,5 M · 25 gemas · 500 Iron Ingot','1.000 golpes M1 con Cyborg'],
+   ['2','4 M · 50 gemas · 750 Iron Ingot · 2 Obsidian','Derrota 3 Sea King (50.000+ de daño a cada uno)'],
+   ['3','5 M · 75 gemas · 750 Iron Ingot · 3 Obsidian','1.000.000 de daño total'],
+   ['4','6 M · 100 gemas · 1.000 Iron Ingot · 5 Lost Ruby','Derrota a 10 jugadores distintos (que den recompensa)'],
+   ['5','8 M · 100 gemas · 5 Sea King\'s Fin · 5 Lost Ruby','Que el Abyssal Tyrant muera 2 veces con Cyborg equipado'],
+   ['6','12 M · 150 gemas · 5 Obsidian · 5 Lost Ruby · 1 Hydra\'s Tail','Etapa final']]],
+ ['dark-leg','Dark Leg V3','Azure Kicker · Land of Detention',[
+   ['1','3 M · 25 gemas · 50 Shark\'s Fin','Derrota al Depth King con Dark Leg y al menos 50 % de vida'],
+   ['2','5 M · 50 gemas · 50 Shark\'s Fin · 3 Samurai\'s Bandage','Derrota 2 veces al Deepsea Crusher usando solo Dark Leg'],
+   ['3','6 M · 75 gemas · 75 Shark\'s Fin · 7 Samurai\'s Bandage','Etapa final']]],
+ ['electro','Electro V3','Volt Master · Forgotten Coliseum',[
+   ['1','5 M · 50 gemas · 50 Shark\'s Fin','1.000 golpes M1 con Electro'],
+   ['2','7,5 M · 75 gemas · 75 Shark\'s Fin · 5 Void Core','100 golpes con habilidades de Electro'],
+   ['3','10 M · 100 gemas · 75 Shark\'s Fin · 5 Lost Ruby','Derrota a 5 usuarios distintos de Rumble'],
+   ['4','12,5 M · 125 gemas · 15 Void Core · 3 Sea King\'s Fin','Recibe 10 rayos de la Legacy Island (Tercer Mar)'],
+   ['5','15 M · 150 gemas · 4 Sea King\'s Fin · 1 Hydra\'s Tail','Derrota 2 veces a Drakenfyr con 500.000+ de daño de Electro']]],
+ ['dragon-claw','Dragon Claw V3','Draconic Elder · Crownfall Isle',[
+   ['1','3 M · 50 gemas · 15 Dragon Scale','Derrota al Depth King con Dragon Claw'],
+   ['2','5 M · 75 gemas · 25 Dragon Scale · 2 Sea King\'s Fin','Derrota 2 veces a Drakenfyr (500.000+ de daño)'],
+   ['3','6 M · 100 gemas · 35 Dragon Scale · 3 Sea King\'s Fin','Derrota 2 veces al Abyssal Tyrant (888.888+ de daño)'],
+   ['4','7 M · 125 gemas · 10 Essence of Fire · 1 Hydra\'s Tail','1.000.000 de daño antes de que acabe el aura'],
+   ['5','9 M · 150 gemas · 15 Essence of Fire · 1 Dragon Fang','Destruye los pilares de piedra en 60 segundos']]]
+];
+var v3sel=0;
+$('v3tabs').innerHTML=V3.map(function(v,i){return '<button data-i="'+i+'"'+(i===0?' class="on"':'')+'><img src="img/fs/'+v[0]+'.webp" alt="">'+v[1]+'</button>'}).join('');
+function renderV3(){
+  var v=V3[v3sel];
+  $('v3box').innerHTML='<div class="rc"><div class="hd"><img src="img/fs/'+v[0]+'.webp" alt=""><div><h4>'+v[1]+'</h4><small>'+v[2]+'</small></div></div></div><div class="tbl" style="border:0;border-radius:0"><table class="stage"><thead><tr><th>Etapa</th><th>Pago</th><th>Reto</th></tr></thead><tbody>'+
+    v[3].map(function(s){return '<tr><td>Etapa '+s[0]+'</td><td>'+s[1]+'</td><td>'+s[2]+'</td></tr>'}).join('')+'</tbody></table></div>';
+}
+document.querySelectorAll('#v3tabs button').forEach(function(b){b.onclick=function(){v3sel=+b.dataset.i;document.querySelectorAll('#v3tabs button').forEach(function(x){x.classList.toggle('on',x===b)});renderV3()}});
+renderV3();
+
+/* ======================= RAZAS ======================= */
+var RACES=[
+ ['human','Human','Al azar (25 %)','V1: teletransporte más largo.','V2: alcance 225 y enfriamiento a la mitad (15 s → 7,5 s). Materiales: Log y Phoenix\'s Tear. V3: Heartroot Gem de Thamior, Chaos Kraken, Drakenfyr, Deepsea Crusher y Lord of Saber, en ese orden.'],
+ ['animal','Animal','Al azar (25 %)','V1: +10 de velocidad al correr.','V2: +20 de velocidad, dash más largo y Electro más fuerte. Material: Carrot. V3: usa Void Core.'],
+ ['fish','Fish','Al azar (25 %)','V1: nada más rápido, ve bajo el agua, menos daño del mar y +20 % de regeneración en agua.','V2: inmune al agua de mar y Water Style más fuerte. Material: Fresh Fish. V3 (Act. 11): regeneración en agua 5x y nado +25 %.'],
+ ['angel','Angel','Al azar (25 %)','V1: salta más, saltos aéreos extra y planeo.','V2: más saltos y planeo. Materiales: Angellic\'s Feather y Lost Ruby. V3: vuelo corto y recuperación (Act. 11: escala con la vida).'],
+ ['demon','Demon','Misión (Tercer Mar)','Requiere Human. Derrota 10 Imprisoned Angels en la mazmorra fácil y dale a Dravhiel 100 Angellic\'s Feather + 5.000.000 Beli.','V1: planeo y regeneración 15 % de día / 30 % de noche. V2: 25 % / 50 %. V3 (Act. 11): daño +20 %.'],
+ ['sea-beast','Sea Beast','Misión (Tercer Mar)','Neptunian, en la cueva detrás del castillo de The Shallow: paga 100 Sea Artifact y resuelve un puzzle 4x4 en 5 minutos (reintentos gratis).','V2: inmune al agua de mar.']
+];
+$('races').innerHTML=RACES.map(function(r){return '<div class="card style"><div class="cover" style="background-image:url(img/r/'+r[0]+'.webp)"><span class="lvl">'+r[2]+'</span></div><div class="pad"><h4>'+r[1]+'</h4><p>'+r[3]+'</p><ul class="vlist"><li>'+r[4]+'</li></ul></div></div>'}).join('');
+
+/* ======================= HAKI ======================= */
+var ABS=[
+ ['armament','Armament Haki','500.000 Beli · Skill Trainer en Bubble Island (1.er mar) · tecla T','V2 (nivel 3600+, 2.º mar): toma la misión de Lee en Soldier Headquarters → habla con Pung en Pirate Skull Island → derrota a Dark Beard → vuelve con Pung → paga 35.000.000 a Lee. Cambiar color: Shroom (Soldier HQ), 5 gemas.'],
+ ['observation','Observation Haki','1.500.000 Beli · Skill Trainer detrás del templo de Sky Island · tecla Y','V2 (nivel 3600+, con Armament V2): habla con Stranger Uncle en lo alto de Soldier Headquarters → derrota a LeePung → paga 45.000.000. Esquivas de 8 a 10.'],
+ ['conqueror','Conqueror Haki','2.500 Robux o 0,1 % al entrar por primera vez · tecla U',''],
+ ['teleport','Teleport','50.000 Beli · Skill Trainer en Soldier Island · tecla F','Human V2 aumenta el alcance. Enfriamiento base 15 s.'],
+ ['dash','Dash','Gratis desde el inicio · tecla Q','Animal V2 alarga la distancia.'],
+ ['sky-jump','Sky Jump','Gratis desde el inicio','+1 salto cada 50 niveles (15 al nivel 750). Angel V2 da 2 más.'],
+ ['whirlpool','Whirlpool Tracking','Whirlseer · Primeval Isle (Tercer Mar)','Crafteo: 7 Serpent Fin + 1 Serpent Heart.']
+];
+$('abilities').innerHTML=ABS.map(function(a){return '<div class="card item" style="align-items:flex-start"><img src="img/ab/'+a[0]+'.webp" alt="" loading="lazy"><div><h4>'+a[1]+'</h4><p><b>'+a[2]+'</b></p>'+(a[3]?'<p>'+a[3]+'</p>':'')+'</div></div>'}).join('');
+
+/* ======================= SECRETAS ======================= */
+var SQ=[
+ ['Especiales','i/starter-island.webp','Fried Chicken','Starter Island · nivel 0','Encuentra 3 pollos fritos escondidos en la isla. Da el mejor Beli del inicio.'],
+ ['Especiales','i/rocks-island.webp','Diamantes','Rocks Island · nivel 500','Encuentra 3 diamantes en la isla.'],
+ ['Especiales','i/sand-kingdom.webp','Ancient Artifacts','Desert Island · nivel 625','Encuentra 2 objetos antiguos. Muy buena para Beli.'],
+ ['Especiales','i/bubble-island.webp','La llave dorada','Bubble Island · nivel 750','Encuentra la llave. Mucho Beli, poca EXP.'],
+ ['NPC ocultos','i/starter-island.webp','Elite Pirate','Starter Island, muelle','Detrás de una pared secreta junto a la misión de la serpiente. Te lleva al Segundo Mar (con el Mapa entregado).'],
+ ['NPC ocultos','i/war-island.webp','The Traveler','War Island','Detrás de la torre grande del centro. Da la misión del Mapa (nivel 2250).'],
+ ['NPC ocultos','i/fiore.webp','Jack Stones','Mansión de Fiore','Sube al techo y entra por la trampilla marrón al ático. Craftea Heart of Sea y Diamond Key.'],
+ ['NPC ocultos','r/sea-beast.webp','Neptunian (raza Sea Beast)','Cueva detrás del castillo de The Shallow','Paga 100 Sea Artifact y resuelve un puzzle 4x4 en 5 minutos. Si fallas, reintentas gratis.'],
+ ['NPC ocultos','fs/gale-fist.webp','Gale Island (Gale Fist)','Tercer Mar, fuera del mapa','Aparece de noche (o de día en servidores activos). Thalric da la misión: derrota a Windclaw, Gravestorm y Vaelyric.'],
+ ['NPC ocultos','fs/trickster.webp','Wisp (Trickster)','Castillo de The Unearthly','Pide 10 Trickshard de los tentáculos del Chaos Kraken + 25.000.000 Beli.'],
+ ['NPC ocultos','s/kioru-v2.webp','Kioru V2 (misión oculta)','Luma Grove · Mikaru','Primero completa la misión de Kioru en Loaf Island; Mikaru da la mejora a V2.'],
+ ['NPC ocultos','s/phoenix-blade-v2.webp','Phoenix Blade V2','Segundo Mar · misión de Blaze','Despierta la Phoenix Blade en un par de pistolas de fuego. Usa Gunpowder y Essence of Fire.'],
+ ['NPC ocultos','s/bloodmoon-twins.webp','Bloodmoon Twins','Misión de combinación','Se hace juntando Hell Sword y Ethereal mediante una misión.'],
+ ['NPC ocultos','m/diverse-sphere.webp','Authentic Triple Katana V2','Diverse Sphere','La Diverse Sphere sale 100 % de Floffy, del Dragon o de Lucidus y desbloquea la V2.'],
+ ['Invocaciones','b/dragon-raid.webp','Dragon','Skull Island','Usa un Dragon\'s Orb (Elite Skeleton, 2 %). Suelta Dragon Scale y Diverse Sphere.'],
+ ['Invocaciones','b/monster.webp','Monster','Zombie Island','Usa un Twilight\'s Orb (Shadow Master, 2 %).'],
+ ['Invocaciones','b/dark-beard.webp','Dark Beard','Pirate Skull Island','Usa un Dark Beard\'s Totem (Servants, Supreme Swordsman, Sally, 16 %). Suelta Dark Beard Hat (despierta Dark).'],
+ ['Invocaciones','b/lucidus.webp','Lucidus','Soldier Headquarters','Usa un Lucidus\'s Totem (Vice Admiral 5 %, Pondere 10 %, Hefty 12,5 %). Suelta Lucidus Coat.'],
+ ['Invocaciones','b/ice-king.webp','The Ice King','Shred Endangering','Usa un Ice Crystal (Azlan, 5 %). Suelta Tengu Mask.'],
+ ['Invocaciones','b/crimson-demon.webp','The Crimson Demon','Shred Endangering','Usa un Magma Crystal (The Volcano, 5 %). Suelta Oni Mask.'],
+ ['Invocaciones','b/kraken.webp','Kraken','Mystery Altar, detrás de The Squid (Viridans)','Usa el Heart of Sea. Tienes 6 minutos. Da Kraken\'s Cache.'],
+ ['Invocaciones','b/elite-skeleton.webp','Skull King','Forsaken Grave · Isla de Halloween (2.º mar)','Paga 200 Cursed Candy. Suelta Corrupted String (1,8 %).'],
+ ['Invocaciones','i/the-unearthly.webp','Bajar el tiempo del Depth King','Árbol que habla junto al altar','Entrégale materiales del Depth King: Depth Scale o Depth Crystal −1 min, Depth King\'s Blood o Turtle Core −3 min, Tail o Ancient Shell −35 min (mínimo 15 min).'],
+ ['Recolección','m/noir-pearl.webp','Almejas: Pearl y Noir Pearl','Luma Grove, The Shallow, The Unearthly','Cerca de los corales aparecen perlas y almejas cada 20 minutos.'],
+ ['Recolección','m/volt-fang.webp','Pesca','Con Fisher Frank','Peces para vender y para misiones (Striker). Los míticos (0,1 %) dan +10 % de drop de objetos.'],
+ ['Recolección','m/log','Troncos (Log)','Cualquier árbol de los 3 mares','Rompe árboles. Se usa en Heart of Sea, Rotten Handle y Human V2.']
+];
+var SQT=[['Especiales','Misiones especiales','m/map'],['NPC ocultos','NPC y misiones ocultas','m/heart-of-sea'],['Invocaciones','Invocaciones','m/dragons-orb'],['Recolección','Recolección','m/pearl']];
+var ssel='Especiales';
+$('sqtabs').innerHTML=SQT.map(function(c){return '<button data-c="'+c[0]+'"'+(c[0]===ssel?' class="on"':'')+'><img src="img/'+c[2]+'.webp" alt="">'+c[1]+'</button>'}).join('');
+function renderSQ(){
+  $('secrets').innerHTML=SQ.filter(function(s){return s[0]===ssel}).map(function(s){
+    var src='img/'+s[1]+(/\.(webp|jpg)$/.test(s[1])?'':'.webp');
+    return '<div class="card sq"><div class="ic" style="background-image:url('+src+')"></div><div class="pad"><h4>'+s[2]+'</h4><span class="where"><span class="tag t-blue">'+s[3]+'</span></span><p>'+s[4]+'</p></div></div>';
+  }).join('');
+}
+document.querySelectorAll('#sqtabs button').forEach(function(b){b.onclick=function(){ssel=b.dataset.c;document.querySelectorAll('#sqtabs button').forEach(function(x){x.classList.toggle('on',x===b)});renderSQ()}});
+renderSQ();
 
 route();
 </script>
