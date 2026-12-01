@@ -157,6 +157,18 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .q li .n{flex:1}
 .q li .lv{color:var(--gold2);font-weight:700;white-space:nowrap;font-size:.78rem}
 .loot{margin-top:10px;font-size:.83rem;color:var(--soft);padding:8px 10px;border-left:3px solid var(--gold);background:rgba(245,185,66,.06);border-radius:0 8px 8px 0}
+.mapwrap{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:18px;margin-bottom:22px;align-items:start}
+.mapbox{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2)}
+.mapbox img{width:100%;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pin i{width:22px;height:22px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 2px rgba(0,0,0,.55)}
+.pin.prob i{border-style:dashed;border-color:#fff}
+.pin b{margin-top:2px;background:rgba(8,12,20,.9);color:var(--gold2);font-size:.7rem;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.pin.prob b{color:#fff}
+.pin.l{flex-direction:row;transform:translate(calc(-100% + 11px),-50%)}.pin.l b{order:-1;margin:0 4px 0 0}
+.mapinfo h4{margin:0 0 6px}
+.mapinfo p{font-size:.86rem;color:var(--soft);margin:0 0 8px}
+@media (max-width:760px){.mapwrap{grid-template-columns:1fr}}
 .empty{display:none;padding:30px;text-align:center;color:var(--muted)}
 
 /* pasos con imagen */
@@ -389,6 +401,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
       </div>
       <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar... ej. Kraken, 3200, Dark Beard"></label>
     </div>
+    <div id="seamap"></div>
     <div class="grid g3" id="islands"></div>
     <div class="empty" id="empty">No hay resultados.</div>
   </div>
@@ -599,6 +612,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
       <li><a href="https://gamerjournalist.com/how-to-get-to-the-second-sea-in-king-legacy/">Gamer Journalist: cómo ir al Segundo Mar</a></li>
       <li><a href="https://king-legacy.fandom.com/wiki/Sea_King">Wiki King Legacy: jefes de mar</a></li>
       <li><a href="https://trello.com/b/pb6yySnh/kings-legacy-trello">Trello oficial de King Legacy</a></li>
+      <li><a href="https://gamerant.com/roblox-king-legacy-map-seas-islands-npcs/">GameRant: capturas del mapa del juego (jul-2025)</a></li>
       <li><a href="https://www.roblox.com/games/4520749081">Página del juego en Roblox (arte oficial)</a></li>
     </ul>
     </div>
@@ -778,11 +792,19 @@ function islandCard(i){
     }).join('')+'</ul>'+(i[4]?'<div class="loot">'+i[4]+'</div>':'')+'</div></div>'};
 }
 var sea='1';
+/* mapas: [nombre, x %, y %, probable] */
+var MAPS={
+ 1:{img:'sea1.jpg',note:'Los dos íconos negros son islas que el jugador de la captura aún no había visitado.',pins:[['Chef Ship',22,34.4,0,'l'],['Snow Island',14,42.7],['Desert Island',31,46.8],['Sky Island',22,56.8],['Rocks Island',63.4,22.7],['Lobby Island',34.5,35,1],['Stone Arena',87,12.7,1]]},
+ 2:{img:'sea2.jpg',note:'Los números rojos 1, 2 y 3 vienen en la captura original.',pins:[['Shred Endangering',50.5,36.5],['Soldier Headquarters',13,54.5],['Loaf Island',48,88.5],['Dead Tundra',58,56.5],['Pirate Skull Island',15,28,1],['Japan Island',33,53,1]]}
+};
 function renderIslands(){
   var q=$('q').value.trim().toLowerCase();
   var list=q?[].concat(SEAS[1],SEAS[2],SEAS[3]):SEAS[sea];
   var html=list.map(islandCard).filter(function(c){return !q||c.t.indexOf(q)>-1}).map(function(c){return c.h}).join('');
   $('islands').innerHTML=html; $('empty').style.display=html?'none':'block';
+  var M=MAPS[sea];
+  $('seamap').innerHTML=q?'':(M?'<div class="mapwrap"><div class="mapbox"><img src="img/map/'+M.img+'" alt="Mapa del mar">'+M.pins.map(function(p){return '<span class="pin'+(p[3]?' prob':'')+(p[4]?' l':'')+'" style="left:'+p[1]+'%;top:'+p[2]+'%"><i></i><b>'+p[0]+(p[3]?' (probable)':'')+'</b></span>'}).join('')+'</div><div class="mapinfo"><h4>Mapa del juego</h4><p>Marcadores dorados: isla identificada comparando el ícono del mapa con la foto de la isla. Marcadores con borde punteado: coincidencia probable.</p><p>Las islas sin marcador no se pudieron identificar con seguridad.</p><p class="muted">'+M.note+'</p><p class="muted" style="font-size:.74rem">Captura del mapa: GameRant (jul-2025).</p></div></div>'
+    :'<div class="note" style="margin-top:0;margin-bottom:16px"><img src="img/i/the-unearthly.webp" alt=""><span>No hay un mapa publicado del Tercer Mar con sus islas. El mapa del juego solo muestra las islas que ya visitaste. Aquí tienes el orden por nivel.</span></div>');
   document.querySelectorAll('#seas button').forEach(function(b){b.classList.toggle('on',!q&&b.dataset.s===sea)});
 }
 document.querySelectorAll('#seas button').forEach(function(b){b.onclick=function(){sea=b.dataset.s;$('q').value='';renderIslands()}});
