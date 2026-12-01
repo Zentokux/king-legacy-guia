@@ -326,14 +326,14 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 <section class="view" data-v="builds">
   <div class="banner"><div class="bg" style="background-image:url(img/g/thumb4.jpg)"></div><div class="in"><div class="crumb">Builds</div><h1>Build para cada fruta</h1><p>Elige tu fruta y mira qué estadísticas subir y qué equipo usar en early, mid y end game.</p></div></div>
   <div class="wrap">
-    <div class="note" style="margin-top:0"><img src="img/g/icon.jpg" alt=""><span><b>Cómo están hechos:</b> los efectos de cada objeto, dónde sale y su nivel son datos confirmados de las fuentes. La prioridad de estadísticas viene de la guía de bioblox.fun (abr-2026). La <b>combinación por fruta la armé a partir de esos datos</b>: ninguna fuente publica un build oficial por fruta.</span></div>
+    <div class="note" style="margin-top:0"><img src="img/g/icon.jpg" alt=""><span><b>Cómo están hechos:</b> los efectos de cada objeto, dónde sale y su nivel son datos confirmados de las fuentes. El <b>rol y la nota de cada fruta</b> salen de las tier lists de stanshop.co (9-oct), claude-gaming.com (nov) y trtc.io (13-nov); las espadas tier S de kinglegacy.app; la prioridad de estadísticas de bioblox.fun. Ninguna fuente publica un build oficial por fruta: <b>el equipo de cada rol lo armé con esos datos</b>.</span></div>
     <h3 class="sub">Estadísticas para un build de fruta</h3>
     <div class="grid g3">
       <div class="card mat"><img src="img/f/magma.webp" alt=""><div><h4>1.º Fruit <span class="tag t-new">Principal</span></h4><p>Sube el daño de las habilidades de la fruta. Llévala al máximo primero.</p></div></div>
       <div class="card mat"><img src="img/a/crustacean-armor.webp" alt=""><div><h4>2.º Defense</h4><p>Más vida. Te mantiene vivo mientras farmeas y contra jefes.</p></div></div>
       <div class="card mat"><img src="img/fs/electro.webp" alt=""><div><h4>3.º Melee</h4><p>Para tu estilo de pelea, que usas como apoyo entre habilidades de la fruta.</p></div></div>
     </div>
-    <p class="muted" style="margin-top:10px">Según la misma guía, no puedes llevar al máximo más de 3 estadísticas, así que no pongas puntos en Sword si vas de fruta. Reiniciar estadísticas: códigos <code>UPDATE11PART1</code> y <code>HALLOWEENRESET</code> (activos el 1-dic-2026) o con gemas.</p>
+    <p class="muted" style="margin-top:10px">Según la misma guía, no puedes llevar al máximo más de 3 estadísticas, así que elige solo 3. Las frutas del rol "Fruta + espada" (Ice, Love) cambian Melee por Sword. Reiniciar estadísticas: códigos <code>UPDATE11PART1</code> y <code>HALLOWEENRESET</code> (activos el 1-dic-2026) o con gemas.</p>
     <h3 class="sub">Elige tu fruta</h3>
     <div class="chipbar" id="bfilter"></div>
     <div id="bpick" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px"></div>
@@ -1259,53 +1259,119 @@ $('awk').innerHTML=AWK.map(function(a){return '<div class="card item"><img src="
 (function(){
   var TIER={};TIERS.forEach(function(t){t[2].forEach(function(f){TIER[f[0]]=t[0]})});
   var AWX={};AWK.forEach(function(a){AWX[a[0]]=a});
-  var ROLE={tree:'Farm y jefes',magma:'Farm y jefes (despertada)',demon:'Farm y PvP',dough:'PvP (despertada)',phoenix:'Jefes y PvP (aguante)',light:'Viajar y farm',gravity:'Farm y jefes (despertada)',quake:'Farm y jefes (despertada)',rumble:'PvP (despertada)',gate:'PvP',toy:'PvP',ice:'PvP (despertada)',dragon:'PvP y jefes',pteranodon:'Volar y PvP',gas:'Farm',flame:'Fruta barata para empezar',sand:'Fruta barata para empezar',string:'Fruta barata para empezar',control:'Despertada con Dominion Cloak',dark:'Despertada con Dark Beard Hat',buddha:'Despertada con Hefty Coat y Glasses'};
+  /* rol (sale de las notas de las fuentes) + nota por fruta: [rol, nota, fuente] */
+  var R={
+   tree:['farm','Rey del control de masas: raíces, púas y hongos que explotan; la forma de árbol gigante camina sobre el agua. Mejor para raids y farmear; aceptable en PvP.','stanshop · claude-gaming · trtc (top para farmear)'],
+   magma:['farm','La épica con más daño bruto; enorme daño en área. La mejor para farmear rápido y raids; floja en PvP porque tiene pocos aturdimientos.','stanshop · claude-gaming · trtc (Magma V2 top para farmear)'],
+   gravity:['farm','Meteoros en áreas enormes: la mejor contra grupos grandes. No es fruta de PvP.','stanshop · claude-gaming'],
+   quake:['farm','Daño en área con casi todas sus habilidades; despertada limpia grupos y pega fuerte a jefes. La mejor épica para oleadas de raid.','stanshop · claude-gaming'],
+   control:['farm','Despertada derrite jefes; sus golpes básicos pegan fuerte y se pueden spamear para farmear; el teletransporte ayuda a esquivar. En PvP cuesta.','stanshop · claude-gaming'],
+   gas:['farm','Buena para todo; usa habilidades volando (útil en eventos de mar). Light y Magma hacen mejor su trabajo.','stanshop'],
+   gold:['farm','Mucho daño de golpe y enfriamientos cortos; para PvE.','stanshop'],
+   venom:['farm','Mucho daño y ataques de veneno amplios; buena en PvE y raids, lenta en lo demás.','stanshop · claude-gaming'],
+   allosaurus:['farm','Dinosaurio con buen daño; sube niveles rápido pero solo tiene golpes directos.','stanshop'],
+   spinosaurus:['farm','Transformación de dinosaurio con golpes fuertes de cerca; buena para farmear al principio, decae después.','stanshop'],
+   brachiosaurus:['farm','Transformación de dinosaurio con golpes fuertes de cerca; buena para farmear al principio, decae después.','stanshop'],
+   rubber:['farm','Buen daño y un movimiento para volar en eventos de mar; nada destaca.','stanshop'],
+   palm:['farm','Fruta barata para subir niveles; su daño baja en end game.','stanshop'],
+   dough:['pvp','Despertada es la opción más segura para todo: aturde largo, combos, derrite jefes y es la mejor en PvP. La base es mucho más débil: despiértala pronto. Combo: Gluttonous Bind y luego todo el daño.','claude-gaming · stanshop · trtc'],
+   demon:['pvp','Daño explosivo enorme y muchos combos: casi todo quema, dos habilidades agarran o arrastran para combos y la transformada explota contra jefes y grupos. Combo: agarre y luego los ataques grandes.','stanshop · claude-gaming · trtc'],
+   gate:['pvp','Teletransporte, aturdimientos y enfriamientos cortos: reposicionarse y rematar rápido. Para farmear, Magma y Tree son más rápidas.','stanshop · claude-gaming · trtc'],
+   rumble:['pvp','Despertada es muy difícil de pelear en PvP: presión a distancia, aturdimientos y área. Para farmear, normal.','stanshop · claude-gaming · trtc'],
+   ice:['hybrid','Congela para que sigas con espada o estilo de pelea; camina sobre el agua. Daño constante en PvE y PvP casual. Combo: congela y un combo corto.','stanshop · claude-gaming · trtc'],
+   love:['hybrid','Débil hasta despertarla; luego aturde y encanta: fruta de PvP para empezar. Combínala con una buena espada. No sirve para PvE.','stanshop · claude-gaming'],
+   dark:['pvp','Fuerte en PvP despertada: sus agujeros negros atraen para combos. Otras frutas farmean más rápido.','stanshop · claude-gaming'],
+   snow:['pvp','Control de masas y daño constante; frena grupos. En PvP es más difícil que Light o Ice.','stanshop · claude-gaming'],
+   toy:['pvp','Invoca cascanueces, aviones y fuegos artificiales; sus golpes queman o congelan al azar. Buen control de masas y alcance en PvP, pero irregular.','stanshop · claude-gaming'],
+   melody:['pvp','Bien en PvP; Light cumple mejor su papel.','stanshop'],
+   magnet:['pvp','Buen potencial de combo, pero tras un nerf quedó detrás de Gravity y Rumble.','stanshop'],
+   light:['mob','Rapidísima: cruza islas volando en segundos; ataques rápidos de largo alcance para combos de PvP. Despertada da rayos más grandes y vuelo más rápido. Recomendada para empezar porque es fácil de encontrar.','stanshop · claude-gaming'],
+   pteranodon:['mob','Única mítica de la Act. 10: cortes dobles, rayo de aliento cargable y embestida. Con 1.000 puntos en Fruit se desbloquea la transformación alada. Mejor para raids y PvP; difícil de conseguir.','stanshop · claude-gaming'],
+   dragon:['mob','Vuela, golpes enormes y mucho daño en PvE; en PvP los buenos jugadores la contrarrestan. Renovada a Mítica en la Act. 11.','stanshop · claude-gaming'],
+   phoenix:['tank','Fruta de supervivencia: se cura en plena pelea y vuela. La base es normal; despertada su daño sube a lo más alto. Mejor para sobrevivir y jugar solo.','stanshop · claude-gaming'],
+   buddha:['tank','Transformación tanque: recibe menos daño y sus golpes básicos son muy amplios. Combínala con equipo defensivo para cargar en PvE; no es para PvP.','stanshop · claude-gaming'],
+   barrier:['start','Escudos que te mantienen vivo, pero limpia enemigos muy lento. Defensa sin forma de ganar.','stanshop · claude-gaming'],
+   flame:['start','Daño de quemadura confiable; hay mejores opciones. Buena fruta barata para empezar.','stanshop · claude-gaming'],
+   sand:['start','Trampas de arena movediza y ataques en área básicos; bien en el Primer Mar.','stanshop'],
+   string:['start','Cortes de largo alcance con poco daño; decae después de los primeros mares.','stanshop · claude-gaming'],
+   leopard:['start','Bien para subir los primeros niveles; decae rápido.','stanshop · claude-gaming'],
+   mammoth:['start','Como Leopard: golpes fuertes al inicio que decaen.','stanshop'],
+   spirit:['start','Mucho daño a media distancia; algunas habilidades fallan en el aire.','stanshop'],
+   bomb:['start','Kit explosivo básico: poco daño y poco alcance.','stanshop · claude-gaming'],
+   spike:['start','Escala mal después de las primeras islas.','stanshop'],
+   spin:['start','Solo para moverse; casi no sirve para pelear.','stanshop · claude-gaming'],
+   telekinesis:['start','Control torpe y muy poco daño.','stanshop · claude-gaming'],
+   giraffe:['start','Transformación de novedad con movimientos básicos y poco alcance.','stanshop · claude-gaming'],
+   wolf:['start','Pocas habilidades útiles contra jefes o en PvP.','stanshop'],
+   smoke:['start','Superada por todas las Logia de arriba.','stanshop'],
+   shadow:['start','Algunos trucos de PvP, poco daño.','stanshop']
+  };
+  var ROLES={
+   farm:{name:'Farm y jefes',tag:'t-new',stats:['Fruit','Defense','Melee'],
+     early:['a/blue-straw-hat.webp','Blue Straw Hat (+7 % fruta)','Con pase de batalla: Straw Helmet (+22 % fruta)'],
+     mid:['a/pondere-coat.webp','Pondere Coat u Oni Mask (+22 % fruta)','Con suerte: Tomoe Taiko (+32 % fruta, +17 % vida · Hydra)'],
+     end:['a/floffy-glasses.webp','Floffy Glasses (+36 % fruta, +40 velocidad)','Para farmear: más daño y más velocidad entre grupos'],
+     weapon:['fs/dark-leg.webp','Estilo de apoyo','Melee como 3.ª estadística: Dark Leg al inicio, luego Electro o Dragon Claw y su V2/V3'],
+     tip:'Prioriza daño de fruta y velocidad: matas grupos enteros con habilidades de área.'},
+   pvp:{name:'PvP y combos',tag:'t-myth',stats:['Fruit','Defense','Melee'],
+     early:['a/blue-straw-hat.webp','Blue Straw Hat (+7 % fruta)','Con pase de batalla: Straw Helmet (+22 % fruta)'],
+     mid:['a/blue-scarf.webp','Blue Scarf (+12 % fruta, −22 % daño de fruta recibido)','Alternativa: Crimson Scarf (+17 % fruta, −17 % recibido)'],
+     end:['a/dark-beard-hat.webp','Dark Beard Hat (+17 % vida, −42 % daño de fruta recibido)','Más daño: Floffy Glasses (+36 % fruta). En PvP casi todos usan frutas, por eso conviene reducir el daño de fruta'],
+     weapon:['fs/electro.webp','Estilo para rematar','Melee como 3.ª estadística para seguir los combos: Electro o Dragon Claw y su V3'],
+     tip:'Busca combos: aturde o agarra con la fruta y remata. El Observation Haki V2 (10 esquivas) es clave.'},
+   hybrid:{name:'Fruta + espada',tag:'t-blue',stats:['Fruit','Sword','Defense'],
+     early:['s/shark-blade.webp','Espada: Shark Blade o Triple Katana','Triple Katana se compra por 2.500.000 en Rocks Island'],
+     mid:['s/authentic-mace.webp','Espada: Authentic Mace o Phoenix Blade','Las dos están en tier S de espadas (kinglegacy.app). Accesorio: Blue Scarf'],
+     end:['s/ethereal.webp','Espada: Ethereal (tier S)','Accesorio: Oceanic Tanto (+22 % espada, −35 % daño de espada recibido) o Dark Beard Hat'],
+     weapon:['a/oceanic-tanto.webp','Por qué espada','La fuente dice que esta fruta prepara combos para seguir con espada'],
+     tip:'Congela o aturde con la fruta y sigue con la espada. Sword como 2.ª estadística.'},
+   tank:{name:'Tanque y supervivencia',tag:'t-gray',stats:['Fruit','Defense','Melee'],
+     early:['a/horned-hat.webp','Horned Hat (−8 % daño cuerpo a cuerpo recibido)','Little Dear · Snow Island (15 %)'],
+     mid:['a/hefty-coat.webp','Hefty Coat (+17 % vida, +12 % fruta)','Hefty · Soldier HQ. Con Hefty Glasses (−22 % cuerpo a cuerpo)'],
+     end:['a/crustacean-armor.webp','Crustacean Armor (−42 % daño recibido, +16.000 vida)','O Drakenfyr Cape (+20 % todo, +20.000 vida)'],
+     weapon:['fs/dark-leg.webp','Estilo de apoyo','Melee como 3.ª estadística; sube Defense antes de lo normal'],
+     tip:'La fuente recomienda combinarla con equipo defensivo: aguanta y cura mientras haces daño.'},
+   mob:{name:'Movilidad, raids y PvP',tag:'t-new',stats:['Fruit','Defense','Melee'],
+     early:['a/blue-straw-hat.webp','Blue Straw Hat (+7 % fruta)','Con pase de batalla: Straw Helmet (+22 % fruta)'],
+     mid:['a/oni-mask.webp','Oni Mask (+22 % fruta)','O Tomoe Taiko (+32 % fruta, +17 % vida)'],
+     end:['a/floffy-glasses.webp','Floffy Glasses (+36 % fruta, +40 velocidad)','O Drakenfyr Cape (+20 % todo, +20.000 vida) para aguantar jefes'],
+     weapon:['fs/dragon-claw.webp','Estilo de apoyo','Melee como 3.ª estadística: Dragon Claw o Electro y su V3'],
+     tip:'Aprovecha el vuelo para moverte entre islas y esquivar en raids.'},
+   start:{name:'Fruta de inicio',tag:'t-gray',stats:['Fruit','Defense','Melee'],
+     early:['a/blue-straw-hat.webp','Blue Straw Hat (+7 % fruta)','Úsala solo mientras consigues algo mejor'],
+     mid:['f/magma.webp','Cambia de fruta','Para mid game: Magma o Light (fáciles de encontrar y buenas)'],
+     end:['f/tree.webp','Cambia de fruta','Para end game: Tree, Demon, Dough o Phoenix (tier S)'],
+     weapon:['fs/dark-leg.webp','Estilo de apoyo','Dark Leg (150.000) mientras tanto'],
+     tip:'Las fuentes la ponen en tier bajo: guarda tus Beli para una fruta mejor.'}
+  };
+  var SPEC={magma:['a/oni-mask.webp','Oni Mask (+22 % fruta)','Te la pide el despertar de Magma: invoca a The Crimson Demon con Magma Crystal'],ice:['a/tengu-mask.webp','Tengu Mask (+17 % fruta)','Te la pide el despertar de Ice: invoca a The Ice King con Ice Crystal'],light:['a/lucidus-coat.webp','Lucidus Coat (+12 % fruta)','Te la pide el despertar de Light: invoca a Lucidus con Lucidus\'s Totem'],buddha:['a/hefty-coat.webp','Hefty Coat + Hefty Glasses','Te los pide el despertar de Buddha (jefe Hefty)'],dark:['a/dark-beard-cloak.webp','Dark Beard Cloak (+12 % fruta)','Busca también el Dark Beard Hat: lo pide el despertar de Dark']};
+  var SPECEND={dark:['a/abyss-sentinel-armor.webp','Abyss Sentinel Armor (+27 % daño de Dark)','Hecho para Dark · drop 2 % en el 3.er mar'],control:['a/dominion-cloak.webp','Dominion Cloak (+35 % daño de Control, +22 % vida)','Hecho para Control y la pide su despertar · Abyssal Swordsman']};
   function it(img,name,txt){return '<span><img src="img/'+img+'" alt="" loading="lazy"><span><b>'+name+'</b><br>'+txt+'</span></span>'}
   function stage(title,lv,img,rows){return '<div class="card rc"><div class="hd"><img src="img/'+img+'" alt=""><div><h4>'+title+'</h4><small>'+lv+'</small></div></div><div class="ing" style="grid-template-columns:1fr">'+rows.join('')+'</div></div>'}
   function build(k){
     var f=null;FP.forEach(function(x){if(x[0]===k)f=x});
-    var t=TIER[k]||'?', aw=AWX[k], canAw=f&&f[6]!=='No', low=(t==='C'||t==='D');
-    var early=[
-      it('f/'+k+'.webp','Estadísticas','Todo a Fruit; algo de Defense para aguantar las misiones'),
-      it('fs/dark-leg.webp','Estilo de apoyo','Dark Leg · 150.000 Beli (Chef Ship) o Cyborg · 1.000.000 (Shark Island)'),
-      it('ab/armament.webp','Haki','Armament · 500.000 (Bubble Island) y Observation · 1.500.000 (Sky Island)'),
-      it('a/blue-straw-hat.webp','Accesorio','Blue Straw Hat (+7 % fruta). Con pase de batalla: Straw Helmet (+22 % fruta)')
-    ];
-    var midAcc=k==='magma'?it('a/oni-mask.webp','Accesorio','Oni Mask (+22 % fruta) · The Crimson Demon. También la necesitas para despertar Magma')
-      :k==='ice'?it('a/tengu-mask.webp','Accesorio','Tengu Mask (+17 % fruta) · The Ice King. La necesitas para despertar Ice')
-      :k==='light'?it('a/lucidus-coat.webp','Accesorio','Lucidus Coat (+12 % fruta) · Lucidus. La necesitas para despertar Light')
-      :k==='buddha'?it('a/hefty-coat.webp','Accesorio','Hefty Coat (+12 % fruta) · Hefty. Con Hefty Glasses despiertas Buddha')
-      :k==='dark'?it('a/dark-beard-cloak.webp','Accesorio','Dark Beard Cloak (+12 % fruta) · Dark Beard. Busca también el Dark Beard Hat para despertar')
-      :it('a/oni-mask.webp','Accesorio','Oni Mask o Pondere Coat (+22 % fruta). Si tienes suerte: Floffy Glasses (+36 %) o Tomoe Taiko (+32 %)');
-    var mid=[
-      it('f/'+k+'.webp','Estadísticas','Fruit al máximo; luego Defense; lo que sobre a Melee'),
-      it('fs/electro.webp','Estilo de apoyo','Electro · 3.500.000 (Hibernus Land) o Dragon Claw · 1.250.000; V2 desde nivel 3000'),
-      it('ab/observation.webp','Haki','Armament V2 y Observation V2 desde nivel 3600 (Soldier Headquarters)'),
-      midAcc
-    ];
-    if(canAw) mid.push(it('g/awake-master.webp','Despertar',(aw?aw[2]+': '+aw[3]+' ':'')+'Costo: '+f[6]));
-    var endAcc=k==='dark'?it('a/abyss-sentinel-armor.webp','Accesorio','Abyss Sentinel Armor (+27 % daño de Dark) · drop 2 % en el 3.er mar')
-      :k==='control'?it('a/dominion-cloak.webp','Accesorio','Dominion Cloak (+35 % daño de Control) · Abyssal Swordsman. También despierta Control')
-      :it('a/floffy-glasses.webp','Accesorio','Floffy Glasses (+36 % fruta, +40 velocidad) o Tomoe Taiko (+32 % fruta, +17 % vida). Más aguante: Drakenfyr Cape (+20 % todo, +20.000 vida)');
-    var end=[
-      it('f/'+k+'.webp','Estadísticas','Fruit y Defense al máximo; el tercer máximo a Melee'),
-      it('fs/dragon-claw.webp','Estilo de apoyo','V3 de tu estilo (Cyborg, Dark Leg, Electro o Dragon Claw) o Justice Fist / Gale Fist'),
-      endAcc,
-      it('m/chronicles-lore.webp','Pasivas','Chronicles Lore (nivel 4000) con el Mystic Bookkeeper · The Shallow')
-    ];
-    var head='<div class="card mat" style="margin-bottom:14px"><img src="'+fimg(k)+'" alt=""><div><h4>'+(f?f[1]:k)+' '+(f?rtag(f[2]):'')+' <span class="tag t-gray">Tier '+t+'</span></h4><p>'+(ROLE[k]||'Uso general')+(f?' · Tipo: '+f[3]+' · Mercado Negro: '+fmt(f[4])+' Beli · '+fmt(f[5])+' Robux':'')+'</p>'+
-      (low?'<p class="use2">Está en tier '+t+': sirve para empezar, pero para end game conviene cambiar a una fruta de tier A o S.</p>':'')+(canAw?'':'<p class="use2">Esta fruta no se puede despertar.</p>')+'</div></div>';
-    $('bout').innerHTML=head+'<div class="grid g3">'+
-      stage('Early game','Nivel 1–2250 · Primer Mar','i/starter-island.webp',early)+
-      stage('Mid game','Nivel 2250–4000 · Segundo Mar','i/loaf-island.webp',mid)+
-      stage('End game','Nivel 4000–5450 · Tercer Mar','i/primeval-isle.webp',end)+'</div>';
+    var r=R[k]||['start','',''], ro=ROLES[r[0]], t=TIER[k]||'?', aw=AWX[k], canAw=f&&f[6]!=='No';
+    var st=ro.stats, statTxt='1.º '+st[0]+' · 2.º '+st[1]+' · 3.º '+st[2];
+    var ea=[it('f/'+k+'.webp','Estadísticas',statTxt+(k==='pteranodon'?'. Llega a 1.000 en Fruit para desbloquear la transformación':'')),
+      it(ro.early[0],'Accesorio: '+ro.early[1],ro.early[2]),
+      it(ro.weapon[0],ro.weapon[1],ro.weapon[2]),
+      it('ab/armament.webp','Haki','Armament (500.000 · Bubble Island) y Observation (1.500.000 · Sky Island)')];
+    var m=SPEC[k]||ro.mid;
+    var mi=[it(m[0],'Accesorio: '+m[1],m[2]),it('ab/observation.webp','Haki V2','Armament V2 y Observation V2 desde nivel 3600 (Soldier Headquarters)')];
+    if(r[0]!=='start'&&canAw) mi.push(it('g/awake-master.webp','Despertar',(aw?aw[2]+': '+aw[3]+' ':'')+'Costo: '+f[6]+(k==='dough'?'. La fuente dice que la despiertes pronto':'')));
+    var e=SPECEND[k]||ro.end;
+    var en=[it(e[0],'Accesorio: '+e[1],e[2]),it('m/chronicles-lore.webp','Pasivas','Chronicles Lore (nivel 4000) · Mystic Bookkeeper, The Shallow')];
+    if(r[0]!=='start') en.push(it('fs/dragon-claw.webp','Estilo V3','V3 de tu estilo (Cyborg, Dark Leg, Electro o Dragon Claw) o Justice Fist / Gale Fist'));
+    $('bout').innerHTML='<div class="card mat" style="margin-bottom:14px"><img src="img/f/'+k+'.webp" alt=""><div><h4>'+f[1]+' '+rtag(f[2])+' <span class="tag t-gray">Tier '+t+'</span> <span class="tag '+ro.tag+'">'+ro.name+'</span></h4><p>'+r[1]+'</p><p class="use2">'+ro.tip+'</p><p class="muted" style="font-size:.76rem">Notas de la fruta: '+r[2]+' · Tipo: '+f[3]+' · Mercado Negro: '+fmt(f[4])+' Beli · '+fmt(f[5])+' Robux'+(canAw?'':' · No se puede despertar')+'</p></div></div>'+
+      '<div class="grid g3">'+stage('Early game','Nivel 1–2250 · Primer Mar','i/starter-island.webp',ea)+stage('Mid game','Nivel 2250–4000 · Segundo Mar','i/loaf-island.webp',mi)+stage('End game','Nivel 4000–5450 · Tercer Mar','i/primeval-isle.webp',en)+'</div>';
   }
   var bsel='Todas', cur='magma';
+  var RN={farm:'Farm y jefes',pvp:'PvP y combos',hybrid:'Fruta + espada',tank:'Tanque',mob:'Movilidad',start:'Fruta de inicio'};
   function pick(){
-    $('bpick').innerHTML=FP.filter(function(f){return bsel==='Todas'||f[2]===bsel}).map(function(f){return '<button class="bp" data-k="'+f[0]+'" title="'+f[1]+'" style="border:2px solid '+(f[0]===cur?'var(--gold)':'var(--line)')+';background:var(--card);border-radius:12px;padding:3px;cursor:pointer"><img src="img/f/'+f[0]+'.webp" alt="'+f[1]+'" style="width:58px;height:58px;border-radius:9px"></button>'}).join('');
+    $('bpick').innerHTML=FP.filter(function(f){var r=R[f[0]];return bsel==='Todas'||(r&&RN[r[0]]===bsel)}).map(function(f){return '<button class="bp" data-k="'+f[0]+'" title="'+f[1]+'" style="border:2px solid '+(f[0]===cur?'var(--gold)':'var(--line)')+';background:var(--card);border-radius:12px;padding:3px;cursor:pointer"><img src="img/f/'+f[0]+'.webp" alt="'+f[1]+'" style="width:58px;height:58px;border-radius:9px"></button>'}).join('');
     document.querySelectorAll('#bpick .bp').forEach(function(b){b.onclick=function(){cur=b.dataset.k;pick();build(cur);$('bout').scrollIntoView({behavior:'smooth',block:'start'})}});
   }
-  catTabs('bfilter',['Todas','Común','Poco común','Rara','Épica','Legendaria','Mítica'],bsel,function(r){bsel=r;pick()});
+  catTabs('bfilter',['Todas','Farm y jefes','PvP y combos','Fruta + espada','Tanque','Movilidad','Fruta de inicio'],bsel,function(x){bsel=x;pick()});
   pick(); build(cur);
 })();
 
