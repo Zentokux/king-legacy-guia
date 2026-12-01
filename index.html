@@ -327,6 +327,9 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
   <div class="banner"><div class="bg" style="background-image:url(img/g/thumb2.jpg)"></div><div class="in"><div class="crumb">Frutas</div><h1>Cómo conseguir frutas</h1><p>Todas las formas de sacar frutas y cómo despertarlas.</p></div></div>
   <div class="wrap">
     <div class="grid g3" id="getfruit"></div>
+    <h3 class="sub">Precio de cada fruta</h3>
+    <p class="muted" style="margin-top:-6px">Precio en el Mercado Negro (Beli), versión permanente (Robux) y gemas para despertarla completa. Ordena tocando un encabezado.</p>
+    <div class="tbl"><table id="fptable"><thead><tr><th data-k="1" style="cursor:pointer">Fruta ↕</th><th data-k="2" style="cursor:pointer">Rareza ↕</th><th>Tipo</th><th data-k="4" style="cursor:pointer">Beli ↕</th><th data-k="5" style="cursor:pointer">Robux ↕</th><th>Despertar</th></tr></thead><tbody id="fprices"></tbody></table></div>
     <h3 class="sub">Despertar frutas (V2)</h3>
     <div class="card journey">
       <div class="cover" style="background-image:url(img/g/awake-master.webp)"><span class="lvl">Awake Master</span></div>
@@ -439,17 +442,44 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 
 <!-- ======================= EQUIPO ======================= -->
 <section class="view" data-v="equipo">
-  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb3.jpg)"></div><div class="in"><div class="crumb">Equipo</div><h1>Espadas, accesorios y razas</h1><p>Dónde sale cada uno y qué cambió en la Act. 11.</p></div></div>
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb3.jpg)"></div><div class="in"><div class="crumb">Catálogo</div><h1>Todas las espadas</h1><p>Las 63 espadas: cómo se consigue cada una, dónde, probabilidad y nivel para intercambiar.</p></div></div>
   <div class="wrap">
-    <h3 class="sub" style="margin-top:0">Espadas</h3>
-    <div class="grid g3" id="swords"></div>
-    <h3 class="sub">Accesorios</h3>
-    <div class="grid g3" id="accs"></div>
-    <h3 class="sub">Razas</h3>
-    <div class="grid g2">
-      <div class="card item"><img src="img/i/loaf-island.webp" alt=""><div><h4>V2 <span class="tag t-blue">Nivel 3000+</span></h4><p>En el Segundo Mar, haz la misión de tu raza.</p></div></div>
-      <div class="card item"><img src="img/i/the-shallow.webp" alt=""><div><h4>V3 <span class="tag t-blue">Tercer Mar</span></h4><p>Islas de raza (Animal, Angel, Demon, Gale, Fish, Human, Sea Beast) y el Racekeeper en The Shallow.</p></div></div>
+    <div class="toolbar">
+      <div class="chipbar" id="swtabs" style="margin:0"></div>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="swq" type="search" placeholder="Buscar espada, jefe o isla…"></label>
     </div>
+    <div class="grid g3" id="swords"></div>
+    <div class="empty" id="swempty">No hay resultados.</div>
+    <p class="muted" style="margin-top:14px">"Intercambio Nv." = nivel mínimo para poder intercambiarla. El herrero (Blacksmith) mejora espadas hasta +3.</p>
+  </div>
+</section>
+
+<!-- ======================= ACCESORIOS ======================= -->
+<section class="view" data-v="accesorios">
+  <div class="banner"><div class="bg" style="background-image:url(img/g/thumb5.jpg)"></div><div class="in"><div class="crumb">Catálogo</div><h1>Todos los accesorios</h1><p>Los 76 accesorios: cómo se consiguen, probabilidad y qué dan al máximo.</p></div></div>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="chipbar" id="actabs" style="margin:0"></div>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="acq" type="search" placeholder="Buscar accesorio, jefe o efecto… ej. fruit dmg"></label>
+    </div>
+    <div class="grid g3" id="accs"></div>
+    <div class="empty" id="acempty">No hay resultados.</div>
+    <p class="muted" style="margin-top:14px">Los efectos son al máximo de mejora. "Pase de batalla" = recompensa del Battle Pass (no intercambiable).</p>
+  </div>
+</section>
+
+<!-- ======================= TIENDAS ======================= -->
+<section class="view" data-v="tiendas">
+  <div class="banner"><div class="bg" style="background-image:url(img/i/starter-island.webp)"></div><div class="in"><div class="crumb">Compras</div><h1>Tiendas, NPC, barcos y pases</h1><p>Todo lo que se compra o se cambia con un NPC, dónde está y cuánto cuesta.</p></div></div>
+  <div class="wrap">
+    <h3 class="sub" style="margin-top:0">Tiendas con precio</h3>
+    <div class="grid g3" id="shops"></div>
+    <h3 class="sub">Otros NPC útiles</h3>
+    <div class="tbl"><table><thead><tr><th>NPC</th><th>Para qué sirve</th><th>Dónde está</th></tr></thead><tbody id="npcs"></tbody></table></div>
+    <h3 class="sub">Barcos</h3>
+    <div class="grid g3" id="boats"></div>
+    <h3 class="sub">Pases (Robux)</h3>
+    <div class="grid g3" id="passes"></div>
   </div>
 </section>
 
@@ -557,7 +587,9 @@ var VIEWS=[
  ['farm','Cómo farmear','i/primeval-isle.webp','EXP, Beli y objetos raros'],
  ['jefes','Jefes','b/sea-king.webp','Sea King, Hydra, Ghost Ship y más'],
  ['eventos','Eventos','b/jack-o-lantern.webp','Halloween y eventos fijos'],
- ['equipo','Espadas y accesorios','s/muramasa.webp','Equipo, drops y razas'],
+ ['tiendas','Tiendas y NPC','g/icon.jpg','Qué vende cada NPC, barcos y pases'],
+ ['equipo','Todas las espadas','s/muramasa.webp','63 espadas: cómo y dónde'],
+ ['accesorios','Todos los accesorios','a/oni-mask.webp','76 accesorios: cómo y qué dan'],
  ['estilos','Estilos de pelea','fs/electro.webp','Precios, V2 y V3 paso a paso'],
  ['razas','Razas','r/angel.webp','Las 6 razas y cómo mejorarlas'],
  ['haki','Haki y habilidades','ab/armament.webp','Armament, Observation y V2'],
@@ -837,8 +869,259 @@ function itemCard(name,src,txt,tag,gold){
   var t=tag?' <span class="tag '+(tag==='Nueva'?'t-new':tag==='Evento'?'t-myth':'t-blue')+'">'+tag+'</span>':'';
   return '<div class="card item"><img src="'+src+'" alt="'+name+'" loading="lazy"'+(gold?' class="gold"':'')+'><div><h4>'+name+t+'</h4><p>'+txt+'</p></div></div>';
 }
-$('swords').innerHTML=SWORDS.map(function(s){return itemCard(s[0],'img/s/'+s[1]+'.webp',s[2],s[3],s[4])}).join('');
-$('accs').innerHTML=ACCS.map(function(a){return itemCard(a[0],'img/a/'+a[1]+'.webp',a[2],'')}).join('');
+/* catálogo de espadas: [img, nombre, rareza, cómo se consigue, probabilidad, nivel de intercambio ('' = no intercambiable)] */
+var SW=[
+ ['s/katana','Katana','Común','Tienda: Sword Dealer · Starter Island · 5.000 Beli','','1500'],
+ ['s/pipe','Pipe','Común','Tienda: Sword Dealer · Bubble Island · 50.000 o 500.000 Beli (las fuentes no coinciden)','','1500'],
+ ['s/mini-mace','Mini Mace','Común','Tienda: Sword Dealer · War Island · 3.000.000 Beli','','1500'],
+ ['s/triple-katana','Triple Katana','Poco común','Tienda: Sword Dealer · Rainy Stone (Rocks Island) · 2.500.000 Beli','','1500'],
+ ['s/jitter','Jitter','Común','Jefe Smoky · Starter Island','15–25 %','1500'],
+ ['s/barbaric-axe','Barbaric Axe','Común','Jefe The Barbaric · Primer Mar','20 %','250'],
+ ['s/tashi-blade','Tashi Blade','Poco común','Jefe Tashi · Starter Island','10–25 %','1500'],
+ ['s/gold-spear','Gold Spear','Poco común','Drop de jefe · Primer Mar','20 %','350'],
+ ['s/shark-blade','Shark Blade','Poco común','Jefe Shark Man · Shark Island','15–20 %','1500'],
+ ['s/pole','Pole','Poco común','Jefe Rumble Man · Sky Island','5 %','1500'],
+ ['s/quake-spear','Quake Spear','Épica','Drop de jefe · War Island (nivel 1925)','5 %','1925'],
+ ['s/dragons-standard','Dragons Standard','Épica','Drop de jefe','10 %','2000'],
+ ['s/demon-trident','Demon Trident','Rara','Drop de jefe','20 %','2200'],
+ ['s/mom-blade','Mom Blade','Rara','Drop de jefe','20 %','1500'],
+ ['s/saber','Saber','Legendaria','Jefe Expert Swordsman · Stone Arena. Saber V2: Saber Lord + Kraken\'s Cache','15–25 %',''],
+ ['s/hell-sword','Hell Sword','Épica','Jefe King Samurai (2.º mar) / herrero del Segundo Mar','15–30 %','3000'],
+ ['s/authentic-mace','Authentic Mace','Épica','Jefe Dragon · Skull Island (se invoca con Dragon\'s Orb)','10 %','3000'],
+ ['s/phoenix-blade','Phoenix Blade','Épica','Drop de jefe · Segundo Mar','5 %','3000'],
+ ['s/phoenix-blade-v2','Phoenix Blade V2','Épica','Misión de Blaze (2.º mar) con Gunpowder y Essence of Fire','',''],
+ ['s/authentic-triple-katana','Authentic Triple Katana','Legendaria','Jefes de mar (Hydra / Sea King). V2: Diverse Sphere (Floffy, Dragon o Lucidus)','1–50 %','3000'],
+ ['s/avalon','Avalon','Legendaria','Sin método confirmado en las fuentes','','3000'],
+ ['s/anubis-axe','Anubis Axe','Poco común','Jefe Anubis · Dead Tundra','10–30 %','3150'],
+ ['s/adventure-knife','Adventure Knife','Rara','Jefe Flame User · Dead Tundra','1–10 %','3200'],
+ ['s/sunken-blade','Sunken Blade','Rara','Jefe Sunken Vessel · Loaf Island','5 %','3225'],
+ ['s/cookie-sword','Cookie Sword','Épica','Jefe Biscuit Man · Loaf Island','5 %','3250'],
+ ['s/metal-trident','Metal Trident','Épica','Drop de jefe · Loaf Island (nivel 3275)','5 %','3275'],
+ ['s/acroscyth','Acroscythe','Legendaria','Jefes de mar (Hydra / Sea King)','0,07–20 %','3300'],
+ ['s/muramasa','Muramasa','Legendaria','Jefe King Samurai (cada 3–4 h). Despertar: Surgit (Shred Endangering), derrota 10 Sea King y paga 50 gemas por movimiento','15 %','3400'],
+ ['s/longaevus','Longavice','Legendaria','Sin método confirmado en las fuentes (renovada en Act. 11)','','3400'],
+ ['s/soul-cane','Soul Cane','Épica','Drop de jefe · Pirate Skull Island (nivel 3450)','2 %','3450'],
+ ['s/pondere-blade','Pondere Blade','Rara','Jefe Pondere · Soldier Headquarters','5 %','3525'],
+ ['s/aquatic-anchor','Aquatic Anchor','Épica','Drop de jefe','0,5–10 %','3600'],
+ ['s/daybreak-cleaver','Daybreak Cleaver','Épica','Drop de jefe','0,5–10 %','3600'],
+ ['s/scepters-of-flame','Scepters of Flame','Épica','Drop de jefe','0,5–10 %','3600'],
+ ['s/apollos','Apollos','Épica','Drop de jefe · Fiore (nivel 3700)','2 %','3700'],
+ ['s/ethereal','Ethereal','Legendaria','Drop de jefe · Tercer Mar','10 %','4000'],
+ ['s/bloodmoon-twins','Bloodmoon Twins','Mítica','Misión que combina Hell Sword + Ethereal','',''],
+ ['s/kioru','Kioru','Rara','Haz todas las misiones del tigre en Loaf Island y cómprala por 25.000.000 Beli','',''],
+ ['s/kioru-v2','Kioru V2','Legendaria','Misión oculta con Mikaru · Luma Grove','',''],
+ ['s/abyssal-crab-axe','Abyssal Crab Axe','Legendaria','Jefe del Tercer Mar o crafteo','1 %','5000'],
+ ['s/riptide-slayer','Riptide Slayer','Legendaria','Jefe Abyssal Tyrant o crafteo','1,5 %',''],
+ ['s/acrospear','Acrospear','Legendaria','Crafteo con Aqua Gem y materiales del mar','',''],
+ ['s/acrodagger','Acrodagger','Mítica','Evento de mar Serpent (1.er mar 0,1 % · 2.º 0,2 % · 3.º 0,35 %)','0,1–0,35 %',''],
+ ['s/bloodshell-edge','Bloodshell Edge','Legendaria','Jefe Chaos Crab (mazmorra). Mejora con Gold Jaw, Azure Whale y Shadow Lure','0,2 %',''],
+ ['s/shellreaper','Shellreaper','Mítica','Jefe Craberno, piso 5 de la mazmorra difícil (Land of Detention). Mejora: Voltix, Shadow Lure, Crustar, Crab Meat, Coral, Sea Artifact','0,1 %',''],
+ ['s/draken-fangs','Draken Fangs','Mítica','Drop de jefe o receta en Drakenhold Fortress','1 %',''],
+ ['s/dawnbreaker','Dawnbreaker','Legendaria','Drop de jefe','5 %',''],
+ ['s/pyreblade','Pyreblade','Legendaria','Drop de jefe','0,5 %',''],
+ ['s/sonata','Sonata','Legendaria','Drop (1 % común · 5 % rara · 10 % épica · 20 % legendaria)','1–20 %',''],
+ ['s/hunter-blade','Hunter Blade','Legendaria','Sin método confirmado en las fuentes','',''],
+ ['s/twin-surge','Twin Surge','Legendaria','Sin método confirmado en las fuentes','',''],
+ ['s/cerulean-blossom','Cerulean Blossom','Épica','Sin método confirmado en las fuentes','',''],
+ ['s/ancient-sword','Ancient Sword','Épica','Sin método confirmado en las fuentes','','0'],
+ ['s/noirceur','Noirceur','Épica','Sin método confirmado; la más cara en intercambio (700–1.300 Fins)','','0'],
+ ['s/night-blade','Night Blade','Mítica','Pase de 1.000 Robux','',''],
+ ['s/night-blade-v2','Night Blade V2','Mítica','Misión propia (requiere Night Blade)','',''],
+ ['s/muramasa','True Muramasa','Mítica','Cofre del Depth King (tras la Gate of Behemoth) · Tercer Mar','~4 %',''],
+ ['s/dreadbroom','Dreadbroom','Limitada','Crafteo de Halloween con Broomhilda (ver Crafteo)','',''],
+ ['b/jack-o-lantern','Pumpkin Smasher','Limitada','Evento de Halloween anterior · ya no vuelve','1 %',''],
+ ['b/jack-o-lantern','Bone Scythe','Limitada','Evento de Halloween anterior · ya no vuelve','1 %',''],
+ ['s/sweet-lozenge','Sweet Lozenge','Limitada','Evento (limitada)','',''],
+ ['s/xmas-blade','Xmas Blade','Limitada','Evento de Navidad','25 %',''],
+ ['m/log','Basic Rod (caña)','Común','Crafteo: Mystic Bookkeeper · 10 Rusted Scrap + 30 Log','','']
+];
+var SWR=['Todas','Común','Poco común','Rara','Épica','Legendaria','Mítica','Limitada'];
+var swsel='Todas';
+function rtag(r){var m={'Común':'r-Común','Poco común':'r-Poco','Rara':'r-Rara','Épica':'r-Épica','Legendaria':'r-Legendaria','Mítica':'r-Mítica','Limitada':'r-Limitada'};return '<span class="tag '+(m[r]||'t-gray')+'">'+r+'</span>'}
+function catTabs(id,list,cur,cb){$(id).innerHTML=list.map(function(r){return '<button data-r="'+r+'"'+(r===cur?' class="on"':'')+'>'+r+'</button>'}).join('');document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.toggle('on',x===b)});cb(b.dataset.r)}})}
+function renderSW(){
+  var q=$('swq').value.trim().toLowerCase();
+  var h=SW.filter(function(s){return (swsel==='Todas'||s[2]===swsel)&&(!q||(s[1]+' '+s[3]).toLowerCase().indexOf(q)>-1)}).map(function(s){
+    var img='img/'+s[0]+ext(s[0]);
+    return '<div class="card mat"><img src="'+img+'" alt="" loading="lazy"'+(s[1]==='True Muramasa'?' class="gold" style="filter:sepia(.6) saturate(2.2) hue-rotate(-8deg) brightness(1.1)"':'')+'><div><h4>'+s[1]+' '+rtag(s[2])+'</h4><p>'+s[3]+'</p><p class="use2">'+(s[4]?'Probabilidad: '+s[4]+' · ':'')+(s[5]?'Intercambio Nv. '+s[5]:'No intercambiable')+'</p></div></div>';
+  }).join('');
+  $('swords').innerHTML=h; $('swempty').style.display=h?'none':'block';
+}
+catTabs('swtabs',SWR,swsel,function(r){swsel=r;renderSW()});
+$('swq').addEventListener('input',renderSW); renderSW();
+
+/* catálogo de accesorios: [slug, nombre, rareza, cómo, probabilidad, efecto al máximo] */
+var AC=[
+ ['blue-straw-hat','Blue Straw Hat','Común','Drop de jefe','','+250 vida, +7 % daño de fruta'],
+ ['bullitus','Bullitus','Común','Se compra','','Permite ir bajo el agua'],
+ ['stainless-jaw','Stainless Jaw','Común','Drop de jefe','15 %','−8 % daño de espada recibido'],
+ ['black-cloak','Black Cloak','Poco común','Drop de jefe','','+575 vida, +4 % todo el daño'],
+ ['blue-cloak','Blue Cloak','Poco común','Drop de jefe','','+550 vida, +4 % todo el daño'],
+ ['green-cloak','Green Cloak','Poco común','Drop de jefe','','+525 vida, +4 % todo el daño'],
+ ['red-cloak','Red Cloak','Poco común','Drop de jefe','','+500 vida, +4 % todo el daño'],
+ ['cyborg-goggles','Cyborg Goggles','Poco común','Pase de batalla','','+7 % vida'],
+ ['eye-patch','Eye Patch','Poco común','Drop de jefe (2.º mar)','','+400 vida, +8 % daño de espada'],
+ ['gazelle-mask','Gazelle Mask','Poco común','Jefe Gazelle Man (2.º mar)','15 %','+50 velocidad'],
+ ['golden-shoulder','Golden Shoulder','Poco común','Pase de batalla','','+12 % vida, −12 % daño recibido'],
+ ['horned-hat','Horned Hat','Poco común','Drop de jefe (1.er mar)','15 %','+8 % daño cuerpo a cuerpo, −8 % recibido'],
+ ['polar-bear-hat','Polar Bear Hat','Poco común','Pase de batalla','','+3.000 vida, −14 % daño cuerpo a cuerpo recibido'],
+ ['sentinel-armor','Sentinel Armor','Poco común','Drop de jefe (3.er mar)','2 %','−14 % daño recibido, +30 velocidad'],
+ ['shadow-cloak','Shadow Cloak','Poco común','Drop de jefe (3.er mar)','10 %','+700 vida, +30 velocidad'],
+ ['shoulder-armor','Shoulder Armor','Poco común','Drop de jefe','15 %','+4 % vida, +6 % daño cuerpo a cuerpo'],
+ ['travelers-hat','Traveler\'s Hat','Poco común','Pase de batalla','','−7 % daño recibido'],
+ ['bear-hat','Bear Hat','Rara','Pase de batalla gratis (nivel 43)','','−22 % daño cuerpo a cuerpo recibido'],
+ ['biscuit-shoulder','Biscuit Shoulder','Rara','Jefe Biscuit Man · Loaf Island','5–10 %','+8 % daño de espada'],
+ ['dark-beard-cloak','Dark Beard Cloak','Rara','Jefe Dark Beard · Pirate Skull Island','1 %','+10 % vida, +12 % daño de fruta'],
+ ['floffy-cloak','Floffy Cloak','Rara','Jefe Floffy · Fiore','2 %','−34 % daño de fruta recibido'],
+ ['gladiator-helmet','Gladiator Helmet','Rara','Drop de jefe','15 %','+10 % daño cuerpo a cuerpo, −12 % recibido'],
+ ['hefty-glasses','Hefty Glasses','Rara','Jefe Hefty · Soldier Headquarters','10 %','−22 % daño cuerpo a cuerpo recibido'],
+ ['pirate-necklace','Pirate Necklace','Rara','Drop de jefe (2.º mar)','','−34 % daño del Ghost Ship'],
+ ['pondere-coat','Pondere Coat','Rara','Jefe Pondere · Soldier Headquarters','5 %','+22 % daño de fruta'],
+ ['abyss-sentinel-armor','Abyss Sentinel Armor','Épica','Drop de jefe (3.er mar)','2 %','+27 % daño de Dark, −17 % daño de fruta recibido'],
+ ['blue-admiral-coat','Blue Admiral Coat','Épica','Drop de jefe','2 %','+12 % vida, −12 % daño recibido'],
+ ['blue-scarf','Blue Scarf','Épica','Jefe Dough Master · Loaf Island','3–5 %','+12 % daño de fruta, −22 % recibido'],
+ ['crimson-scarf','Crimson Scarf','Épica','Drop de jefe · Fiore (nivel 3675)','4 %','+17 % daño de fruta, −17 % recibido'],
+ ['crown-of-the-sea','Crown Of The Sea','Épica','Pase de batalla','','+17 % vida, +12 % daño de fruta'],
+ ['flame-hair','Flame Hair','Épica','Jefe Ms. Mother · Loaf Island','5–15 %','+12 % daño de fruta, −12 % recibido'],
+ ['hefty-coat','Hefty Coat','Épica','Jefe Hefty · Soldier Headquarters','2 %','+17 % vida, +12 % daño de fruta'],
+ ['iratus-mask','Iratus Mask','Épica','Pase de batalla','','+22 % vida, −12 % daño recibido'],
+ ['lucidus-coat','Lucidus Coat','Épica','Jefe Lucidus · Soldier Headquarters','~1–5 %','−22 % daño de fruta recibido, +12 % daño de fruta'],
+ ['metal-fin','Metal Fin','Épica','Drop de jefe (3.er mar)','3 %','+27 % daño Water Style, −22 % cuerpo a cuerpo recibido'],
+ ['oceanic-tentacle','Oceanic Tentacle','Épica','Drop de jefe (3.er mar)','3 %','+17 % daño cuerpo a cuerpo, −12 % recibido'],
+ ['oni-mask','Oni Mask','Épica','Jefe The Crimson Demon · Shred Endangering','5 %','+22 % daño de fruta, −17 % recibido'],
+ ['sally-crown','Sally Crown','Épica','Jefe Sally · Pirate Skull Island','2 %','+22 % daño de espada, +20 velocidad'],
+ ['samurai-hat','Samurai Hat','Épica','Pase de batalla','','+22,5 % daño de espada, −25 % daño de fruta recibido'],
+ ['sea-king-jaw','Sea King Jaw','Épica','Jefe Sea King','5 %','−32 % daño del Sea King, +7 % todo el daño'],
+ ['shimenawa-belt','Shimenawa Belt','Épica','Pase de batalla','','+22 % daño de espada'],
+ ['stealth-cape','Stealth Cape','Épica','Pase de batalla','','−22 % daño recibido, +24 velocidad'],
+ ['straw-helmet','Straw Helmet','Épica','Pase de batalla','','+22 % daño de fruta, +4 % vida'],
+ ['tengu-mask','Tengu Mask','Épica','Jefe The Ice King · Shred Endangering','5 %','+17 % daño de fruta, −22 % recibido'],
+ ['tomoe-taiko','Tomoe Taiko','Épica','Drop de jefe (nivel 3600)','0,9–15 %','+17 % vida, +32 % daño de fruta'],
+ ['water-hydra-mask','Water Hydra Mask','Épica','Jefe Hydra','0,5–15 %','−47 % daño de la Hydra, +1,5 % vida/s'],
+ ['water-kimono','Water Kimono','Épica','Pase de batalla','','+17 % daño de espada, −10 % recibido'],
+ ['crustacean-armor','Crustacean Armor','Legendaria','Drop de jefe (3.er mar)','1 %','−42 % daño recibido, +16.000 vida'],
+ ['dark-beard-hat','Dark Beard Hat','Legendaria','Jefe Dark Beard · Pirate Skull Island (despierta Dark)','0,5 %','+17 % vida, −42 % daño de fruta recibido'],
+ ['dominion-cloak','Dominion Cloak','Legendaria','Jefe Abyssal Swordsman · Forgotten Coliseum (despierta Control)','1 %','+35 % daño de Control, +22 % vida'],
+ ['dragon-band','Dragon Band','Legendaria','Pase de batalla','','+25 % daño cuerpo a cuerpo, −20 % recibido'],
+ ['dragon-necklace','Dragon Necklace','Legendaria','Drop de jefe','','+22 % daño de fruta, −22 % recibido'],
+ ['drakenfyr-cape','Drakenfyr Cape','Legendaria','Jefe Drakenfyr the Inferno King','2 %','+20 % todo el daño, +20.000 vida'],
+ ['empress-kimono','Empress Kimono','Legendaria','Pase de batalla','','−26 % daño recibido, +14 % fruta, +16 velocidad'],
+ ['floffy-glasses','Floffy Glasses','Legendaria','Jefe Floffy · Fiore','0,8 %','+36 % daño de fruta, +40 velocidad'],
+ ['gold-serpent','Gold Serpent','Legendaria','Crafteo con el Whirlseer · Primeval Isle (usa Serpent Heart)','','−40 % daño del Serpent, +25 % vida, +25 velocidad'],
+ ['inferno-cloak','Inferno Cloak','Legendaria','Drop de jefe (nivel 3600)','0,5–10 %','−25,5 % daño recibido, +25 velocidad'],
+ ['night-cap','Night Cap','Legendaria','Pase de batalla','','−32 % daño recibido, +12 % daño de fruta'],
+ ['night-necklace','Night Necklace','Legendaria','Drop de jefe','2 %','+17 % daño de espada, −22 % recibido'],
+ ['oceanic-tanto','Oceanic Tanto','Legendaria','Drop de jefe (3.er mar)','0,5 %','+22 % daño de espada, −35 % recibido'],
+ ['prestige-dagger','Prestige Dagger','Legendaria','Pase de batalla','','+22 % daño de espada, +12 % vida'],
+ ['steel-knight-armor','Steel Knight Armor','Legendaria','Crafteo con Serpentforger Elwyn · Drakenhold Fortress','','+20 % daño de espada, −50 % fruta recibido, +25 % vida'],
+ ['abyssal-tyrant-armor','Abyssal Tyrant Armor','Mítica','Jefe Abyssal Tyrant','1 %','+27 % daño de espada, −30 % recibido, +35 % vida, +2 esquivas'],
+ ['acromask','Acromask','Mítica','Evento Serpent (1.er mar 0,225 % · 2.º 0,25 % · 3.º 0,5 %). Mejora con Serpent Fin','0,2–0,5 %','+35 % daño de espada, −20 % recibido, +12.500 vida'],
+ ['infernal-manehelm','Infernal Manehelm','Mítica','Drop de jefe (3.er mar)','0,1 %','+25 % daño de espada, −25 % recibido, +25.000 vida'],
+ ['abyss-bunny-head','Abyss Bunny Head','Limitada','Pase de Pascua (nivel 50)','','+27,5 % daño de fruta, −25 % recibido'],
+ ['lunar-bunny-head','Lunar Bunny Head','Limitada','Pase de Pascua (nivel 25)','','+vida, +20 % daño de fruta'],
+ ['cervus','Cervus','Limitada','Jefe de evento (Navidad)','','+12 % daño de espada, +20 velocidad'],
+ ['nativitatis','Nativitatis','Limitada','Jefe de evento (Navidad)','','+12 % vida, −22 % daño de fruta recibido'],
+ ['glacies-shoulder','Glacies Shoulder','Limitada','Jefe de evento','','+12 % daño de fruta, −22 % recibido'],
+ ['green-dryadalis','Green Dryadalis','Limitada','Jefe de evento','','+12 % daño de espada, −22 % recibido'],
+ ['exp-crown','EXP Crown','Limitada','Regalo','','+45 % de EXP'],
+ ['hallo-lamp','Hallo Lamp','Limitada','Halloween: crafteo en Hexley Hallow o drop','4 %','+20 % daño de espada, −25 % recibido'],
+ ['hallo-shawl','Hallo Shawl','Limitada','Halloween: crafteo en Hexley Hallow o drop','3 %','+20 % daño de fruta, −25 % recibido'],
+ ['pumpkin-head','Pumpkin Head','Limitada','Halloween: crafteo en Hexley Hallow o drop','2 %','+16 % todo el daño, −20 % recibido'],
+ ['sea-king-skull','Sea King Skull','Limitada','Halloween: crafteo en Hexley Hallow o drop','2 %','−55 % daño del Sea King, +8 % todo el daño']
+];
+var ACR=['Todas','Común','Poco común','Rara','Épica','Legendaria','Mítica','Limitada'];
+var acsel='Todas';
+function renderAC(){
+  var q=$('acq').value.trim().toLowerCase();
+  var h=AC.filter(function(a){return (acsel==='Todas'||a[2]===acsel)&&(!q||(a[1]+' '+a[3]+' '+a[5]).toLowerCase().indexOf(q)>-1)}).map(function(a){
+    return '<div class="card mat"><img src="img/a/'+a[0]+'.webp" alt="" loading="lazy"><div><h4>'+a[1]+' '+rtag(a[2])+'</h4><p>'+a[3]+(a[4]?' · <b>'+a[4]+'</b>':'')+'</p><p class="use2">'+a[5]+'</p></div></div>';
+  }).join('');
+  $('accs').innerHTML=h; $('acempty').style.display=h?'none':'block';
+}
+catTabs('actabs',ACR,acsel,function(r){acsel=r;renderAC()});
+$('acq').addEventListener('input',renderAC); renderAC();
+
+/* precios de frutas: [slug, nombre, rareza, tipo, beli, robux, despertar] */
+var FP=[
+ ['spin','Spin','Común','—',1700000,75,'No'],['bomb','Bomb','Común','—',2100000,125,'105 gemas'],['spike','Spike','Común','—',2500000,300,'No'],
+ ['telekinesis','Telekinesis','Poco común','—',2750000,450,'No'],['palm','Palm','Rara','—',3500000,300,'No'],['barrier','Barrier','Poco común','—',3700000,400,'No'],
+ ['smoke','Smoke','Poco común','Logia',4000000,625,'No'],['shadow','Shadow','Poco común','—',4100000,650,'No'],['giraffe','Giraffe','Poco común','—',4750000,350,'No'],
+ ['sand','Sand','Rara','Logia',5100000,750,'No'],['string','String','Poco común','—',5100000,700,'No'],['wolf','Wolf','Poco común','—',5250000,500,'No'],
+ ['buddha','Buddha','Rara','Zoan',5500000,975,'415 gemas + Hefty Coat y Glasses'],['leopard','Leopard','Rara','Zoan',5500000,950,'No'],['brachiosaurus','Brachio','Rara','Zoan',5950000,1075,'No'],
+ ['spinosaurus','Spino','Rara','Zoan',6000000,1100,'No'],['mammoth','Mammoth','Rara','Zoan',6250000,1100,'No'],['rubber','Rubber','Rara','—',6250000,725,'No'],
+ ['allosaurus','Allo','Rara','Zoan',6500000,950,'No'],['love','Love','Poco común','—',6500000,600,'210 gemas'],['gravity','Gravity','Rara','—',6750000,1050,'125 gemas'],
+ ['control','Control','Rara','Paramecia',6900000,1075,'500 gemas + 2 Control + Dominion Cloak'],['venom','Venom','Rara','Paramecia',6950000,975,'185 gemas'],['dark','Dark','Rara','Logia',7000000,975,'450 gemas + Dark Beard Hat'],
+ ['ice','Ice','Épica','Logia',8100000,1100,'530 gemas + Tengu Mask'],['spirit','Spirit','Épica','Paramecia',9000000,2250,'No'],['gas','Gas','Épica','Logia',9250000,1250,'No'],
+ ['magma','Magma','Épica','Logia',10500000,1150,'485 gemas + Oni Mask'],['quake','Quake','Épica','Paramecia',10500000,1800,'495 gemas + 5 Lavahold Prison'],['snow','Snow','Épica','Logia',11250000,1350,'325 gemas'],
+ ['flame','Flame','Épica','Logia',11500000,1150,'400 gemas'],['magnet','Magnet','Épica','Paramecia',11850000,2250,'No'],['rumble','Rumble','Épica','Logia',12250000,1500,'1.235 gemas + 9 Land of Detention (Normal)'],
+ ['light','Light','Épica','Logia',12500000,1200,'550 gemas + Lucidus Coat'],['gold','Gold','Épica','Paramecia',13500000,2000,'No'],['dough','Dough','Legendaria','Paramecia',28500000,2850,'592 gemas + 6 Lavahold Prison'],
+ ['tree','Tree','Legendaria','—',30000000,2500,'No'],['melody','Melody','Legendaria','Paramecia',33000000,2750,'No'],['gate','Gate','Legendaria','Paramecia',39500000,2350,'No'],
+ ['demon','Demon','Legendaria','Zoan',44000000,2925,'No'],['toy','Toy','Legendaria','Paramecia',45000000,3000,'No'],['phoenix','Phoenix','Legendaria','Zoan',47000000,3125,'1.147 gemas + 9 Land of Detention (Fácil)'],
+ ['dragon','Dragon','Mítica','Zoan',50000000,3250,'No'],['pteranodon','Pteranodon','Mítica','Zoan',51000000,3275,'No']
+];
+var fpSort=4, fpDir=1, RORD={'Común':1,'Poco común':2,'Rara':3,'Épica':4,'Legendaria':5,'Mítica':6};
+function renderFP(){
+  var l=FP.slice().sort(function(a,b){var x=a[fpSort],y=b[fpSort];if(fpSort===2){x=RORD[x];y=RORD[y]}return (x>y?1:x<y?-1:0)*fpDir});
+  $('fprices').innerHTML=l.map(function(f){return '<tr><td><span class="mini"><img src="img/f/'+f[0]+'.webp" alt="" loading="lazy">'+f[1]+'</span></td><td>'+rtag(f[2])+'</td><td>'+f[3]+'</td><td><b>'+fmt(f[4])+'</b></td><td>'+fmt(f[5])+' R$</td><td>'+f[6]+'</td></tr>'}).join('')+
+    '<tr><td><span class="mini"><img src="img/g/icon.jpg" alt="">Erebus</span></td><td>'+rtag('Mítica')+'</td><td>—</td><td colspan="3">Nueva en la Act. 11: Gacha, Mercado Negro o frutas del mapa; sin precio publicado</td></tr>';
+}
+document.querySelectorAll('#fptable th[data-k]').forEach(function(th){th.onclick=function(){var k=+th.dataset.k;fpDir=(fpSort===k)?-fpDir:1;fpSort=k;renderFP()}});
+renderFP();
+
+/* tiendas */
+var SHOPS=[
+ ['g/icon.jpg','Black Market','Starter Island · Bubble Island · Floresco Town · Loaf Island · The Unearthly','Vende frutas con Beli (o permanentes con Robux). El stock rota. Precios en la tabla de frutas.'],
+ ['m/copper-key.webp','Fruit Keeper','Starter Island · Floresco Town 2 · The Unearthly','Llaves para tirar frutas: Copper 25.000 Beli (10 cada hora), Iron 3 gemas, Gold 15 gemas. Ver Crafteo → Llaves.'],
+ ['m/platinum-key.webp','Legacy Trader','Starter Island · Floresco Town 2 · The Unearthly','Entregas frutas a cambio de puntos: 15 puntos = Iron Key, 25 = Gold Key, y Platinum Key.'],
+ ['s/katana.webp','Sword Dealer (Katana)','Starter Island','Katana · 5.000 Beli'],
+ ['s/pipe.webp','Sword Dealer (Pipe)','Bubble Island','Pipe · 50.000 o 500.000 Beli'],
+ ['s/mini-mace.webp','Sword Dealer (Mini Mace)','War Island','Mini Mace · 3.000.000 Beli'],
+ ['s/triple-katana.webp','Sword Dealer (Triple Katana)','Rainy Stone (Rocks Island)','Triple Katana · 2.500.000 Beli'],
+ ['ab/teleport.webp','Skill Trainer (Teleport)','Soldier Island','Teleport · 50.000 Beli'],
+ ['ab/armament.webp','Skill Trainer (Armament Haki)','Bubble Island','Armament Haki · 500.000 Beli'],
+ ['ab/observation.webp','Skill Trainer (Observation Haki)','Sky Island, detrás del templo','Observation Haki · 1.500.000 Beli'],
+ ['fs/dark-leg.webp','Expert Dark Leg','Chef Ship','Dark Leg · 150.000 Beli'],
+ ['fs/cyborg.webp','Half Robot','Shark Island (colina detrás del edificio)','Cyborg · 1.000.000 Beli'],
+ ['fs/dragon-claw.webp','Dragon Claw Master','War Island · Carcer · The Unearthly','Dragon Claw · 1.250.000 Beli'],
+ ['fs/water-style.webp','Water Style Teacher','Fishland · Floresco Town 2 · The Unearthly','Water Style · 1.500.000 Beli'],
+ ['fs/electro.webp','Electro Master','Hibernus Land · The Unearthly','Electro · 3.500.000 Beli'],
+ ['r/human.webp','Hector','Starter Island · Floresco Town 2 · The Unearthly','Cambia tu raza al azar · 35 gemas'],
+ ['ab/armament.webp','Shroom','Starter Island · Soldier Headquarters · The Unearthly','Cambia el color del Haki · 5 gemas'],
+ ['s/kioru.webp','Tigre de Loaf Island','Loaf Island','Kioru · 25.000.000 Beli (tras sus misiones)'],
+ ['m/heart-of-sea.webp','Jack Stones','Ático de la mansión de Fiore','Craftea Heart of Sea y Diamond Key'],
+ ['m/aqua-gem.webp','Tidalgem Smith','The Unearthly','Craftea Aqua Gem e Iridium Key'],
+ ['m/fate-book.webp','Mystic Bookkeeper','Pirate Island · Viridans · The Shallow','Craftea libros de pasivas y la caña Basic Rod'],
+ ['m/blaze-stone.webp','Blacksmith (herrero)','Starter Island · Floresco Town · The Unearthly','Mejora espadas hasta +3 y craftea piedras de encantamiento'],
+ ['a/steel-knight-armor.webp','Serpentforger Elwyn','Drakenhold Fortress','Craftea espadas de evento de mar y el Steel Knight Armor'],
+ ['ab/whirlpool.webp','Whirlseer','Primeval Isle','Craftea Whirlpool Tracking y Gold Serpent'],
+ ['g/awake-master.webp','Awake Master','Viridans · The Unearthly','Despierta frutas con gemas'],
+ ['m/orca.webp','Fisher Frank','Starter Island · Floresco Town · The Unearthly','Pesca: compra y venta de peces']
+];
+$('shops').innerHTML=SHOPS.map(function(s){return '<div class="card mat"><img src="img/'+s[0]+'" alt="" loading="lazy"><div><h4>'+s[1]+'</h4><p class="use2">'+s[3]+'</p><p>'+s[2]+'</p></div></div>'}).join('');
+var NPCS=[
+ ['Sailor','Saca tu barco','Muelle de cada isla grande'],['Set Spawn','Cambia tu punto de reaparición','Muelle de cada isla grande'],
+ ['Passive Tree','Pasivas (libros)','Starter, Pirate, Desert, Floresco Town, Viridans, The Unearthly, Land of Detention'],
+ ['Nishi','Color y apariencia','Starter Island · Floresco Town · The Unearthly'],['Animation Store','Animaciones','Starter Island · Floresco Town · The Unearthly'],
+ ['Bounty Boost','Aumento de recompensa (bounty)','Starter Island · Floresco Town 2 · The Unearthly'],['Elite Pirate','Viajar entre mares','Starter Island · Floresco Town'],
+ ['The Squid','Misión del Tercer Mar','Muelle de Viridans'],['Summon Altar','Invocar jefes','Zombie Island · Skull Island · Isla de Halloween'],
+ ['Material Dealer','Materiales','The Shallow'],['Racekeeper','Razas','The Shallow'],['Neptunian','Raza Sea Beast','Cueva tras el castillo de The Shallow'],
+ ['Dravhiel','Raza Demon','Land of Detention'],['Broomhilda','Crafteo de Halloween','Isla de Halloween'],['Surgit','Despertar Muramasa','Shred Endangering'],
+ ['Captain Bale / Captain Morrow','Islas de raza','Islas Human, Fish, Angel, Animal, Sea Beast y Demon (3.er mar)'],['Bubble Seller','Tienda de burbuja','Skull Island']
+];
+$('npcs').innerHTML=NPCS.map(function(n){return '<tr><td><b>'+n[0]+'</b></td><td>'+n[1]+'</td><td>'+n[2]+'</td></tr>'}).join('');
+var BOATS=[
+ ['i/starter-island.webp','Row Boat','100','Lo sacas con el Sailor en el muelle de cada isla.'],
+ ['i/pirate-island.webp','Sloop','10.000','Lo sacas con el Sailor en el muelle de cada isla.'],
+ ['i/war-island.webp','Galleon','25.000','Lo sacas con el Sailor en el muelle de cada isla.'],
+ ['g/thumb2.jpg','Coffin Boat','500 Robux','Pase de la tienda del juego.'],
+ ['m/void-core.webp','Barcos de mazmorra','Crafteo','Con Fragment, Obsidian, Crustar, Void Core, Voltix y Heart of Sea (materiales de las mazmorras).']
+];
+$('boats').innerHTML=BOATS.map(function(b){return '<div class="card mat"><img src="img/'+b[0]+'" alt="" loading="lazy"><div><h4>'+b[1]+' <span class="tag t-new">'+b[2]+'</span></h4><p>'+b[3]+'</p></div></div>'}).join('');
+var PASSES=[
+ ['ab/conqueror.webp','Conqueror Haki','2.500 Robux'],['s/night-blade.webp','Night Blade','1.000 Robux'],['g/thumb2.jpg','Coffin Boat','500 Robux'],
+ ['g/thumb5.jpg','Legacy Pose','140 Robux · muestra dónde y cuándo salen los jefes'],['f/dragon.webp','Frutas permanentes','75–3.275 Robux (ver tabla de precios de frutas)']
+];
+$('passes').innerHTML=PASSES.map(function(p){return '<div class="card mat"><img src="img/'+p[0]+'" alt="" loading="lazy"><div><h4>'+p[1]+'</h4><p class="use2">'+p[2]+'</p></div></div>'}).join('');
 
 /* ======================= CÓDIGOS ======================= */
 var CODES=[['HALLOWEENRESET','Reinicio de estadísticas'],['TRADE8SLOTS','Recompensa Act. 11'],['PITYSYSTEM','Recompensa Act. 11'],['LEGACYISLAND','Recompensa Act. 11'],['MYTHICALDRAGON','Recompensa Act. 11'],['4BVISITS','Recompensa'],['<3LEEPUNGG','30 min de 2x EXP'],['WELCOMETOKINGLEGACY','30 min de 2x EXP'],['FREESTATSRESET','Reinicio de estadísticas'],['2MFAV','Reinicio de estadísticas'],['DragonColorRefund','50 gemas']];
