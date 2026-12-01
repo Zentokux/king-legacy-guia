@@ -938,7 +938,7 @@ var SW=[
  ['s/mom-blade','Mom Blade','Rara','Jefe Monster · Zombie Island (se invoca con Twilight\'s Orb)','20 %','1500'],
  ['s/saber','Saber','Legendaria','Jefe Expert Swordsman · Stone Arena (sale cada 1 h y se va a los 20 min). Saber V2: Saber Lord + Kraken\'s Cache','15 %',''],
  ['s/quake-spear','Quake Spear','Épica','Drop de jefe (las fuentes no dicen cuál; nivel 1925 = War Island)','5 %','1925'],
- ['s/dragons-standard','Dragons Standard','Épica','Drop de jefe (las fuentes no dicen cuál)','10 %','2000'],
+ ['s/dragons-standard','Dragons Standard','Épica','Drop de enemigo común (minion); no se dice cuál','10 %','2000'],
  ['s/demon-trident','Demon Trident','Rara','Drop de jefe (las fuentes no dicen cuál)','20 %','2200'],
  ['s/hell-sword','Hell Sword','Épica','Jefe King Samurai · Floresco Town 2 (cada 1 h)','30 %','3000'],
  ['s/muramasa','Muramasa','Legendaria','Jefe King Samurai · Floresco Town 2. Despertar: Surgit (Shred Endangering), derrota 10 Sea King y paga 50 gemas por movimiento','15 %','3400'],
@@ -974,14 +974,14 @@ var SW=[
  ['s/muramasa','True Muramasa','Mítica','Cofre tras derrotar al Depth King (Tercer Mar). Una fuente cita además el herrero: 6 Samurai\'s Bandage, 20 Iron Ingot, 35 Pile of Bones','~4 %',''],
  ['s/night-blade','Night Blade','Mítica','Pase de 1.000 Robux','',''],
  ['s/night-blade-v2','Night Blade V2','Mítica','Misión propia (requiere Night Blade)','',''],
- ['s/dawnbreaker','Dawnbreaker','Legendaria','Drop (las fuentes no dicen de quién)','5 %',''],
- ['s/sonata','Sonata','Legendaria','Drop según rareza (1 % común · 5 % rara · 10 % épica · 20 % legendaria); fuente no indicada','1–20 %',''],
- ['s/avalon','Avalon','Legendaria','Sin método confirmado en las fuentes','','3000'],
- ['s/hunter-blade','Hunter Blade','Legendaria','Sin método confirmado en las fuentes','',''],
+ ['s/dawnbreaker','Dawnbreaker','Legendaria','Drop de jefe (no se dice cuál)','5 %',''],
+ ['s/sonata','Sonata','Legendaria','Cofre de tripulación (Crew Chest): 1 % común · 5 % raro · 10 % épico · 20 % legendario; no intercambiable','1–20 %',''],
+ ['s/avalon','Avalon','Legendaria','Drop de enemigo común (minion), probabilidad desconocida','','3000'],
+ ['s/hunter-blade','Hunter Blade','Legendaria','Especial (no se detalla cómo); no intercambiable','',''],
  ['s/twin-surge','Twin Surge','Legendaria','Sin método confirmado en las fuentes','',''],
- ['s/cerulean-blossom','Cerulean Blossom','Épica','Sin método confirmado en las fuentes','',''],
- ['s/ancient-sword','Ancient Sword','Épica','Sin método confirmado en las fuentes','','0'],
- ['s/noirceur','Noirceur','Épica','Sin método confirmado; la más cara en intercambio (700–1.300 Fins)','','0'],
+ ['s/cerulean-blossom','Cerulean Blossom','Épica','Pase de batalla','',''],
+ ['s/ancient-sword','Ancient Sword','Épica','Pase de batalla','','0'],
+ ['s/noirceur','Noirceur','Épica','Pase de batalla; de las más caras en intercambio','','0'],
  ['s/dreadbroom','Dreadbroom','Limitada','Crafteo de Halloween con Broomhilda (ver Crafteo)','',''],
  ['b/jack-o-lantern','Pumpkin Smasher','Limitada','Jefe Jack-O\'-Lantern · Isla de Halloween','1 %',''],
  ['b/elite-skeleton','Bone Scythe','Limitada','Jefe Skull King · Isla de Halloween','1 %',''],
@@ -989,6 +989,23 @@ var SW=[
  ['s/sweet-lozenge','Sweet Lozenge','Limitada','Jefe Kris Kringle · Santa\'s Factory (evento de Navidad)','',''],
  ['m/log','Basic Rod (caña)','Común','Crafteo: Mystic Bookkeeper · 10 Rusted Scrap + 30 Log. Sirve para pescar y para el evento Serpent','','']
 ];
+/* materiales de mejora (game.guide, 31-oct-2026). "c/u" = igual en +1, +2 y +3 */
+var SWUP={
+ 'Quake Spear':'25 Log, 25 Rusted Scrap, 15 Fresh Fish, 10 Gunpowder (c/u)',
+ 'Dragons Standard':'25 Iron Ingot, 20 Pile of Bones, 6 Dragon Scale (c/u)',
+ 'Demon Trident':'25 Rusted Scrap, 12 Fresh Fish, 3 Shark\'s Canine (c/u)',
+ 'Soul Cane':'25 Pile of Bones, 10 Iron Ingot, 2 Sea\'s Wraith (c/u)',
+ 'Apollos':'35 Carrot, 15 Iron Ingot, 1 Sea\'s Wraith (c/u)',
+ 'Dawnbreaker':'+1: 15 Rusted Scrap, 12 Leather, 5 Iron Ingot, 15 Pearl, 10 Fragment · +2: 25 Rusted Scrap, 15 Leather, 7 Iron Ingot, 15 Pearl, 5 Obsidian · +3: 50 Rusted Scrap, 40 Leather, 30 Iron Ingot, 20 Pearl, 7 Void Core',
+ 'Sonata':'+1: 15 Rusted Scrap, 15 Iron Ingot, 50 Fragment · +2: 50 Rusted Scrap, 20 Iron Ingot, 25 Obsidian · +3: 100 Rusted Scrap, 25 Obsidian, 25 Void Core',
+ 'Avalon':'25 Iron Ingot, 5 Lost Ruby, 6 Dragon Scale (c/u)',
+ 'Hunter Blade':'100 Angellic\'s Feather, 35 Rusted Scrap, 30 Pile of Bones, 2 Sea King\'s Blood (c/u)',
+ 'Twin Surge':'+1: 2.500 Rusted Scrap, 1.000 Iron Ingot, 15 Essence of Fire, 10 Samurai\'s Bandage, 5 Phoenix\'s Tear · +2: 3.500 / 1.750 / 25 / 15 / 8 · +3: 4.250 / 2.000 / 30 / 20 / 10',
+ 'Cerulean Blossom':'25 Iron Ingot, 10 Gunpowder, 1 Sea\'s Wraith (c/u)',
+ 'Ancient Sword':'28 Log, 25 Leather, 1 Hydra\'s Tail (c/u)',
+ 'Noirceur':'25 Iron Ingot, 25 Leather, 1 Shark\'s Canine (c/u)',
+ 'Saber':'35 Rusted Scrap, 20 Iron Ingot (c/u)'
+};
 var SWR=['Todas','Común','Poco común','Rara','Épica','Legendaria','Mítica','Limitada'];
 var swsel='Todas';
 function rtag(r){var m={'Común':'r-Común','Poco común':'r-Poco','Rara':'r-Rara','Épica':'r-Épica','Legendaria':'r-Legendaria','Mítica':'r-Mítica','Limitada':'r-Limitada'};return '<span class="tag '+(m[r]||'t-gray')+'">'+r+'</span>'}
@@ -997,7 +1014,7 @@ function renderSW(){
   var q=$('swq').value.trim().toLowerCase();
   var h=SW.filter(function(s){return (swsel==='Todas'||s[2]===swsel)&&(!q||(s[1]+' '+s[3]).toLowerCase().indexOf(q)>-1)}).map(function(s){
     var img='img/'+s[0]+ext(s[0]);
-    return '<div class="card mat"><img src="'+img+'" alt="" loading="lazy"'+(s[1]==='True Muramasa'?' class="gold" style="filter:sepia(.6) saturate(2.2) hue-rotate(-8deg) brightness(1.1)"':'')+'><div><h4>'+s[1]+' '+rtag(s[2])+'</h4><p>'+s[3]+'</p><p class="use2">'+(s[4]?'Probabilidad: '+s[4]+' · ':'')+(s[5]?'Intercambio Nv. '+s[5]:'No intercambiable')+'</p></div></div>';
+    return '<div class="card mat"><img src="'+img+'" alt="" loading="lazy"'+(s[1]==='True Muramasa'?' class="gold" style="filter:sepia(.6) saturate(2.2) hue-rotate(-8deg) brightness(1.1)"':'')+'><div><h4>'+s[1]+' '+rtag(s[2])+'</h4><p>'+s[3]+'</p><p class="use2">'+(s[4]?'Probabilidad: '+s[4]+' · ':'')+(s[5]?'Intercambio Nv. '+s[5]:'No intercambiable')+'</p>'+(SWUP[s[1]]?'<p class="muted" style="font-size:.78rem">Mejora: '+SWUP[s[1]]+'</p>':'')+'</div></div>';
   }).join('');
   $('swords').innerHTML=h; $('swempty').style.display=h?'none':'block';
 }
@@ -1007,9 +1024,9 @@ $('swq').addEventListener('input',renderSW); renderSW();
 /* catálogo de accesorios: [slug, nombre, rareza, cómo, probabilidad, efecto al máximo] */
 var AC=[
  ['blue-straw-hat','Blue Straw Hat','Común','Drop de jefe (las fuentes no dicen cuál)','','+250 vida, +7 % daño de fruta'],
- ['bullitus','Bullitus','Común','Se compra','','Permite ir bajo el agua'],
+ ['bullitus','Bullitus','Común','Se compra (precio no publicado) · intercambio Nv. 3000','','Permite ir bajo el agua'],
  ['stainless-jaw','Stainless Jaw','Común','Jefe The Barbaric · Soldier Island','5–15 %','−8 % daño de espada recibido'],
- ['black-cloak','Black Cloak','Poco común','Drop de jefe (las fuentes no dicen cuál)','','+575 vida, +4 % todo el daño · Mejora: 150/75/75 Leather'],
+ ['black-cloak','Black Cloak','Poco común','Drop de jefe (las fuentes no dicen cuál)','','+575 vida, +4 % todo el daño'],
  ['blue-cloak','Blue Cloak','Poco común','Drop de jefe (las fuentes no dicen cuál)','','+550 vida, +4 % todo el daño'],
  ['green-cloak','Green Cloak','Poco común','Drop de jefe (las fuentes no dicen cuál)','','+525 vida, +4 % todo el daño'],
  ['red-cloak','Red Cloak','Poco común','Drop de jefe (las fuentes no dicen cuál)','','+500 vida, +4 % todo el daño'],
@@ -1023,7 +1040,7 @@ var AC=[
  ['golden-shoulder','Golden Shoulder','Poco común','Pase de batalla','','+12 % vida, −12 % daño recibido'],
  ['polar-bear-hat','Polar Bear Hat','Poco común','Pase de batalla','','+3.000 vida, −14 % daño cuerpo a cuerpo recibido'],
  ['travelers-hat','Traveler\'s Hat','Poco común','Pase de batalla','','−7 % daño recibido'],
- ['bear-hat','Bear Hat','Rara','Pase de batalla gratis (nivel 43)','','−22 % daño cuerpo a cuerpo recibido · Mejora: 100 Leather por nivel'],
+ ['bear-hat','Bear Hat','Rara','Pase de batalla gratis (nivel 43)','','−22 % daño cuerpo a cuerpo recibido'],
  ['biscuit-shoulder','Biscuit Shoulder','Rara','Jefe Biscuit Man · Loaf Island','10 %','+8 % daño de espada'],
  ['dark-beard-cloak','Dark Beard Cloak','Rara','Jefe Dark Beard (nivel 3475) · Pirate Skull Island','1,25 %','+10 % vida, +12 % daño de fruta'],
  ['floffy-cloak','Floffy Cloak','Rara','Jefe Floffy · Fiore','2 %','−34 % daño de fruta recibido'],
@@ -1031,7 +1048,7 @@ var AC=[
  ['hefty-glasses','Hefty Glasses','Rara','Jefe Hefty · Soldier Headquarters (despierta Buddha)','10 %','−22 % daño cuerpo a cuerpo recibido'],
  ['pirate-necklace','Pirate Necklace','Rara','Ghost Ship','70 %','−34 % daño del Ghost Ship'],
  ['pondere-coat','Pondere Coat','Rara','Jefe Pondere (nivel 3525) · Soldier Headquarters','5 %','+22 % daño de fruta'],
- ['abyss-sentinel-armor','Abyss Sentinel Armor','Épica','Drop de jefe (3.er mar)','2 %','+27 % daño de Dark, −17 % fruta recibido · Mejora +1/+2/+3: 100 Rusted Scrap, 35 Iron Ingot y 15/20/25 Dark Beard\'s Totem'],
+ ['abyss-sentinel-armor','Abyss Sentinel Armor','Épica','Drop de jefe (3.er mar)','2 %','+27 % daño de Dark, −17 % fruta recibido'],
  ['blue-admiral-coat','Blue Admiral Coat','Épica','Drop de jefe (las fuentes no dicen cuál)','2 %','+12 % vida, −12 % daño recibido'],
  ['blue-scarf','Blue Scarf','Épica','Jefe Dough Master (nivel 3275) · Loaf Island','3 %','+12 % daño de fruta, −22 % recibido'],
  ['crimson-scarf','Crimson Scarf','Épica','Drop de jefe (las fuentes no dicen cuál; nivel 3675 = Fiore)','4 %','+17 % daño de fruta, −17 % recibido'],
@@ -1063,7 +1080,7 @@ var AC=[
  ['inferno-cloak','Inferno Cloak','Legendaria','Cofres de la Hydra','0,5–10 %','−25,5 % daño recibido, +25 velocidad'],
  ['night-necklace','Night Necklace','Legendaria','Drop de jefe (las fuentes no dicen cuál)','2 %','+17 % daño de espada, −22 % recibido'],
  ['oceanic-tanto','Oceanic Tanto','Legendaria','Jefe de mar Chaos Kraken (3.er mar)','0,5 %','+22 % daño de espada, −35 % recibido'],
- ['steel-knight-armor','Steel Knight Armor','Legendaria','Crafteo con Serpentforger Elwyn · Drakenhold Fortress (materiales no publicados)','','+20 % daño de espada, −50 % fruta recibido, +25 % vida'],
+ ['steel-knight-armor','Steel Knight Armor','Legendaria','Crafteo con Serpentforger Elwyn · Drakenhold Fortress: 300 Sea Artifact, 150 Iron Ingot, 50 Dragon Scale, 25 Sea King\'s Blood, 10 Noir Pearl, 3 Dragon Fang','','+20 % daño de espada, −50 % fruta recibido, +25 % vida'],
  ['dragon-band','Dragon Band','Legendaria','Pase de batalla','','+25 % daño cuerpo a cuerpo, −20 % recibido'],
  ['empress-kimono','Empress Kimono','Legendaria','Pase de batalla','','−26 % daño recibido, +14 % fruta, +16 velocidad'],
  ['night-cap','Night Cap','Legendaria','Pase de batalla','','−32 % daño recibido, +12 % daño de fruta'],
@@ -1071,10 +1088,10 @@ var AC=[
  ['abyssal-tyrant-armor','Abyssal Tyrant Armor','Mítica','Jefe de mar Abyssal Tyrant (3.er mar)','1 %','+27 % espada, −30 % recibido, +35 % vida, +2 esquivas · Mejora 1: 3 Noir Pearl, 100 Sea Artifact, 10 Pearl, 30 Coral, 50 Iron Ingot, 1 Dragon Fang'],
  ['acromask','Acromask','Mítica','Evento Serpent (1.er mar 0,225 % · 2.º 0,25 % · 3.º 0,5 %)','0,2–0,5 %','+35 % espada, −20 % recibido, +12.500 vida · Mejora +1: 8 Eye of Acro, 125 Dragon Scale, 20 Void Core'],
  ['infernal-manehelm','Infernal Manehelm','Mítica','Drop de jefe (3.er mar; las fuentes no dicen cuál)','0,1 %','+25 % espada, −25 % recibido, +25.000 vida'],
- ['pumpkin-head','Pumpkin Head','Limitada','Jefe Jack-O\'-Lantern (Halloween) o crafteo en Hexley Hallow','2 %','+16 % todo el daño, −20 % recibido'],
- ['hallo-shawl','Hallo Shawl','Limitada','Jefe Jack-O\'-Lantern (Halloween) o crafteo en Hexley Hallow','3 %','+20 % daño de fruta, −25 % recibido'],
- ['hallo-lamp','Hallo Lamp','Limitada','Jefe Jack-O\'-Lantern (Halloween) o crafteo en Hexley Hallow','4–5 %','+20 % daño de espada, −25 % recibido'],
- ['sea-king-skull','Sea King Skull','Limitada','Jefe Skull King (Halloween) o crafteo en Hexley Hallow','2 %','−55 % daño del Sea King, +8 % todo el daño'],
+ ['pumpkin-head','Pumpkin Head','Limitada','Jefe Jack-O\'-Lantern (Halloween) o crafteo en Hexley Hallow: 350 Candy','2 %','+16 % todo el daño, −20 % recibido'],
+ ['hallo-shawl','Hallo Shawl','Limitada','Jefe Jack-O\'-Lantern (Halloween) o crafteo en Hexley Hallow: 750 Candy','3 %','+20 % daño de fruta, −25 % recibido'],
+ ['hallo-lamp','Hallo Lamp','Limitada','Jefe Jack-O\'-Lantern (Halloween) o crafteo en Hexley Hallow: 500 Candy','4–5 %','+20 % daño de espada, −25 % recibido'],
+ ['sea-king-skull','Sea King Skull','Limitada','Jefe Skull King (Halloween) o crafteo en Hexley Hallow: 750 Candy + 25 Sea King\'s Blood','2 %','−55 % daño del Sea King, +8 % todo el daño'],
  ['cervus','Cervus','Limitada','Jefe Kris Kringle · Santa\'s Factory (Navidad)','','+12 % daño de espada, +20 velocidad'],
  ['nativitatis','Nativitatis','Limitada','Jefe Kris Kringle · Santa\'s Factory (Navidad)','','+12 % vida, −22 % fruta recibido'],
  ['glacies-shoulder','Glacies Shoulder','Limitada','Jefe Kris Kringle · Santa\'s Factory (Navidad)','','+12 % daño de fruta, −22 % recibido'],
@@ -1083,12 +1100,26 @@ var AC=[
  ['lunar-bunny-head','Lunar Bunny Head','Limitada','Pase de Pascua (nivel 25)','','+vida, +20 % daño de fruta'],
  ['exp-crown','EXP Crown','Limitada','Regalo','','+45 % de EXP']
 ];
+var ACUP={
+ 'Blue Straw Hat':'+1: 33 · +2: 35 · +3: 40 Leather','Stainless Jaw':'25 Rusted Scrap (c/u)','Blue Cloak':'75 Leather (c/u)','Green Cloak':'75 Leather (c/u)','Red Cloak':'75 Leather (c/u)',
+ 'Eye Patch':'35 Leather, 1 Thief\'s rag (c/u)','Gazelle Mask':'55 Leather, 6 Thief\'s rag (c/u)','Horned Hat':'15 Leather (c/u)','Sentinel Armor':'30 Rusted Scrap, 10 Iron Ingot (c/u)','Shadow Cloak':'50 Leather, 5 Shark\'s Canine (c/u)','Shoulder Armor':'28 Rusted Scrap, 12 Iron Ingot (c/u)',
+ 'Cyborg Goggles':'35 Rusted Scrap, 5 Iron Ingot (c/u)','Golden Shoulder':'88 Iron Ingot, 11 Dragon Scale, 1 Sea King\'s Fin (c/u)','Polar Bear Hat':'75 Leather, 5 Thief\'s rag (c/u)','Traveler\'s Hat':'45 Leather, 15 Iron Ingot (c/u)',
+ 'Biscuit Shoulder':'35 Iron Ingot, 25 Bread Crumbs (c/u)','Dark Beard Cloak':'50 Leather, 15 Dark Beard\'s Totem (c/u)','Floffy Cloak':'60 Leather, 5 Thief\'s rag (c/u)','Gladiator Helmet':'50 Rusted Scrap, 8 Iron Ingot (c/u)','Hefty Glasses':'125 Rusted Scrap, 35 Iron Ingot, 13 Lucidus\'s Totem (c/u)','Pirate Necklace':'50 Leather, 2 Sea\'s Wraith (c/u)','Pondere Coat':'50 Leather, 12 Lucidus\'s Totem (c/u)','Blue Admiral Coat':'50 Leather, 5 Thief\'s rag, 3 Vampire\'s Vital Fluid (c/u)',
+ 'Blue Scarf':'75 Leather, 35 Angellic\'s Feather, 25 Bread Crumbs (c/u)','Crimson Scarf':'150 Leather, 12 Thief\'s rag, 10 Gunpowder (c/u)','Flame Hair':'80 Angellic\'s Feather, 75 Undead\'s Ooze, 3 Essence of Fire (c/u)','Hefty Coat':'50 Leather, 13 Lucidus\'s Totem (c/u)','Lucidus Coat':'75 Leather, 15 Lucidus\'s Totem (c/u)','Metal Fin':'+1: 100 Iron Ingot · +2 y +3: 100 Sea Artifact; siempre 5 Shark\'s Canine, 5 Sea King\'s Fin, 1 Hydra\'s Tail',
+ 'Oceanic Tentacle':'+1: 75 Fresh Fish, 5 Shark\'s Canine, 5 Sea King\'s Fin, 3 Severed Kraken · +2: 100 / 10 / 10 / 5 · +3: 125 / 20 / 20 / 10','Oni Mask':'75 Leather, 12 Ice Crystal (c/u)','Sally Crown':'50 Pile of Bones, 30 Undead\'s Ooze, 1 Sea\'s Wraith (c/u)','Sea King Jaw':'225 Pile of Bones, 50 Fresh Fish, 5 Sea King\'s Blood (c/u)','Tengu Mask':'75 Leather, 12 Magma Crystal (c/u)','Tomoe Taiko':'300 Angellic\'s Feather, 3 Sea King\'s Blood, 1 Hydra\'s Tail (c/u)',
+ 'Water Hydra Mask':'150 Fresh Fish, 5 Sea King\'s Blood, 1 Hydra\'s Tail (c/u)','Crown Of The Sea':'75 Iron Ingot, 7 Dragon Scale, 2 Lost Ruby, 1 Sea King\'s Fin (c/u)','Iratus Mask':'50 Leather, 6 Dragon Scale, 2 Sea King\'s Fin (c/u)','Samurai Hat':'+1: 300 Rusted Scrap, 225 Pile of Bones, 100 Iron Ingot, 50 Pearl, 10 Samurai\'s Bandage · +2: 600/450/200/75/15 · +3: 1.000/675/300/100/25','Shimenawa Belt':'125 Leather, 25 Thief\'s rag, 1 Sea\'s Wraith (c/u)','Stealth Cape':'75 Leather, 20 Bread Crumbs, 8 Gunpowder (c/u)',
+ 'Straw Helmet':'15 Thief\'s rag, 7 Samurai\'s Bandage, 1 Hydra\'s Tail (c/u)','Water Kimono':'50 Leather, 3 Samurai\'s Bandage (c/u)','Crustacean Armor':'+1: 500 Pile of Bones, 30 Shark\'s Canine, 10 Sea King\'s Fin, 1 Hydra\'s Tail · +2: 100 Sea Artifact, 100 Coral, 2 Crab Meat, 1 Hydra\'s Tail · +3: igual con 3 Crab Meat','Dark Beard Hat':'100 Leather, 125 Angellic\'s Feather, 15 Dark Beard\'s Totem (c/u)','Dragon Necklace':'75 Angellic\'s Feather, 15 Dragon Scale, 2 Sea\'s Wraith, 1 Phoenix\'s Tear (c/u)','Inferno Cloak':'400 Leather, 6 Sea King\'s Blood, 1 Hydra\'s Tail (c/u)',
+ 'Night Necklace':'100 Rusted Scrap, 100 Leather, 50 Iron Ingot, 7 Samurai\'s Bandage, 1 Phoenix\'s Tear (c/u)','Oceanic Tanto':'+1: 100 Sea Artifact, 50 Coral, 25 Pearl, 2 Noir Pearl, 1 Heart of Sea · +2: 150/75/35/3/2 · +3: 250/100/40/5/3','Steel Knight Armor':'+1: 70 Sea Artifact, 30 Shark\'s Fin, 15 Dragon Scale, 10 Sea King\'s Blood, 5 Severed Kraken · +2: 100/35/20/15/10 · +3: 150/50/30/20/15','Dragon Band':'+1: 25 Fragment, 100 Leather, 50 Iron Ingot, 30 Dragon Scale, 5 Samurai\'s Bandage · +2: 50 Fragment, 100 Leather, 75 Iron Ingot, 7 Bandage, 3 Dragon\'s Orb · +3: 100 Fragment, 100 Leather, 100 Iron Ingot, 10 Bandage, 1 Dragon Fang','Empress Kimono':'77 Leather, 7 Thief\'s rag, 2 Samurai\'s Bandage, 1 Phoenix\'s Tear (c/u)','Night Cap':'75 Leather, 50 Dragon Scale, 3 Samurai\'s Bandage, 1 Phoenix\'s Tear (c/u)',
+ 'Prestige Dagger':'50 Iron Ingot, 5 Samurai\'s Bandage, 3 Essence of Fire, 1 Phoenix\'s Tear, 1 Hydra\'s Tail (c/u)','Infernal Manehelm':'+1: 5 Crustar, 5 Void Core, 5 Voltix, 100 Iron Ingot, 15 Dragon Scale, 5 Samurai\'s Bandage · +2: el doble · +3: 20 Crustar, 20 Void Core, 20 Voltix, 300 Iron Ingot, 10 Crab Meat, 10 Bandage','Pumpkin Head':'+1: 130 Candy, 125 Undead\'s Ooze, 5 Vampire\'s Vital Fluid · +2: 170/150/6 + 1 Sea\'s Wraith · +3: 200/175/7 + 1 Sea\'s Wraith','Hallo Shawl':'+1: 75 Candy, 28 Leather, 1 Vampire\'s Vital Fluid, 1 Sea\'s Wraith · +2: 150/44/2/3 · +3: 200/55/3/3','Hallo Lamp':'+1: 150 Candy, 50 Undead\'s Ooze, 5 Vampire\'s Vital Fluid, 1 Sea\'s Wraith · +2: 200/75 · +3: 250/100','Sea King Skull':'150 Candy, 33 Pile of Bones, 5 Sea King\'s Blood, 2 Sea King\'s Fin, 1 Hydra\'s Tail (c/u)',
+ 'Cervus':'125 Santa\'s Candy, 35 Leather, 8 Dragon Scale, 5 Candy (c/u)','Nativitatis':'75 Santa\'s Candy, 36 Leather, 10 Thief\'s rag, 5 Candy (c/u)','Glacies Shoulder':'145 Santa\'s Candy, 20 Bread Crumbs, 1 Lost Ruby, 5 Candy (c/u)','Green Dryadalis':'100 Santa\'s Candy, 23 Leather, 10 Thief\'s rag, 5 Candy (c/u)','Lunar Bunny Head':'+1: 200 Leather, 50 Lunafin, 25 Moonbite, 50 Fragment, 75 Pearl, 5 Lost Ruby · +2: 300/75/50/75/100/10 · +3: 500/100/75/100/125/25','EXP Crown':'+1: 75 · +2: 150 · +3: 225 Angellic\'s Feather',
+ 'Abyss Bunny Head':'+1: 300 Leather, 50 Celestafin, 50 Dragon Scale, 25 Obsidian, 25 Void Core, 3 Noir Pearl · +2: 500/75/75/40/40/5 · +3: 750/100/100/50/50/7','Bear Hat':'100 Leather (c/u)','Black Cloak':'+1: 150 · +2: 75 · +3: 75 Leather','Abyss Sentinel Armor':'100 Rusted Scrap, 35 Iron Ingot y 15/20/25 Dark Beard\'s Totem'
+};
 var ACR=['Todas','Común','Poco común','Rara','Épica','Legendaria','Mítica','Limitada'];
 var acsel='Todas';
 function renderAC(){
   var q=$('acq').value.trim().toLowerCase();
   var h=AC.filter(function(a){return (acsel==='Todas'||a[2]===acsel)&&(!q||(a[1]+' '+a[3]+' '+a[5]).toLowerCase().indexOf(q)>-1)}).map(function(a){
-    return '<div class="card mat"><img src="img/a/'+a[0]+'.webp" alt="" loading="lazy"><div><h4>'+a[1]+' '+rtag(a[2])+'</h4><p>'+a[3]+(a[4]?' · <b>'+a[4]+'</b>':'')+'</p><p class="use2">'+a[5]+'</p></div></div>';
+    return '<div class="card mat"><img src="img/a/'+a[0]+'.webp" alt="" loading="lazy"><div><h4>'+a[1]+' '+rtag(a[2])+'</h4><p>'+a[3]+(a[4]?' · <b>'+a[4]+'</b>':'')+'</p><p class="use2">'+a[5]+'</p>'+(ACUP[a[1]]?'<p class="muted" style="font-size:.78rem">Mejora: '+ACUP[a[1]]+'</p>':'')+'</div></div>';
   }).join('');
   $('accs').innerHTML=h; $('acempty').style.display=h?'none':'block';
 }
